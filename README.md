@@ -172,6 +172,34 @@ python evaluation/evaluate_file_localization.py \
     --output evaluation/file_localization_rrf_results.csv
 ```
 
+### Comparing majority voting with semantic patch selection
+
+The existing patch selector remains the default. To run the alternative semantic
+selector against the same validated repair samples, use
+`--selection_strategy semantic`. Regression and reproduction flags keep the
+existing test-based candidate filtering behavior; the semantic evaluator then
+ranks the remaining distinct normalized patches. If reproduction filtering
+finds no passing candidate, it preserves the existing fallback to the best
+regression candidates.
+
+```bash
+python agentless/repair/rerank.py \
+    --patch_folder results/swe-bench-lite/repair_sample_1/,results/swe-bench-lite/repair_sample_2/,results/swe-bench-lite/repair_sample_3/,results/swe-bench-lite/repair_sample_4/ \
+    --num_samples 40 \
+    --regression \
+    --reproduction \
+    --selection_strategy semantic \
+    --semantic_model gpt-4o-mini-2024-07-18 \
+    --output_file results/swe-bench-lite/all_preds_semantic.jsonl
+```
+
+The final predictions retain the standard `all_preds.jsonl` record format.
+Semantic scores and rationales are written to a sibling
+`all_preds_semantic_scores.jsonl` file by default; override that path with
+`--semantic_scores_file`. Omit `--selection_strategy semantic` (or select
+`majority`) to use the original majority-vote selector. Semantic scoring
+requires access to the configured model backend.
+
 ---
 
 ## 📚 Dataset
