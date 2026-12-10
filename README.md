@@ -24,13 +24,17 @@ This project investigates two modifications to this pipeline:
 
 The original Agentless file-level localization combines LLM and embedding results using occurrence-based voting.
 
-We evaluate replacing this voting mechanism with **Reciprocal Rank Fusion (RRF)** so that the rank of a file within each retrieval source is taken into account. The RRF implementation is separate, preserving `agentless/fl/combine.py` for baseline reproduction.
+We investigate replacing this voting mechanism with **Reciprocal Rank Fusion (RRF)** so that the relative position of a file within each retrieval source is taken into account.
+
+The RRF implementation is maintained separately in `agentless/fl/combine_rrf.py`, preserving the original `agentless/fl/combine.py` implementation for baseline reproduction.
 
 ### 2. Evidence-Guided Patch Re-Ranking
 
 The original Agentless pipeline generates multiple candidate patches and uses validation results to assist in selecting the final patch.
 
-We investigate an **evidence-guided patch re-ranking approach** that combines test results with semantic evaluation of candidate patches to improve patch selection.
+We investigate an **evidence-guided patch selection approach** that combines test-based candidate filtering with semantic evaluation of the issue–patch relationship.
+
+The original majority-vote selection strategy remains available as the baseline, while semantic selection provides an alternative for ranking validated candidate patches.
 
 ---
 
@@ -38,17 +42,17 @@ We investigate an **evidence-guided patch re-ranking approach** that combines te
 
 ### RQ1 — Can rank-aware fusion improve Agentless's file-level localization?
 
-We examine whether replacing Agentless's current voting approach with **Reciprocal Rank Fusion (RRF)** can better combine the ranked results from LLM and embedding-based localization and identify the correct files.
+We examine whether replacing Agentless's current occurrence-based voting approach with **Reciprocal Rank Fusion (RRF)** can better combine the ranked results from LLM and embedding-based localization and identify the correct source files.
 
-### RQ2 — Can evidence-guided patch re-ranking improve patch selection?
+### RQ2 — Can evidence-guided patch selection improve patch selection?
 
-We examine whether using **test results and semantic evaluation of the patches** to rank validated candidates can select the correct patch more reliably than Agentless's current patch selection approach.
+We examine whether using **test evidence and semantic evaluation of candidate patches** can select better patches than Agentless's existing majority-vote selection strategy.
 
 ---
 
 ## 🔬 Experimental Pipeline
 
-Our modified Agentless pipeline is structured as follows:
+The modified Agentless pipeline is structured as follows:
 
 ```text
                     SWE-bench Issue
@@ -72,7 +76,7 @@ Our modified Agentless pipeline is structured as follows:
                          │
                          ▼
               Related Element
-              Localization
+                 Localization
                          │
                          ▼
               Fine-Grained Edit
@@ -80,29 +84,31 @@ Our modified Agentless pipeline is structured as follows:
                          │
                          ▼
               Candidate Patch
-                 Generation
+                  Generation
                          │
                          ▼
-              Patch Validation
+                Patch Validation
                          │
              ┌───────────┴───────────┐
              ▼                       ▼
-       Test Results          Semantic Evaluation
+       Test Evidence         Semantic Evaluation
              │                       │
              └───────────┬───────────┘
                          ▼
               Evidence-Guided
-              Patch Re-Ranking
+               Patch Selection
                          │
                          ▼
-                  Final Patch
+                    Final Patch
 ```
+
+The original Agentless pipeline and majority-vote selection are retained for comparison.
 
 ---
 
 ## ⚙️ Setup
 
-Create the environment:
+Clone the repository and create the environment:
 
 ```bash
 git clone <your-repository-url>
@@ -115,56 +121,56 @@ pip install -r requirements.txt
 export PYTHONPATH=$PYTHONPATH:$(pwd)
 ```
 
-Set the OpenAI API key required by the Agentless pipeline:
+Alternatively, an existing Python virtual environment can be used.
+
+Set the OpenAI API key required by the Agentless pipeline and semantic evaluator:
 
 ```bash
-export OPENAI_API_KEY={your_key}
+export OPENAI_API_KEY="your_api_key"
 ```
+
+Docker is required for executing the SWE-bench evaluation harness.
 
 ---
 
-## 🧪 Running Agentless
+## 🧪 Experimental Implementation
 
-The localization pipeline follows the original Agentless workflow:
+### RQ1 – Comparing Occurrence-Based Voting with RRF
 
-```text
-LLM File Localization
-        ↓
-Embedding Retrieval
-        ↓
-File-Level Fusion
-        ↓
-Related Element Localization
-        ↓
-Fine-Grained Edit Localization
-        ↓
-Patch Generation
-        ↓
-Patch Validation
-        ↓
-Patch Selection
-```
+The original Agentless implementation uses occurrence-based voting to combine file-level localization results.
 
-### Comparing occurrence voting with RRF
+A separate RRF implementation was introduced to perform rank-aware fusion without modifying the original baseline.
 
-Keep the original `agentless/fl/combine.py` command and outputs unchanged for the
-baseline. To produce a separate RRF result from the same LLM and embedding
-JSONL inputs, run:
+The RRF score for a candidate file is calculated as:
+
+\[
+RRF(file)=\sum_r \frac{1}{k+rank(file,r)}
+\]
+
+where \(k\) is the ranking constant and \(rank(file,r)\) represents the position of the file in each retrieval source.
+
+The final configuration uses:
+
+- `top_n = 3` independently for each source.
+- `k = 60`.
+- Equal weights for LLM and embedding rankings.
+- Deterministic tie-breaking for reproducibility.
+
+Run the RRF implementation using:
 
 ```bash
 python agentless/fl/combine_rrf.py \
     --retrieval_loc_file results/swe-bench-lite/retrievel_embedding/retrieve_locs.jsonl \
     --model_loc_file results/swe-bench-lite/file_level/loc_outputs.jsonl \
-    --top_n <same value used by the baseline run> \
+    --top_n 3 \
     --output_folder results/swe-bench-lite/file_level_combined_rrf
 ```
 
-`--top_n` is applied independently to both ranked input lists, so use the
-cutoff from the actual baseline run (the `3` shown in `README_swebench.md` is
-an example, not a guarantee of the cutoff used in another run). The primary
-output is `combined_locs.jsonl` with the same `found_files` structure used by
-downstream localization and evaluation. Per-file scores are written separately
-to `combined_locs_rrf_debug.jsonl`. Evaluate the RRF output with:
+The primary output is `combined_locs.jsonl`, which retains the `found_files` structure expected by downstream localization.
+
+Per-file RRF scores are stored separately in `combined_locs_rrf_debug.jsonl`.
+
+Evaluate localization using:
 
 ```bash
 python evaluation/evaluate_file_localization.py \
@@ -172,40 +178,190 @@ python evaluation/evaluate_file_localization.py \
     --output evaluation/file_localization_rrf_results.csv
 ```
 
-### Comparing majority voting with semantic patch selection
+### RQ1 – Localization Results
 
-The existing patch selector remains the default. To run the alternative semantic
-selector against the same validated repair samples, use
-`--selection_strategy semantic`. Regression and reproduction flags keep the
-existing test-based candidate filtering behavior; the semantic evaluator then
-ranks the remaining distinct normalized patches. If reproduction filtering
-finds no passing candidate, it preserves the existing fallback to the best
-regression candidates.
+The experiment was conducted on 300 SWE-bench Lite instances using the existing LLM and embedding localization outputs.
+
+| Method | Recall@3 |
+|---|---:|
+| Agentless baseline voting | **80.67%** |
+| RRF (top_n=3, k=60) | **81.00%** |
+
+RRF improved Recall@3 by **0.33 percentage points**.
+
+An additional weighted-RRF sweep was performed by varying the LLM contribution (\(\alpha\)) from 0.50 to 0.90 while keeping `top_n=3` and `k=60`.
+
+| LLM Weight (\(\alpha\)) | Recall@3 |
+|---|---:|
+| 0.50 | **81.00%** |
+| 0.55–0.90 | 80.67% |
+
+Equal-weight RRF achieved the best result. Increasing the contribution of the LLM ranking did not improve localization performance.
+
+Therefore, standard equal-weight RRF with `top_n=3` and `k=60` was selected as the final RQ1 configuration.
+
+---
+
+### RQ2 – Comparing Majority Voting with Semantic Patch Selection
+
+The original majority-vote selector remains the default implementation.
+
+An optional semantic selection strategy was added to `agentless/repair/rerank.py`.
+
+The approach:
+
+1. Applies existing regression and reproduction test-based filtering.
+2. Uses the existing fallback behavior when reproduction filtering does not identify a passing candidate.
+3. Normalizes and deduplicates candidate patches.
+4. Evaluates each distinct candidate against the issue description using a language model.
+5. Assigns a semantic score from 1 to 5, accompanied by a short technical rationale.
+6. Selects the highest-scoring candidate, breaking ties using vote count and candidate generation order.
+
+Semantic scoring is used only to rank candidates that survive the test-based filtering process. It does not replace test evidence or combine test results and semantic scores into a numerical weighted score.
+
+#### Running Semantic Patch Selection
+
+The semantic selector is executed after candidate patches have been generated, normalized, and validated.
 
 ```bash
-python agentless/repair/rerank.py \
-    --patch_folder results/swe-bench-lite/repair_sample_1/,results/swe-bench-lite/repair_sample_2/,results/swe-bench-lite/repair_sample_3/,results/swe-bench-lite/repair_sample_4/ \
+python -m agentless.repair.rerank \
+    --patch_folder experiments/repair/rrf_repair_sample_1_test10,experiments/repair/rrf_repair_sample_2_test10,experiments/repair/rrf_repair_sample_3_test10,experiments/repair/rrf_repair_sample_4_test10 \
     --num_samples 40 \
+    --deduplicate \
     --regression \
     --reproduction \
     --selection_strategy semantic \
     --semantic_model gpt-4o-mini-2024-07-18 \
-    --output_file results/swe-bench-lite/all_preds_semantic.jsonl
+    --output_file experiments/repair/all_preds_semantic.jsonl
 ```
 
-The final predictions retain the standard `all_preds.jsonl` record format.
-Semantic scores and rationales are written to a sibling
-`all_preds_semantic_scores.jsonl` file by default; override that path with
-`--semantic_scores_file`. Omit `--selection_strategy semantic` (or select
-`majority`) to use the original majority-vote selector. Semantic scoring
-requires access to the configured model backend.
+The configured model backend must be accessible with valid credentials.
+
+The final predictions retain the standard Agentless prediction JSONL format.
+
+Semantic scores and technical rationales are written to a separate sidecar file, `all_preds_semantic_scores.jsonl`, by default. A different location can be specified using `--semantic_scores_file`.
+
+To run the original majority-vote selector for comparison, omit `--selection_strategy` or explicitly set it to `majority`.
+
+---
+
+## 📊 Final Evaluation – SWE-bench Lite
+
+### Objective
+
+The localization and patch selection experiments evaluate improvements at individual stages of the Agentless pipeline.
+
+The final evaluation investigates whether these modifications translate into better **end-to-end issue resolution performance**.
+
+For this purpose, the official SWE-bench Lite evaluation harness is used to evaluate the final generated patches against their corresponding GitHub issues.
+
+Unlike Recall@3, which measures whether the correct source file appears among the top three predictions, SWE-bench evaluates whether the selected patch successfully resolves the issue according to its designated tests.
+
+### Evaluation Configurations
+
+Three configurations are compared:
+
+| Experiment | Configuration | Prediction file |
+|---|---|---|
+| E1 | Original Agentless baseline | `experiments/selection/all_preds_baseline.jsonl` |
+| E2 | RRF localization + majority voting | `experiments/selection/all_preds_majority.jsonl` |
+| E3 | RRF localization + semantic selection | `experiments/selection/all_preds_semantic.jsonl` |
+
+Each configuration is evaluated independently using the official SWE-bench Lite test split.
+
+Separate run identifiers are used to prevent previously cached evaluation results from being reused across experiments.
+
+### Evaluation Procedure
+
+For each issue, the SWE-bench harness:
+
+1. Checks out the repository at the benchmark-specified base commit.
+2. Attempts to apply the generated patch.
+3. Executes the designated tests inside Docker.
+4. Verifies that the required `FAIL_TO_PASS` tests pass.
+5. Checks that the existing `PASS_TO_PASS` regression tests continue to pass.
+
+A patch is considered resolved only when it satisfies the benchmark's evaluation criteria.
+
+The primary evaluation metric is the resolution rate:
+
+\[
+\text{Resolution Rate} =
+\frac{\text{Resolved Issues}}{\text{Total Issues}}\times100
+\]
+
+The intended evaluation dataset contains 300 instances. The actual evaluated count and any infrastructure failures will be reported alongside the results.
+
+### Running the Evaluations
+
+First, ensure that Docker Desktop is running and SWE-bench is installed in the active Python environment.
+
+**E1 – Original Agentless Baseline**
+
+```bash
+PYTHONPATH=. ./.venv/bin/python -m swebench.harness.run_evaluation \
+    --dataset_name princeton-nlp/SWE-bench_Lite \
+    --split test \
+    --predictions_path experiments/selection/all_preds_baseline.jsonl \
+    --max_workers 2 \
+    --run_id agentless_baseline
+```
+
+**E2 – RRF + Majority Voting**
+
+```bash
+PYTHONPATH=. ./.venv/bin/python -m swebench.harness.run_evaluation \
+    --dataset_name princeton-nlp/SWE-bench_Lite \
+    --split test \
+    --predictions_path experiments/selection/all_preds_majority.jsonl \
+    --max_workers 2 \
+    --run_id rrf_majority
+```
+
+**E3 – RRF + Semantic Selection**
+
+```bash
+PYTHONPATH=. ./.venv/bin/python -m swebench.harness.run_evaluation \
+    --dataset_name princeton-nlp/SWE-bench_Lite \
+    --split test \
+    --predictions_path experiments/selection/all_preds_semantic.jsonl \
+    --max_workers 2 \
+    --run_id rrf_semantic
+```
+
+Evaluation artifacts are stored under `logs/evaluation/`, organized by run identifier.
+
+The per-instance `report.json` files contain the resolution status and other evaluation details.
+
+### Final Results
+
+*To be completed after all three evaluations finish.*
+
+| Experiment | Resolved Issues | Resolution Rate |
+|---|---:|---:|
+| E1 – Original Agentless | — | — |
+| E2 – RRF + Majority Voting | — | — |
+| E3 – RRF + Semantic Selection | — | — |
+
+### Discussion
+
+The final comparison will investigate whether rank-aware localization and semantic patch selection improve the ability of Agentless to resolve real-world software engineering issues.
+
+In particular, the comparison will help determine:
+
+- Whether improved file-level localization translates into better patch resolution.
+- Whether semantic evaluation provides an advantage over majority-vote selection.
+- Whether combining RRF localization with semantic patch selection improves overall repair performance.
+
+The results will provide an end-to-end assessment of the proposed modifications and highlight the limitations of the approach.
 
 ---
 
 ## 📚 Dataset
 
-Experiments are conducted using **SWE-bench Lite**.
+Experiments are conducted using **[SWE-bench Lite](https://www.swebench.com/)**.
 
-The benchmark contains real-world software engineering issues from open-source repositories. The reference patches associated with the benchmark are used to determine the ground-truth modified files for localization evaluation.
+The benchmark contains real-world software engineering issues from open-source repositories. Reference patches and associated test specifications are used for evaluating file-level localization and final patch resolution.
 
 The original Agentless repository also provides classifications and artifacts associated with SWE-bench Lite.
+
