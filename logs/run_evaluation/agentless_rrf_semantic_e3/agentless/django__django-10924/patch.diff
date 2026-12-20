@@ -1,0 +1,20 @@
+diff --git a/django/db/migrations/serializer.py b/django/db/migrations/serializer.py
+index ec5c5e5..52817bc 100644
+--- a/django/db/migrations/serializer.py
++++ b/django/db/migrations/serializer.py
+@@ -190,7 +190,14 @@ class IterableSerializer(BaseSerializer):
+ class ModelFieldSerializer(DeconstructableSerializer):
+     def serialize(self):
+         attr_name, path, args, kwargs = self.value.deconstruct()
+-        return self.serialize_deconstructed(path, args, kwargs)
++        if callable(path):
++            # Serialize the callable by its module and name
++            path_string, path_imports = serializer_factory(path).serialize()
++            imports.update(path_imports)
++            kwargs['path'] = path_string
++            return self.serialize_deconstructed(path, args, kwargs)
++        else:
++            return self.serialize_deconstructed(path, args, kwargs)
+ 
+ 
+ class ModelManagerSerializer(DeconstructableSerializer):

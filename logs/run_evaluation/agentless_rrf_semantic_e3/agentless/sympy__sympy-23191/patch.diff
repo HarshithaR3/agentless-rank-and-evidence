@@ -1,0 +1,23 @@
+diff --git a/sympy/printing/pretty/pretty.py b/sympy/printing/pretty/pretty.py
+index 4e979d2..05ca496 100644
+--- a/sympy/printing/pretty/pretty.py
++++ b/sympy/printing/pretty/pretty.py
+@@ -1121,13 +1121,13 @@ class PrettyPrinter(Printer):
+                               k._pretty_form)
+                 #For a general expr
+                 else:
+-                    #We always wrap the measure numbers in
+-                    #parentheses
++                    # We wrap the measure numbers in parentheses,
++                    # ensuring space separation from unit vectors
+                     arg_str = self._print(
+-                        v).parens()[0]
++                        v).parens()[0] + ' '
+ 
+-                    o1.append(arg_str + ' ' + k._pretty_form)
+-                vectstrs.append(k._pretty_form)
++                    o1.append(arg_str + k._pretty_form)
++                vectstrs.append(' ' + k._pretty_form)
+ 
+         #outstr = u("").join(o1)
+         if o1[0].startswith(" + "):

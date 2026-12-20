@@ -1,0 +1,16 @@
+diff --git a/lib/matplotlib/style/core.py b/lib/matplotlib/style/core.py
+index 6520b77..ccd3d5e 100644
+--- a/lib/matplotlib/style/core.py
++++ b/lib/matplotlib/style/core.py
+@@ -254,8 +254,9 @@ available = []
+ def reload_library():
+     """Reload the style library."""
+     global library
+-    library = update_user_library(_base_library)
++    library = _base_library.copy()
++    library.update(update_user_library(_base_library))
+     available[:] = sorted(library.keys())
+ 
+ 
+-reload_library()
++reload_library()

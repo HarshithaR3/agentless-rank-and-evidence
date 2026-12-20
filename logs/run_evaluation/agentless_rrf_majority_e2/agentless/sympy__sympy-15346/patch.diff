@@ -1,0 +1,13 @@
+diff --git a/sympy/simplify/simplify.py b/sympy/simplify/simplify.py
+index 0144777..6b091c6 100644
+--- a/sympy/simplify/simplify.py
++++ b/sympy/simplify/simplify.py
+@@ -584,7 +584,7 @@ def simplify(expr, ratio=1.7, measure=count_ops, rational=False, inverse=False):
+         expr = besselsimp(expr)
+ 
+     if expr.has(TrigonometricFunction, HyperbolicFunction):
+-        expr = trigsimp(expr, deep=True)
++        expr = trigsimp(expr, deep=True, method='fu')
+ 
+     if expr.has(log):
+         expr = shorter(expand_log(expr, deep=True), logcombine(expr))

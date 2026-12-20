@@ -1,0 +1,13 @@
+diff --git a/xarray/core/formatting.py b/xarray/core/formatting.py
+index 48cd89e..59ebfee 100644
+--- a/xarray/core/formatting.py
++++ b/xarray/core/formatting.py
+@@ -392,7 +392,7 @@ def _mapping_repr(mapping, title, summarizer, col_width=None, max_rows=None):
+             summary += [summarizer(k, v, col_width) for k, v in mapping.items()]
+     else:
+         summary += [EMPTY_REPR]
+-    return "\n".join(summary)
++    return "\n".join(line.rstrip() for line in summary)
+ 
+ 
+ data_vars_repr = functools.partial(

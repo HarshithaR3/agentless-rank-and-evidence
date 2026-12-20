@@ -1,0 +1,45 @@
+2026-12-16 00:40:48,508 - INFO - Environment image sweb.env.arm64.c795f4b88616b8462021ed:latest found for sympy__sympy-13043
+Building instance image sweb.eval.arm64.sympy__sympy-13043:latest for sympy__sympy-13043
+2026-12-16 00:42:08,273 - INFO - Creating container for sympy__sympy-13043...
+2026-12-16 00:42:08,354 - INFO - Container for sympy__sympy-13043 created: f6e3050bc3e293e19e7633191cffab76a083690684ac89577d111bc1c1ff56d1
+2026-12-16 00:42:08,470 - INFO - Container for sympy__sympy-13043 started: f6e3050bc3e293e19e7633191cffab76a083690684ac89577d111bc1c1ff56d1
+2026-12-16 00:42:08,471 - INFO - Intermediate patch for sympy__sympy-13043 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-13043/patch.diff, now applying to container...
+2026-12-16 00:42:08,681 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 00:42:08,741 - INFO - >>>>> Applied Patch:
+patching file sympy/integrals/intpoly.py
+
+2026-12-16 00:42:09,182 - INFO - Git diff before:
+diff --git a/sympy/integrals/intpoly.py b/sympy/integrals/intpoly.py
+index fc72bd206f..23ceb72692 100644
+--- a/sympy/integrals/intpoly.py
++++ b/sympy/integrals/intpoly.py
+@@ -593,7 +593,7 @@ def decompose(expr, separate=False):
+         poly_dict[0] = expr
+ 
+     if separate:
+-        return list(poly_dict.values())
++        return [poly_dict[key] for key in sorted(poly_dict)]
+     return poly_dict
+2026-12-16 00:42:09,182 - INFO - Eval script for sympy__sympy-13043 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-13043/eval.sh; copying to container...
+2026-12-16 00:42:14,010 - INFO - Test runtime: 4.68 seconds
+2026-12-16 00:42:14,010 - INFO - Test output for sympy__sympy-13043 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-13043/test_output.txt
+2026-12-16 00:42:14,035 - INFO - Git diff after:
+diff --git a/sympy/integrals/intpoly.py b/sympy/integrals/intpoly.py
+index fc72bd206f..23ceb72692 100644
+--- a/sympy/integrals/intpoly.py
++++ b/sympy/integrals/intpoly.py
+@@ -593,7 +593,7 @@ def decompose(expr, separate=False):
+         poly_dict[0] = expr
+ 
+     if separate:
+-        return list(poly_dict.values())
++        return [poly_dict[key] for key in sorted(poly_dict)]
+     return poly_dict
+2026-12-16 00:42:14,035 - INFO - Grading answer for sympy__sympy-13043...
+2026-12-16 00:42:14,041 - INFO - report: {'sympy__sympy-13043': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_decompose']}, 'PASS_TO_PASS': {'success': ['test_best_origin'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-13043: resolved: False
+2026-12-16 00:42:14,041 - INFO - Attempting to stop container sweb.eval.sympy__sympy-13043.rrf_majority_e2...
+2026-12-16 00:42:29,142 - INFO - Attempting to remove container sweb.eval.sympy__sympy-13043.rrf_majority_e2...
+2026-12-16 00:42:29,207 - INFO - Container sweb.eval.sympy__sympy-13043.rrf_majority_e2 removed.
+2026-12-16 00:42:29,207 - INFO - Attempting to remove image sweb.eval.arm64.sympy__sympy-13043:latest...
+2026-12-16 00:42:29,551 - INFO - Image sweb.eval.arm64.sympy__sympy-13043:latest removed.

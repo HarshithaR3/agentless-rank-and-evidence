@@ -1,0 +1,18 @@
+diff --git a/requests/sessions.py b/requests/sessions.py
+index 9dc7e04..42d04c2 100644
+--- a/requests/sessions.py
++++ b/requests/sessions.py
+@@ -570,7 +570,12 @@ class Session(SessionRedirectMixin):
+         start = datetime.utcnow()
+ 
+         # Send the request
+-        r = adapter.send(request, **kwargs)
++        try:
++            r = adapter.send(request, **kwargs)
++        except requests.packages.urllib3.exceptions.DecodeError as e:
++            raise requests.exceptions.ContentDecodingError(e)
++        except requests.packages.urllib3.exceptions.TimeoutError as e:
++            raise requests.exceptions.Timeout(e)
+ 
+         # Total elapsed time of the request (approximately)
+         r.elapsed = datetime.utcnow() - start

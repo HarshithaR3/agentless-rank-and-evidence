@@ -1,0 +1,23 @@
+diff --git a/src/_pytest/python_api.py b/src/_pytest/python_api.py
+index 4c5d4d8..7f67c0e 100644
+--- a/src/_pytest/python_api.py
++++ b/src/_pytest/python_api.py
+@@ -715,6 +715,12 @@ class RaisesContext:
+ 
+     def __enter__(self):
+         self.excinfo = _pytest._code.ExceptionInfo.for_later()
++        # Override str representation to return the exception value's string
++        class ExceptionInfoWithStr(self.excinfo.__class__):
++            def __str__(self_):
++                return str(self_.value)
++        
++        self.excinfo.__class__ = ExceptionInfoWithStr
+         return self.excinfo
+ 
+     def __exit__(self, *tp):
+@@ -725,4 +731,4 @@ class RaisesContext:
+         suppress_exception = issubclass(self.excinfo.type, self.expected_exception)
+         if self.match_expr is not None and suppress_exception:
+             self.excinfo.match(self.match_expr)
+-        return suppress_exception
++        return suppress_exception

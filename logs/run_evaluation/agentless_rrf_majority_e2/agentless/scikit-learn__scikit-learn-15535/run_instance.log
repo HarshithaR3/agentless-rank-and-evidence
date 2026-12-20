@@ -1,0 +1,69 @@
+2026-12-16 00:11:07,902 - INFO - Environment image sweb.env.x86_64.aa92880033da20ca313928:latest found for scikit-learn__scikit-learn-15535
+Building instance image sweb.eval.x86_64.scikit-learn__scikit-learn-15535:latest for scikit-learn__scikit-learn-15535
+2026-12-16 00:17:41,372 - INFO - Creating container for scikit-learn__scikit-learn-15535...
+2026-12-16 00:17:41,436 - INFO - Container for scikit-learn__scikit-learn-15535 created: d7536fd4e9b6730ffe32952a2295e04e8ee29e7b834409560e12dfa9e892f734
+2026-12-16 00:17:41,544 - INFO - Container for scikit-learn__scikit-learn-15535 started: d7536fd4e9b6730ffe32952a2295e04e8ee29e7b834409560e12dfa9e892f734
+2026-12-16 00:17:41,545 - INFO - Intermediate patch for scikit-learn__scikit-learn-15535 written to logs/run_evaluation/rrf_majority_e2/agentless/scikit-learn__scikit-learn-15535/patch.diff, now applying to container...
+2026-12-16 00:17:41,824 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 00:17:41,898 - INFO - >>>>> Applied Patch:
+patching file sklearn/metrics/cluster/_supervised.py
+
+2026-12-16 00:17:42,320 - INFO - Git diff before:
+diff --git a/sklearn/metrics/cluster/_supervised.py b/sklearn/metrics/cluster/_supervised.py
+index 4bddae35c9..837e429039 100644
+--- a/sklearn/metrics/cluster/_supervised.py
++++ b/sklearn/metrics/cluster/_supervised.py
+@@ -616,6 +616,18 @@ def mutual_info_score(labels_true, labels_pred, contingency=None):
+     normalized_mutual_info_score: Normalized Mutual Information
+     """
+     if contingency is None:
++        # Ensure labels_true and labels_pred are converted to integers or float
++        # This conversion should handle object arrays by converting them to integer labels
++        labels_true = np.asarray(labels_true)
++        labels_pred = np.asarray(labels_pred)
++
++        # If the dtype is object, convert to string and then to unique integer labels
++        if labels_true.dtype.kind == 'O':
++            unique_labels, labels_true = np.unique(labels_true, return_inverse=True)
++        
++        if labels_pred.dtype.kind == 'O':
++            unique_labels, labels_pred = np.unique(labels_pred, return_inverse=True)
++
+         labels_true, labels_pred = check_clusterings(labels_true, labels_pred)
+         contingency = contingency_matrix(labels_true, labels_pred, sparse=True)
+     else:
+2026-12-16 00:17:42,321 - INFO - Eval script for scikit-learn__scikit-learn-15535 written to logs/run_evaluation/rrf_majority_e2/agentless/scikit-learn__scikit-learn-15535/eval.sh; copying to container...
+2026-12-16 00:17:49,809 - INFO - Test runtime: 7.07 seconds
+2026-12-16 00:17:49,810 - INFO - Test output for scikit-learn__scikit-learn-15535 written to logs/run_evaluation/rrf_majority_e2/agentless/scikit-learn__scikit-learn-15535/test_output.txt
+2026-12-16 00:17:49,892 - INFO - Git diff after:
+diff --git a/sklearn/metrics/cluster/_supervised.py b/sklearn/metrics/cluster/_supervised.py
+index 4bddae35c9..837e429039 100644
+--- a/sklearn/metrics/cluster/_supervised.py
++++ b/sklearn/metrics/cluster/_supervised.py
+@@ -616,6 +616,18 @@ def mutual_info_score(labels_true, labels_pred, contingency=None):
+     normalized_mutual_info_score: Normalized Mutual Information
+     """
+     if contingency is None:
++        # Ensure labels_true and labels_pred are converted to integers or float
++        # This conversion should handle object arrays by converting them to integer labels
++        labels_true = np.asarray(labels_true)
++        labels_pred = np.asarray(labels_pred)
++
++        # If the dtype is object, convert to string and then to unique integer labels
++        if labels_true.dtype.kind == 'O':
++            unique_labels, labels_true = np.unique(labels_true, return_inverse=True)
++        
++        if labels_pred.dtype.kind == 'O':
++            unique_labels, labels_pred = np.unique(labels_pred, return_inverse=True)
++
+         labels_true, labels_pred = check_clusterings(labels_true, labels_pred)
+         contingency = contingency_matrix(labels_true, labels_pred, sparse=True)
+     else:
+2026-12-16 00:17:49,892 - INFO - Grading answer for scikit-learn__scikit-learn-15535...
+2026-12-16 00:17:49,898 - INFO - report: {'scikit-learn__scikit-learn-15535': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['sklearn/metrics/cluster/tests/test_common.py::test_format_invariance[mutual_info_score]'], 'failure': ['sklearn/metrics/cluster/tests/test_common.py::test_format_invariance[adjusted_mutual_info_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_format_invariance[adjusted_rand_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_format_invariance[completeness_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_format_invariance[homogeneity_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_format_invariance[normalized_mutual_info_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_format_invariance[v_measure_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_format_invariance[fowlkes_mallows_score]']}, 'PASS_TO_PASS': {'success': ['sklearn/metrics/cluster/tests/test_common.py::test_symmetric_non_symmetric_union', 'sklearn/metrics/cluster/tests/test_common.py::test_symmetry[adjusted_rand_score-y10-y20]', 'sklearn/metrics/cluster/tests/test_common.py::test_symmetry[v_measure_score-y11-y21]', 'sklearn/metrics/cluster/tests/test_common.py::test_symmetry[mutual_info_score-y12-y22]', 'sklearn/metrics/cluster/tests/test_common.py::test_symmetry[adjusted_mutual_info_score-y13-y23]', 'sklearn/metrics/cluster/tests/test_common.py::test_symmetry[normalized_mutual_info_score-y14-y24]', 'sklearn/metrics/cluster/tests/test_common.py::test_symmetry[fowlkes_mallows_score-y15-y25]', 'sklearn/metrics/cluster/tests/test_common.py::test_non_symmetry[homogeneity_score-y10-y20]', 'sklearn/metrics/cluster/tests/test_common.py::test_non_symmetry[completeness_score-y11-y21]', 'sklearn/metrics/cluster/tests/test_common.py::test_normalized_output[adjusted_rand_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_normalized_output[homogeneity_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_normalized_output[completeness_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_normalized_output[v_measure_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_normalized_output[adjusted_mutual_info_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_normalized_output[fowlkes_mallows_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_normalized_output[normalized_mutual_info_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_permute_labels[adjusted_mutual_info_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_permute_labels[adjusted_rand_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_permute_labels[completeness_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_permute_labels[homogeneity_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_permute_labels[mutual_info_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_permute_labels[normalized_mutual_info_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_permute_labels[v_measure_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_permute_labels[fowlkes_mallows_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_permute_labels[silhouette_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_permute_labels[silhouette_manhattan]', 'sklearn/metrics/cluster/tests/test_common.py::test_permute_labels[calinski_harabasz_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_permute_labels[davies_bouldin_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_format_invariance[silhouette_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_format_invariance[silhouette_manhattan]', 'sklearn/metrics/cluster/tests/test_common.py::test_format_invariance[calinski_harabasz_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_format_invariance[davies_bouldin_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_single_sample[adjusted_mutual_info_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_single_sample[adjusted_rand_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_single_sample[completeness_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_single_sample[homogeneity_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_single_sample[mutual_info_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_single_sample[normalized_mutual_info_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_single_sample[v_measure_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_single_sample[fowlkes_mallows_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_inf_nan_input[adjusted_mutual_info_score-adjusted_mutual_info_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_inf_nan_input[adjusted_rand_score-adjusted_rand_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_inf_nan_input[completeness_score-completeness_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_inf_nan_input[homogeneity_score-homogeneity_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_inf_nan_input[mutual_info_score-mutual_info_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_inf_nan_input[normalized_mutual_info_score-normalized_mutual_info_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_inf_nan_input[v_measure_score-v_measure_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_inf_nan_input[fowlkes_mallows_score-fowlkes_mallows_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_inf_nan_input[silhouette_score-silhouette_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_inf_nan_input[silhouette_manhattan-metric_func9]', 'sklearn/metrics/cluster/tests/test_common.py::test_inf_nan_input[calinski_harabasz_score-calinski_harabasz_score]', 'sklearn/metrics/cluster/tests/test_common.py::test_inf_nan_input[davies_bouldin_score-davies_bouldin_score]'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for scikit-learn__scikit-learn-15535: resolved: False
+2026-12-16 00:17:49,898 - INFO - Attempting to stop container sweb.eval.scikit-learn__scikit-learn-15535.rrf_majority_e2...
+2026-12-16 00:18:05,030 - INFO - Attempting to remove container sweb.eval.scikit-learn__scikit-learn-15535.rrf_majority_e2...
+2026-12-16 00:18:05,573 - INFO - Container sweb.eval.scikit-learn__scikit-learn-15535.rrf_majority_e2 removed.
+2026-12-16 00:18:05,573 - INFO - Attempting to remove image sweb.eval.x86_64.scikit-learn__scikit-learn-15535:latest...
+2026-12-16 00:18:05,824 - INFO - Image sweb.eval.x86_64.scikit-learn__scikit-learn-15535:latest removed.

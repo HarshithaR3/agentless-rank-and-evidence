@@ -1,0 +1,59 @@
+2026-12-16 10:54:16,980 - INFO - Environment image sweb.env.arm64.e83e37f52c09532c62acfb:latest found for django__django-13220
+Building instance image sweb.eval.arm64.django__django-13220:latest for django__django-13220
+2026-12-16 10:56:04,692 - INFO - Creating container for django__django-13220...
+2026-12-16 10:56:04,740 - INFO - Container for django__django-13220 created: 6bbd902c6529c422b22cb291e069e9a404b856483d86f4f1e29a66b0ab525ccb
+2026-12-16 10:56:04,814 - INFO - Container for django__django-13220 started: 6bbd902c6529c422b22cb291e069e9a404b856483d86f4f1e29a66b0ab525ccb
+2026-12-16 10:56:04,814 - INFO - Intermediate patch for django__django-13220 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-13220/patch.diff, now applying to container...
+2026-12-16 10:56:04,932 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 10:56:04,960 - INFO - >>>>> Applied Patch:
+patching file django/core/exceptions.py
+
+2026-12-16 10:56:05,454 - INFO - Git diff before:
+diff --git a/django/core/exceptions.py b/django/core/exceptions.py
+index dc084b8692..f05cc6afa9 100644
+--- a/django/core/exceptions.py
++++ b/django/core/exceptions.py
+@@ -98,6 +98,13 @@ NON_FIELD_ERRORS = '__all__'
+ 
+ class ValidationError(Exception):
+     """An error while validating data."""
++    def __eq__(self, other):
++        if not isinstance(other, ValidationError):
++            return False
++        if hasattr(self, 'error_dict') and hasattr(other, 'error_dict'):
++            return self.error_dict == other.error_dict
++        return sorted(self.messages) == sorted(other.messages)
++
+     def __init__(self, message, code=None, params=None):
+         """
+         The `message` argument can be a single error, a list of errors, or a
+2026-12-16 10:56:05,455 - INFO - Eval script for django__django-13220 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-13220/eval.sh; copying to container...
+2026-12-16 10:56:09,459 - INFO - Test runtime: 3.86 seconds
+2026-12-16 10:56:09,459 - INFO - Test output for django__django-13220 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-13220/test_output.txt
+2026-12-16 10:56:09,489 - INFO - Git diff after:
+diff --git a/django/core/exceptions.py b/django/core/exceptions.py
+index dc084b8692..f05cc6afa9 100644
+--- a/django/core/exceptions.py
++++ b/django/core/exceptions.py
+@@ -98,6 +98,13 @@ NON_FIELD_ERRORS = '__all__'
+ 
+ class ValidationError(Exception):
+     """An error while validating data."""
++    def __eq__(self, other):
++        if not isinstance(other, ValidationError):
++            return False
++        if hasattr(self, 'error_dict') and hasattr(other, 'error_dict'):
++            return self.error_dict == other.error_dict
++        return sorted(self.messages) == sorted(other.messages)
++
+     def __init__(self, message, code=None, params=None):
+         """
+         The `message` argument can be a single error, a list of errors, or a
+2026-12-16 10:56:09,489 - INFO - Grading answer for django__django-13220...
+2026-12-16 10:56:09,492 - INFO - report: {'django__django-13220': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_eq (test_exceptions.test_validation_error.TestValidationError)', 'test_eq_nested (test_exceptions.test_validation_error.TestValidationError)', 'test_hash (test_exceptions.test_validation_error.TestValidationError)', 'test_hash_nested (test_exceptions.test_validation_error.TestValidationError)']}, 'PASS_TO_PASS': {'success': ['test_messages_concatenates_error_dict_values (test_exceptions.test_validation_error.TestValidationError)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-13220: resolved: False
+2026-12-16 10:56:09,492 - INFO - Attempting to stop container sweb.eval.django__django-13220.agentless_rrf_semantic_e3...
+2026-12-16 10:56:24,758 - INFO - Attempting to remove container sweb.eval.django__django-13220.agentless_rrf_semantic_e3...
+2026-12-16 10:56:24,805 - INFO - Container sweb.eval.django__django-13220.agentless_rrf_semantic_e3 removed.
+2026-12-16 10:56:24,806 - INFO - Attempting to remove image sweb.eval.arm64.django__django-13220:latest...
+2026-12-16 10:56:25,214 - INFO - Image sweb.eval.arm64.django__django-13220:latest removed.

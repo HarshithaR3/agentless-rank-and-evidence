@@ -1,0 +1,49 @@
+2026-12-16 11:57:00,934 - INFO - Environment image sweb.env.arm64.a33dddf55cdff5d8e23374:latest found for django__django-16229
+Building instance image sweb.eval.arm64.django__django-16229:latest for django__django-16229
+2026-12-16 11:58:29,702 - INFO - Creating container for django__django-16229...
+2026-12-16 11:58:29,743 - INFO - Container for django__django-16229 created: e8b7dc8d454c929ea2adac78062d9d4dd249ac820b2aa54b9a544ff7252f1925
+2026-12-16 11:58:29,826 - INFO - Container for django__django-16229 started: e8b7dc8d454c929ea2adac78062d9d4dd249ac820b2aa54b9a544ff7252f1925
+2026-12-16 11:58:29,826 - INFO - Intermediate patch for django__django-16229 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-16229/patch.diff, now applying to container...
+2026-12-16 11:58:29,951 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 11:58:29,982 - INFO - >>>>> Applied Patch:
+patching file django/contrib/admin/options.py
+
+2026-12-16 11:58:30,478 - INFO - Git diff before:
+diff --git a/django/contrib/admin/options.py b/django/contrib/admin/options.py
+index 6c6ee8cee7..ae479b7cbf 100644
+--- a/django/contrib/admin/options.py
++++ b/django/contrib/admin/options.py
+@@ -791,6 +791,8 @@ class ModelAdmin(BaseModelAdmin):
+             f for f in readonly_fields if f in self.form.declared_fields
+         )
+         form = type(self.form.__name__, (self.form,), new_attrs)
++        for field in form.base_fields.values():
++            field.show_hidden_initial = False
+ 
+         defaults = {
+             "form": form,
+2026-12-16 11:58:30,478 - INFO - Eval script for django__django-16229 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-16229/eval.sh; copying to container...
+2026-12-16 11:58:33,987 - INFO - Test runtime: 3.40 seconds
+2026-12-16 11:58:33,988 - INFO - Test output for django__django-16229 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-16229/test_output.txt
+2026-12-16 11:58:34,012 - INFO - Git diff after:
+diff --git a/django/contrib/admin/options.py b/django/contrib/admin/options.py
+index 6c6ee8cee7..ae479b7cbf 100644
+--- a/django/contrib/admin/options.py
++++ b/django/contrib/admin/options.py
+@@ -791,6 +791,8 @@ class ModelAdmin(BaseModelAdmin):
+             f for f in readonly_fields if f in self.form.declared_fields
+         )
+         form = type(self.form.__name__, (self.form,), new_attrs)
++        for field in form.base_fields.values():
++            field.show_hidden_initial = False
+ 
+         defaults = {
+             "form": form,
+2026-12-16 11:58:34,012 - INFO - Grading answer for django__django-16229...
+2026-12-16 11:58:34,013 - INFO - report: {'django__django-16229': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_callable_default_hidden_widget_value_not_overridden (forms_tests.tests.tests.ModelFormCallableModelDefault)']}, 'PASS_TO_PASS': {'success': ['Test for issue 10405', "If a model's ManyToManyField has blank=True and is saved with no data,", 'test_m2m_field_exclusion (forms_tests.tests.tests.ManyToManyExclusionTestCase)', 'test_empty_field_char (forms_tests.tests.tests.Jinja2EmptyLabelTestCase)', 'test_empty_field_char_none (forms_tests.tests.tests.Jinja2EmptyLabelTestCase)', 'test_empty_field_integer (forms_tests.tests.tests.Jinja2EmptyLabelTestCase)', 'test_get_display_value_on_none (forms_tests.tests.tests.Jinja2EmptyLabelTestCase)', 'test_html_rendering_of_prepopulated_models (forms_tests.tests.tests.Jinja2EmptyLabelTestCase)', 'test_save_empty_label_forms (forms_tests.tests.tests.Jinja2EmptyLabelTestCase)', 'test_boundary_conditions (forms_tests.tests.tests.FormsModelTestCase)', 'test_formfield_initial (forms_tests.tests.tests.FormsModelTestCase)', 'test_unicode_filename (forms_tests.tests.tests.FormsModelTestCase)', 'test_empty_field_char (forms_tests.tests.tests.EmptyLabelTestCase)', 'test_empty_field_char_none (forms_tests.tests.tests.EmptyLabelTestCase)', 'test_empty_field_integer (forms_tests.tests.tests.EmptyLabelTestCase)', 'test_get_display_value_on_none (forms_tests.tests.tests.EmptyLabelTestCase)', 'test_html_rendering_of_prepopulated_models (forms_tests.tests.tests.EmptyLabelTestCase)', 'test_save_empty_label_forms (forms_tests.tests.tests.EmptyLabelTestCase)', 'The initial value for a callable default returning a queryset is the', 'Initial instances for model fields may also be instances (refs #7287)', "If a model's ForeignKey has blank=False and a default, no empty option"], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-16229: resolved: False
+2026-12-16 11:58:34,013 - INFO - Attempting to stop container sweb.eval.django__django-16229.agentless_rrf_semantic_e3...
+2026-12-16 11:58:49,127 - INFO - Attempting to remove container sweb.eval.django__django-16229.agentless_rrf_semantic_e3...
+2026-12-16 11:58:49,156 - INFO - Container sweb.eval.django__django-16229.agentless_rrf_semantic_e3 removed.
+2026-12-16 11:58:49,156 - INFO - Attempting to remove image sweb.eval.arm64.django__django-16229:latest...
+2026-12-16 11:58:49,482 - INFO - Image sweb.eval.arm64.django__django-16229:latest removed.

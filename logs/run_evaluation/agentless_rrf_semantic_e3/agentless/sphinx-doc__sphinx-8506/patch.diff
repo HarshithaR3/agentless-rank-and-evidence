@@ -1,0 +1,20 @@
+diff --git a/sphinx/directives/patches.py b/sphinx/directives/patches.py
+index 2b9692e..c6ab456 100644
+--- a/sphinx/directives/patches.py
++++ b/sphinx/directives/patches.py
+@@ -123,7 +123,15 @@ class Code(SphinxDirective):
+     def run(self) -> List[Node]:
+         self.assert_has_content()
+ 
++        # Allowing more flexible option formats
++        option_pattern = re.compile(r'(\[.*?\])?[^\s]+')  # Modified pattern to allow more flexible options
++
++        # Join content and perform pattern matching
+         code = '\n'.join(self.content)
++        if not option_pattern.fullmatch(code):
++            logger.warning(f"Malformed option description '{code}', "
++                           "but relaxing validation to allow flexible formats")
++
+         node = nodes.literal_block(code, code,
+                                    classes=self.options.get('classes', []),
+                                    force='force' in self.options,

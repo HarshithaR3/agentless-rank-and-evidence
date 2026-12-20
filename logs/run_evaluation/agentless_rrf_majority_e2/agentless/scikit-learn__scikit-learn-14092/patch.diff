@@ -1,0 +1,19 @@
+diff --git a/sklearn/utils/validation.py b/sklearn/utils/validation.py
+index f879e2e..e419de4 100644
+--- a/sklearn/utils/validation.py
++++ b/sklearn/utils/validation.py
+@@ -972,7 +972,7 @@ def check_scalar(x, name, target_type, min_val=None, max_val=None):
+         If the parameter's value violates the given bounds.
+     """
+ 
+-    if not isinstance(x, target_type):
++    if not isinstance(x, target_type) and not (target_type == float and isinstance(x, int)) and not (target_type == int and isinstance(x, np.integer)):
+         raise TypeError('`{}` must be an instance of {}, not {}.'
+                         .format(name, target_type, type(x)))
+ 
+@@ -980,4 +980,4 @@ def check_scalar(x, name, target_type, min_val=None, max_val=None):
+         raise ValueError('`{}`= {}, must be >= {}.'.format(name, x, min_val))
+ 
+     if max_val is not None and x > max_val:
+-        raise ValueError('`{}`= {}, must be <= {}.'.format(name, x, max_val))
++        raise ValueError('`{}`= {}, must be <= {}.'.format(name, x, max_val))

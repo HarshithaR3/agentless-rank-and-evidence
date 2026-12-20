@@ -1,0 +1,23 @@
+diff --git a/sympy/simplify/trigsimp.py b/sympy/simplify/trigsimp.py
+index bd243c1..5c86591 100644
+--- a/sympy/simplify/trigsimp.py
++++ b/sympy/simplify/trigsimp.py
+@@ -531,7 +531,18 @@ def exptrigsimp(expr):
+     from sympy.simplify.fu import hyper_as_trig, TR2i
+     from sympy.simplify.simplify import bottom_up
+ 
++    from sympy import sin, sinc
++
+     def exp_trig(e):
++        # Check for specific patterns to simplify to sin(k) or sinc(k)
++        if e.is_Mul and len(e.args) == 3 and e.args[0] == S.ImaginaryUnit:
++            coeff, exp1, exp2 = e.args
++            if exp1.is_Pow and exp2.is_Pow and exp1.exp == I and exp2.exp == -I:
++                k = exp1.base.as_coeff_exponent(I)[0]
++                if coeff == -S.ImaginaryUnit / 2:
++                    return sin(k)
++                elif coeff == -S.ImaginaryUnit / (2 * k):
++                    return sinc(k)
+         # select the better of e, and e rewritten in terms of exp or trig
+         # functions
+         choices = [e]

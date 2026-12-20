@@ -1,0 +1,17 @@
+diff --git a/sympy/utilities/iterables.py b/sympy/utilities/iterables.py
+index 57371bf..9a3ae32 100644
+--- a/sympy/utilities/iterables.py
++++ b/sympy/utilities/iterables.py
+@@ -2109,7 +2109,12 @@ def uniq(seq, result=None):
+     try:
+         seen = set()
+         result = result or []
++        initial_length = None
++        if hasattr(seq, '__len__'):
++            initial_length = len(seq)
+         for i, s in enumerate(seq):
++            if initial_length is not None and len(seq) != initial_length:
++                raise RuntimeError("list modified during iteration")
+             if not (s in seen or seen.add(s)):
+                 yield s
+     except TypeError:

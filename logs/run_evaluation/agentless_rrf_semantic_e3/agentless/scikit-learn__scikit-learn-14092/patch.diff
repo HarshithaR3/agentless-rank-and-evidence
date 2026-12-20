@@ -1,0 +1,24 @@
+diff --git a/sklearn/utils/validation.py b/sklearn/utils/validation.py
+index f879e2e..3f50bc5 100644
+--- a/sklearn/utils/validation.py
++++ b/sklearn/utils/validation.py
+@@ -972,12 +972,15 @@ def check_scalar(x, name, target_type, min_val=None, max_val=None):
+         If the parameter's value violates the given bounds.
+     """
+ 
+-    if not isinstance(x, target_type):
+-        raise TypeError('`{}` must be an instance of {}, not {}.'
+-                        .format(name, target_type, type(x)))
++    # Convert to target type to allow compatible types, e.g., np.int64 to int.
++    try:
++        x = target_type(x)
++    except (ValueError, TypeError):
++        raise TypeError('`{}` must be convertible to {}, but got value {} of type {}.'
++                        .format(name, target_type, x, type(x)))
+ 
+     if min_val is not None and x < min_val:
+         raise ValueError('`{}`= {}, must be >= {}.'.format(name, x, min_val))
+ 
+     if max_val is not None and x > max_val:
+-        raise ValueError('`{}`= {}, must be <= {}.'.format(name, x, max_val))
++        raise ValueError('`{}`= {}, must be <= {}.'.format(name, x, max_val))

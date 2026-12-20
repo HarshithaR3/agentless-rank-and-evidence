@@ -1,0 +1,45 @@
+2026-12-16 15:46:05,521 - INFO - Environment image sweb.env.arm64.71498c7426dbf05599642f:latest found for pytest-dev__pytest-5227
+Building instance image sweb.eval.arm64.pytest-dev__pytest-5227:latest for pytest-dev__pytest-5227
+2026-12-16 15:46:37,980 - INFO - Creating container for pytest-dev__pytest-5227...
+2026-12-16 15:46:38,034 - INFO - Container for pytest-dev__pytest-5227 created: 5f9eccf3356b8899df58c81b437667e2eedab92b70c5ec3081ca690c0eef128c
+2026-12-16 15:46:38,100 - INFO - Container for pytest-dev__pytest-5227 started: 5f9eccf3356b8899df58c81b437667e2eedab92b70c5ec3081ca690c0eef128c
+2026-12-16 15:46:38,100 - INFO - Intermediate patch for pytest-dev__pytest-5227 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/pytest-dev__pytest-5227/patch.diff, now applying to container...
+2026-12-16 15:46:38,222 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 15:46:38,254 - INFO - >>>>> Applied Patch:
+patching file src/_pytest/logging.py
+
+2026-12-16 15:46:38,333 - INFO - Git diff before:
+diff --git a/src/_pytest/logging.py b/src/_pytest/logging.py
+index 757cb2797..08670d2b2 100644
+--- a/src/_pytest/logging.py
++++ b/src/_pytest/logging.py
+@@ -15,7 +15,7 @@ from _pytest.compat import dummy_context_manager
+ from _pytest.config import create_terminal_writer
+ from _pytest.pathlib import Path
+ 
+-DEFAULT_LOG_FORMAT = "%(filename)-25s %(lineno)4d %(levelname)-8s %(message)s"
++DEFAULT_LOG_FORMAT = "%(levelname)-8s %(name)s:%(filename)s:%(lineno)d %(message)s"
+ DEFAULT_LOG_DATE_FORMAT = "%H:%M:%S"
+2026-12-16 15:46:38,334 - INFO - Eval script for pytest-dev__pytest-5227 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/pytest-dev__pytest-5227/eval.sh; copying to container...
+2026-12-16 15:46:41,557 - INFO - Test runtime: 3.13 seconds
+2026-12-16 15:46:41,558 - INFO - Test output for pytest-dev__pytest-5227 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/pytest-dev__pytest-5227/test_output.txt
+2026-12-16 15:46:41,577 - INFO - Git diff after:
+diff --git a/src/_pytest/logging.py b/src/_pytest/logging.py
+index 757cb2797..08670d2b2 100644
+--- a/src/_pytest/logging.py
++++ b/src/_pytest/logging.py
+@@ -15,7 +15,7 @@ from _pytest.compat import dummy_context_manager
+ from _pytest.config import create_terminal_writer
+ from _pytest.pathlib import Path
+ 
+-DEFAULT_LOG_FORMAT = "%(filename)-25s %(lineno)4d %(levelname)-8s %(message)s"
++DEFAULT_LOG_FORMAT = "%(levelname)-8s %(name)s:%(filename)s:%(lineno)d %(message)s"
+ DEFAULT_LOG_DATE_FORMAT = "%H:%M:%S"
+2026-12-16 15:46:41,577 - INFO - Grading answer for pytest-dev__pytest-5227...
+2026-12-16 15:46:41,579 - INFO - report: {'pytest-dev__pytest-5227': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['testing/logging/test_reporting.py::test_log_cli_enabled_disabled[True]', 'testing/logging/test_reporting.py::test_log_cli_default_level', 'testing/logging/test_reporting.py::test_sections_single_new_line_after_test_outcome'], 'failure': []}, 'PASS_TO_PASS': {'success': ['[100%]', '[', '[100%]------------------------------', 'testing/logging/test_reporting.py::test_live_logging_suspends_capture[True]', 'testing/logging/test_reporting.py::test_live_logging_suspends_capture[False]', 'testing/logging/test_reporting.py::test_nothing_logged', 'testing/logging/test_reporting.py::test_messages_logged', 'testing/logging/test_reporting.py::test_root_logger_affected', 'testing/logging/test_reporting.py::test_log_cli_level_log_level_interaction', 'testing/logging/test_reporting.py::test_setup_logging', 'testing/logging/test_reporting.py::test_teardown_logging', 'testing/logging/test_reporting.py::test_disable_log_capturing', 'testing/logging/test_reporting.py::test_disable_log_capturing_ini', 'testing/logging/test_reporting.py::test_log_cli_enabled_disabled[False]', 'testing/logging/test_reporting.py::test_log_cli_default_level_multiple_tests', 'testing/logging/test_reporting.py::test_log_cli_default_level_sections', 'testing/logging/test_reporting.py::test_live_logs_unknown_sections', 'testing/logging/test_reporting.py::test_log_cli_level', 'testing/logging/test_reporting.py::test_log_cli_ini_level', 'testing/logging/test_reporting.py::test_log_cli_auto_enable[]', 'testing/logging/test_reporting.py::test_log_cli_auto_enable[--log-level=WARNING]', 'testing/logging/test_reporting.py::test_log_cli_auto_enable[--log-file-level=WARNING]', 'testing/logging/test_reporting.py::test_log_cli_auto_enable[--log-cli-level=WARNING]', 'testing/logging/test_reporting.py::test_log_file_cli', 'testing/logging/test_reporting.py::test_log_file_cli_level', 'testing/logging/test_reporting.py::test_log_level_not_changed_by_default', 'testing/logging/test_reporting.py::test_log_file_ini', 'testing/logging/test_reporting.py::test_log_file_ini_level', 'testing/logging/test_reporting.py::test_log_file_unicode', 'testing/logging/test_reporting.py::test_collection_live_logging', 'testing/logging/test_reporting.py::test_collection_logging_to_file', 'testing/logging/test_reporting.py::test_log_in_hooks', 'testing/logging/test_reporting.py::test_log_in_runtest_logreport', 'testing/logging/test_reporting.py::test_log_set_path'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for pytest-dev__pytest-5227: resolved: True
+2026-12-16 15:46:41,579 - INFO - Attempting to stop container sweb.eval.pytest-dev__pytest-5227.agentless_rrf_semantic_e3...
+2026-12-16 15:46:56,656 - INFO - Attempting to remove container sweb.eval.pytest-dev__pytest-5227.agentless_rrf_semantic_e3...
+2026-12-16 15:46:56,982 - INFO - Container sweb.eval.pytest-dev__pytest-5227.agentless_rrf_semantic_e3 removed.
+2026-12-16 15:46:56,982 - INFO - Attempting to remove image sweb.eval.arm64.pytest-dev__pytest-5227:latest...
+2026-12-16 15:46:57,235 - INFO - Image sweb.eval.arm64.pytest-dev__pytest-5227:latest removed.

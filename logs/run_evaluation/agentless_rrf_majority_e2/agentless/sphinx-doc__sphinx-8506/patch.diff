@@ -1,0 +1,14 @@
+diff --git a/sphinx/directives/patches.py b/sphinx/directives/patches.py
+index 2b9692e..2874353 100644
+--- a/sphinx/directives/patches.py
++++ b/sphinx/directives/patches.py
+@@ -100,7 +100,8 @@ class ListTable(tables.ListTable):
+ 
+     def make_title(self) -> Tuple[nodes.title, List[system_message]]:
+         title, message = super().make_title()
+-        if title:
++        # Allow more flexible option descriptions
++        if title and not re.match(r'^\[.*\]$', title.astext()):
+             set_source_info(self, title)
+ 
+         return title, message

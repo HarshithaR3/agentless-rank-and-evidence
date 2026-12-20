@@ -1,0 +1,51 @@
+2026-12-16 15:43:12,747 - INFO - Environment image sweb.env.arm64.15539247fbef7d28c70168:latest found for pylint-dev__pylint-6506
+Building instance image sweb.eval.arm64.pylint-dev__pylint-6506:latest for pylint-dev__pylint-6506
+2026-12-16 15:43:51,515 - INFO - Creating container for pylint-dev__pylint-6506...
+2026-12-16 15:43:51,564 - INFO - Container for pylint-dev__pylint-6506 created: e1e7e6b282952d34cf2b58c9153a107a52f797ef772de8e6a75391e43910e3ce
+2026-12-16 15:43:51,660 - INFO - Container for pylint-dev__pylint-6506 started: e1e7e6b282952d34cf2b58c9153a107a52f797ef772de8e6a75391e43910e3ce
+2026-12-16 15:43:51,660 - INFO - Intermediate patch for pylint-dev__pylint-6506 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/pylint-dev__pylint-6506/patch.diff, now applying to container...
+2026-12-16 15:43:51,796 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 15:43:51,827 - INFO - >>>>> Applied Patch:
+patching file pylint/config/config_initialization.py
+
+2026-12-16 15:43:51,964 - INFO - Git diff before:
+diff --git a/pylint/config/config_initialization.py b/pylint/config/config_initialization.py
+index 24e453a73..3c8ff95d8 100644
+--- a/pylint/config/config_initialization.py
++++ b/pylint/config/config_initialization.py
+@@ -82,7 +82,8 @@ def _config_initialization(
+     if unrecognized_options:
+         msg = ", ".join(unrecognized_options)
+         linter.add_message("unrecognized-option", line=0, args=msg)
+-        raise _UnrecognizedOptionError(options=unrecognized_options)
++        print(f"Error: Unrecognized option(s) found: {msg}")
++        sys.exit(2)
+ 
+     # Set the current module to configuration as we don't know where
+     # the --load-plugins key is coming from
+2026-12-16 15:43:51,965 - INFO - Eval script for pylint-dev__pylint-6506 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/pylint-dev__pylint-6506/eval.sh; copying to container...
+2026-12-16 15:43:55,162 - INFO - Test runtime: 3.04 seconds
+2026-12-16 15:43:55,163 - INFO - Test output for pylint-dev__pylint-6506 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/pylint-dev__pylint-6506/test_output.txt
+2026-12-16 15:43:55,182 - INFO - Git diff after:
+diff --git a/pylint/config/config_initialization.py b/pylint/config/config_initialization.py
+index 24e453a73..3c8ff95d8 100644
+--- a/pylint/config/config_initialization.py
++++ b/pylint/config/config_initialization.py
+@@ -82,7 +82,8 @@ def _config_initialization(
+     if unrecognized_options:
+         msg = ", ".join(unrecognized_options)
+         linter.add_message("unrecognized-option", line=0, args=msg)
+-        raise _UnrecognizedOptionError(options=unrecognized_options)
++        print(f"Error: Unrecognized option(s) found: {msg}")
++        sys.exit(2)
+ 
+     # Set the current module to configuration as we don't know where
+     # the --load-plugins key is coming from
+2026-12-16 15:43:55,182 - INFO - Grading answer for pylint-dev__pylint-6506...
+2026-12-16 15:43:55,185 - INFO - report: {'pylint-dev__pylint-6506': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['tests/config/test_config.py::test_unknown_option_name', 'tests/config/test_config.py::test_unknown_short_option_name']}, 'PASS_TO_PASS': {'success': [], 'failure': ['tests/config/test_config.py::test_can_read_toml_env_variable', 'tests/config/test_config.py::test_unknown_message_id', 'tests/config/test_config.py::test_unknown_confidence', 'tests/config/test_config.py::test_unknown_yes_no', 'tests/config/test_config.py::test_unknown_py_version', 'tests/config/test_config.py::test_short_verbose']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for pylint-dev__pylint-6506: resolved: False
+2026-12-16 15:43:55,185 - INFO - Attempting to stop container sweb.eval.pylint-dev__pylint-6506.agentless_rrf_semantic_e3...
+2026-12-16 15:44:10,272 - INFO - Attempting to remove container sweb.eval.pylint-dev__pylint-6506.agentless_rrf_semantic_e3...
+2026-12-16 15:44:10,316 - INFO - Container sweb.eval.pylint-dev__pylint-6506.agentless_rrf_semantic_e3 removed.
+2026-12-16 15:44:10,316 - INFO - Attempting to remove image sweb.eval.arm64.pylint-dev__pylint-6506:latest...
+2026-12-16 15:44:10,593 - INFO - Image sweb.eval.arm64.pylint-dev__pylint-6506:latest removed.

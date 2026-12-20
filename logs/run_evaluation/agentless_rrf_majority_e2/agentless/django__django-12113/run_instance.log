@@ -1,0 +1,51 @@
+2026-12-15 18:33:53,890 - INFO - Environment image sweb.env.arm64.a18371b03f944585b4f08c:latest found for django__django-12113
+Building instance image sweb.eval.arm64.django__django-12113:latest for django__django-12113
+2026-12-15 18:35:49,296 - INFO - Creating container for django__django-12113...
+2026-12-15 18:35:49,342 - INFO - Container for django__django-12113 created: 83e09e3392f351c0bb7aa740f2ca18d4ed04f52fd716f952d12e4e10dea11d26
+2026-12-15 18:35:49,415 - INFO - Container for django__django-12113 started: 83e09e3392f351c0bb7aa740f2ca18d4ed04f52fd716f952d12e4e10dea11d26
+2026-12-15 18:35:49,415 - INFO - Intermediate patch for django__django-12113 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-12113/patch.diff, now applying to container...
+2026-12-15 18:35:49,532 - INFO - Failed to apply patch to container, trying again...
+2026-12-15 18:35:49,560 - INFO - >>>>> Applied Patch:
+patching file django/db/backends/sqlite3/base.py
+
+2026-12-15 18:35:50,130 - INFO - Git diff before:
+diff --git a/django/db/backends/sqlite3/base.py b/django/db/backends/sqlite3/base.py
+index a3ae1f048e..8d17de3525 100644
+--- a/django/db/backends/sqlite3/base.py
++++ b/django/db/backends/sqlite3/base.py
+@@ -260,6 +260,9 @@ class DatabaseWrapper(BaseDatabaseWrapper):
+     @async_unsafe
+     def close(self):
+         self.validate_thread_sharing()
++        if self.connection is not None:
++            self.connection.close()
++            self.connection = None
+         # If database is in memory, closing the connection destroys the
+         # database. To prevent accidental data loss, ignore close requests on
+         # an in-memory db.
+2026-12-15 18:35:50,131 - INFO - Eval script for django__django-12113 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-12113/eval.sh; copying to container...
+2026-12-15 18:35:54,487 - INFO - Test runtime: 4.10 seconds
+2026-12-15 18:35:54,487 - INFO - Test output for django__django-12113 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-12113/test_output.txt
+2026-12-15 18:35:54,508 - INFO - Git diff after:
+diff --git a/django/db/backends/sqlite3/base.py b/django/db/backends/sqlite3/base.py
+index a3ae1f048e..8d17de3525 100644
+--- a/django/db/backends/sqlite3/base.py
++++ b/django/db/backends/sqlite3/base.py
+@@ -260,6 +260,9 @@ class DatabaseWrapper(BaseDatabaseWrapper):
+     @async_unsafe
+     def close(self):
+         self.validate_thread_sharing()
++        if self.connection is not None:
++            self.connection.close()
++            self.connection = None
+         # If database is in memory, closing the connection destroys the
+         # database. To prevent accidental data loss, ignore close requests on
+         # an in-memory db.
+2026-12-15 18:35:54,509 - INFO - Grading answer for django__django-12113...
+2026-12-15 18:35:54,510 - INFO - report: {'django__django-12113': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_custom_test_name (backends.sqlite.test_creation.TestDbSignatureTests)']}, 'PASS_TO_PASS': {'success': [], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-12113: resolved: False
+2026-12-15 18:35:54,510 - INFO - Attempting to stop container sweb.eval.django__django-12113.rrf_majority_e2...
+2026-12-15 18:36:09,620 - INFO - Attempting to remove container sweb.eval.django__django-12113.rrf_majority_e2...
+2026-12-15 18:36:09,650 - INFO - Container sweb.eval.django__django-12113.rrf_majority_e2 removed.
+2026-12-15 18:36:09,650 - INFO - Attempting to remove image sweb.eval.arm64.django__django-12113:latest...
+2026-12-15 18:36:09,893 - INFO - Image sweb.eval.arm64.django__django-12113:latest removed.

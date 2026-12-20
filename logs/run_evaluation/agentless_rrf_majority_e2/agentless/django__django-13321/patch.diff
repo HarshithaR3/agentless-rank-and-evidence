@@ -1,0 +1,15 @@
+diff --git a/django/contrib/sessions/backends/base.py b/django/contrib/sessions/backends/base.py
+index 3174ba6..46a4771 100644
+--- a/django/contrib/sessions/backends/base.py
++++ b/django/contrib/sessions/backends/base.py
+@@ -132,6 +132,10 @@ class SessionBase:
+ 
+     def _legacy_decode(self, session_data):
+         # RemovedInDjango40Warning: pre-Django 3.1 format will be invalid.
++        # Add padding to the base64 string if necessary
++        missing_padding = len(session_data) % 4
++        if missing_padding:
++            session_data += '=' * (4 - missing_padding)
+         encoded_data = base64.b64decode(session_data.encode('ascii'))
+         try:
+             # could produce ValueError if there is no ':'

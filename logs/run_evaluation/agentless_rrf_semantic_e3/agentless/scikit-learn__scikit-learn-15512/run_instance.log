@@ -1,0 +1,89 @@
+2026-12-16 16:36:16,452 - INFO - Environment image sweb.env.x86_64.aa92880033da20ca313928:latest found for scikit-learn__scikit-learn-15512
+Building instance image sweb.eval.x86_64.scikit-learn__scikit-learn-15512:latest for scikit-learn__scikit-learn-15512
+2026-12-16 16:41:46,618 - INFO - Creating container for scikit-learn__scikit-learn-15512...
+2026-12-16 16:41:46,666 - INFO - Container for scikit-learn__scikit-learn-15512 created: 1986169a656eb3f99ff46e06ff6a2a163fc81f4f42f3f13d86c6d2d3d98abad8
+2026-12-16 16:41:46,735 - INFO - Container for scikit-learn__scikit-learn-15512 started: 1986169a656eb3f99ff46e06ff6a2a163fc81f4f42f3f13d86c6d2d3d98abad8
+2026-12-16 16:41:46,736 - INFO - Intermediate patch for scikit-learn__scikit-learn-15512 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/scikit-learn__scikit-learn-15512/patch.diff, now applying to container...
+2026-12-16 16:41:46,948 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 16:41:47,005 - INFO - >>>>> Applied Patch:
+patching file sklearn/cluster/_affinity_propagation.py
+
+2026-12-16 16:41:47,366 - INFO - Git diff before:
+diff --git a/sklearn/cluster/_affinity_propagation.py b/sklearn/cluster/_affinity_propagation.py
+index 4806afee90..0ba5a87c31 100644
+--- a/sklearn/cluster/_affinity_propagation.py
++++ b/sklearn/cluster/_affinity_propagation.py
+@@ -189,11 +189,12 @@ def affinity_propagation(S, preference=None, convergence_iter=15, max_iter=200,
+         e[:, it % convergence_iter] = E
+         K = np.sum(E, axis=0)
+ 
++        unconverged = True
+         if it >= convergence_iter:
+             se = np.sum(e, axis=1)
+             unconverged = (np.sum((se == convergence_iter) + (se == 0))
+                            != n_samples)
+-            if (not unconverged and (K > 0)) or (it == max_iter):
++            if (not unconverged and (K > 0)):
+                 if verbose:
+                     print("Converged after %d iterations." % it)
+                 break
+@@ -219,11 +220,11 @@ def affinity_propagation(S, preference=None, convergence_iter=15, max_iter=200,
+         # Reduce labels to a sorted, gapless, list
+         cluster_centers_indices = np.unique(labels)
+         labels = np.searchsorted(cluster_centers_indices, labels)
+-    else:
+-        warnings.warn("Affinity propagation did not converge, this model "
++    if unconverged:
++        warnings.warn("Affinity propagation did not converge after %d iterations, this model "
+                       "will not have any cluster centers.", ConvergenceWarning)
+         labels = np.array([-1] * n_samples)
+-        cluster_centers_indices = []
++        cluster_centers_indices = np.array([], dtype=int)
+ 
+     if return_n_iter:
+         return cluster_centers_indices, labels, it + 1
+2026-12-16 16:41:47,366 - INFO - Eval script for scikit-learn__scikit-learn-15512 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/scikit-learn__scikit-learn-15512/eval.sh; copying to container...
+2026-12-16 16:41:53,152 - INFO - Test runtime: 5.58 seconds
+2026-12-16 16:41:53,152 - INFO - Test output for scikit-learn__scikit-learn-15512 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/scikit-learn__scikit-learn-15512/test_output.txt
+2026-12-16 16:41:53,214 - INFO - Git diff after:
+diff --git a/sklearn/cluster/_affinity_propagation.py b/sklearn/cluster/_affinity_propagation.py
+index 4806afee90..0ba5a87c31 100644
+--- a/sklearn/cluster/_affinity_propagation.py
++++ b/sklearn/cluster/_affinity_propagation.py
+@@ -189,11 +189,12 @@ def affinity_propagation(S, preference=None, convergence_iter=15, max_iter=200,
+         e[:, it % convergence_iter] = E
+         K = np.sum(E, axis=0)
+ 
++        unconverged = True
+         if it >= convergence_iter:
+             se = np.sum(e, axis=1)
+             unconverged = (np.sum((se == convergence_iter) + (se == 0))
+                            != n_samples)
+-            if (not unconverged and (K > 0)) or (it == max_iter):
++            if (not unconverged and (K > 0)):
+                 if verbose:
+                     print("Converged after %d iterations." % it)
+                 break
+@@ -219,11 +220,11 @@ def affinity_propagation(S, preference=None, convergence_iter=15, max_iter=200,
+         # Reduce labels to a sorted, gapless, list
+         cluster_centers_indices = np.unique(labels)
+         labels = np.searchsorted(cluster_centers_indices, labels)
+-    else:
+-        warnings.warn("Affinity propagation did not converge, this model "
++    if unconverged:
++        warnings.warn("Affinity propagation did not converge after %d iterations, this model "
+                       "will not have any cluster centers.", ConvergenceWarning)
+         labels = np.array([-1] * n_samples)
+-        cluster_centers_indices = []
++        cluster_centers_indices = np.array([], dtype=int)
+ 
+     if return_n_iter:
+         return cluster_centers_indices, labels, it + 1
+2026-12-16 16:41:53,214 - INFO - Grading answer for scikit-learn__scikit-learn-15512...
+2026-12-16 16:41:53,216 - INFO - report: {'scikit-learn__scikit-learn-15512': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_non_convergence_regressiontest'], 'failure': []}, 'PASS_TO_PASS': {'success': ['sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation', 'sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_predict', 'sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_predict_error', 'sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_fit_non_convergence', 'sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_equal_mutual_similarities', 'sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_predict_non_convergence', 'sklearn/cluster/tests/test_affinity_propagation.py::test_equal_similarities_and_preferences', 'sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_convergence_warning_dense_sparse[centers0]', 'sklearn/cluster/tests/test_affinity_propagation.py::test_affinity_propagation_convergence_warning_dense_sparse[centers1]'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for scikit-learn__scikit-learn-15512: resolved: True
+2026-12-16 16:41:53,216 - INFO - Attempting to stop container sweb.eval.scikit-learn__scikit-learn-15512.agentless_rrf_semantic_e3...
+2026-12-16 16:42:08,345 - INFO - Attempting to remove container sweb.eval.scikit-learn__scikit-learn-15512.agentless_rrf_semantic_e3...
+2026-12-16 16:42:08,385 - INFO - Container sweb.eval.scikit-learn__scikit-learn-15512.agentless_rrf_semantic_e3 removed.
+2026-12-16 16:42:08,385 - INFO - Attempting to remove image sweb.eval.x86_64.scikit-learn__scikit-learn-15512:latest...
+2026-12-16 16:42:08,625 - INFO - Image sweb.eval.x86_64.scikit-learn__scikit-learn-15512:latest removed.

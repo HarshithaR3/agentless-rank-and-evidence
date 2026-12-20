@@ -1,0 +1,18 @@
+diff --git a/src/_pytest/terminal.py b/src/_pytest/terminal.py
+index 400ae0b..f73c947 100644
+--- a/src/_pytest/terminal.py
++++ b/src/_pytest/terminal.py
+@@ -605,6 +605,13 @@ class TerminalReporter(object):
+ 
+     def pytest_collection_finish(self, session):
+         self.report_collect(True)
++        if self.config.option.showfixtures:
++            self._tw.sep("=", "fixtures defined from {}".format(self.startdir))
++            for fixturedef in session._fixturemanager._arg2fixturedefs.values():
++                for fixture in fixturedef:
++                    self._tw.line(
++                        "{} [scope: {}]".format(fixture.argname, fixture.scope)
++                    )
+ 
+         if self.config.getoption("collectonly"):
+             self._printcollecteditems(session.items)

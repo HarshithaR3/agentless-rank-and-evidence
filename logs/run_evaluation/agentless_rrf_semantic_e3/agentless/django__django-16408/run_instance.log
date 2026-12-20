@@ -1,0 +1,49 @@
+2026-12-16 12:01:46,818 - INFO - Environment image sweb.env.arm64.c70909fdac4897d1c685df:latest found for django__django-16408
+Building instance image sweb.eval.arm64.django__django-16408:latest for django__django-16408
+2026-12-16 12:03:13,003 - INFO - Creating container for django__django-16408...
+2026-12-16 12:03:13,048 - INFO - Container for django__django-16408 created: f4ab26f80db902d6e3bc30d8eb2b40cdc4f63cc594adf3556dbfefeaa823ea43
+2026-12-16 12:03:13,125 - INFO - Container for django__django-16408 started: f4ab26f80db902d6e3bc30d8eb2b40cdc4f63cc594adf3556dbfefeaa823ea43
+2026-12-16 12:03:13,125 - INFO - Intermediate patch for django__django-16408 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-16408/patch.diff, now applying to container...
+2026-12-16 12:03:13,246 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 12:03:13,273 - INFO - >>>>> Applied Patch:
+patching file django/db/models/sql/query.py
+
+2026-12-16 12:03:13,714 - INFO - Git diff before:
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 0aa07e0b99..6ebe63e108 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -1832,7 +1832,7 @@ class Query(BaseExpression):
+                 nullable,
+                 filtered_relation=filtered_relation,
+             )
+-            reuse = can_reuse if join.m2m or reuse_with_filtered_relation else None
++            reuse = can_reuse if join.m2m else None
+             alias = self.join(
+                 connection,
+                 reuse=reuse,
+2026-12-16 12:03:13,714 - INFO - Eval script for django__django-16408 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-16408/eval.sh; copying to container...
+2026-12-16 12:03:16,544 - INFO - Test runtime: 2.77 seconds
+2026-12-16 12:03:16,544 - INFO - Test output for django__django-16408 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-16408/test_output.txt
+2026-12-16 12:03:16,564 - INFO - Git diff after:
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 0aa07e0b99..6ebe63e108 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -1832,7 +1832,7 @@ class Query(BaseExpression):
+                 nullable,
+                 filtered_relation=filtered_relation,
+             )
+-            reuse = can_reuse if join.m2m or reuse_with_filtered_relation else None
++            reuse = can_reuse if join.m2m else None
+             alias = self.join(
+                 connection,
+                 reuse=reuse,
+2026-12-16 12:03:16,564 - INFO - Grading answer for django__django-16408...
+2026-12-16 12:03:16,565 - INFO - report: {'django__django-16408': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_multilevel_reverse_fk_cyclic_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_multilevel_reverse_fk_cyclic_select_related)', 'test_multilevel_reverse_fk_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_multilevel_reverse_fk_select_related)']}, 'PASS_TO_PASS': {'success': ['test_foreign_key (known_related_objects.tests.ExistingRelatedInstancesTests.test_foreign_key)', 'test_foreign_key_multiple_prefetch (known_related_objects.tests.ExistingRelatedInstancesTests.test_foreign_key_multiple_prefetch)', 'test_foreign_key_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_foreign_key_prefetch_related)', 'test_one_to_one (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one)', 'test_one_to_one_multi_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one_multi_prefetch_related)', 'test_one_to_one_multi_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one_multi_select_related)', 'test_one_to_one_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one_prefetch_related)', 'test_one_to_one_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one_select_related)', 'test_queryset_and (known_related_objects.tests.ExistingRelatedInstancesTests.test_queryset_and)', 'test_queryset_or (known_related_objects.tests.ExistingRelatedInstancesTests.test_queryset_or)', 'test_queryset_or_different_cached_items (known_related_objects.tests.ExistingRelatedInstancesTests.test_queryset_or_different_cached_items)', 'test_queryset_or_only_one_with_precache (known_related_objects.tests.ExistingRelatedInstancesTests.test_queryset_or_only_one_with_precache)', 'test_reverse_fk_select_related_multiple (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_fk_select_related_multiple)', 'test_reverse_one_to_one (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one)', 'test_reverse_one_to_one_multi_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one_multi_prefetch_related)', 'test_reverse_one_to_one_multi_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one_multi_select_related)', 'test_reverse_one_to_one_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one_prefetch_related)', 'test_reverse_one_to_one_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one_select_related)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-16408: resolved: False
+2026-12-16 12:03:16,565 - INFO - Attempting to stop container sweb.eval.django__django-16408.agentless_rrf_semantic_e3...
+2026-12-16 12:03:31,692 - INFO - Attempting to remove container sweb.eval.django__django-16408.agentless_rrf_semantic_e3...
+2026-12-16 12:03:31,721 - INFO - Container sweb.eval.django__django-16408.agentless_rrf_semantic_e3 removed.
+2026-12-16 12:03:31,721 - INFO - Attempting to remove image sweb.eval.arm64.django__django-16408:latest...
+2026-12-16 12:03:31,942 - INFO - Image sweb.eval.arm64.django__django-16408:latest removed.

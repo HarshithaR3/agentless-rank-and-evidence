@@ -1,0 +1,24 @@
+diff --git a/sympy/matrices/expressions/blockmatrix.py b/sympy/matrices/expressions/blockmatrix.py
+index 0612235..1b05b56 100644
+--- a/sympy/matrices/expressions/blockmatrix.py
++++ b/sympy/matrices/expressions/blockmatrix.py
+@@ -235,15 +235,13 @@ class BlockMatrix(MatrixExpr):
+     def _entry(self, i, j, **kwargs):
+         # Find row entry
+         for row_block, numrows in enumerate(self.rowblocksizes):
+-            if (i < numrows) != False:
++            if i < numrows:
+                 break
+-            else:
+-                i -= numrows
++            i -= numrows
+         for col_block, numcols in enumerate(self.colblocksizes):
+-            if (j < numcols) != False:
++            if j < numcols:
+                 break
+-            else:
+-                j -= numcols
++            j -= numcols
+         return self.blocks[row_block, col_block][i, j]
+ 
+     @property

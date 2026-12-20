@@ -1,0 +1,21 @@
+diff --git a/django/db/models/fields/related.py b/django/db/models/fields/related.py
+index d685b12..9e321fe 100644
+--- a/django/db/models/fields/related.py
++++ b/django/db/models/fields/related.py
+@@ -1239,6 +1239,16 @@ class ManyToManyField(RelatedField):
+                 )
+             )
+ 
++        if self.remote_field.symmetrical and self.remote_field.related_name:
++            warnings.append(
++                checks.Warning(
++                    'Defining a related_name on a symmetrical ManyToManyField '
++                    'has no effect.',
++                    obj=self,
++                    id='fields.W344',
++                )
++            )
++
+         if self._validators:
+             warnings.append(
+                 checks.Warning(

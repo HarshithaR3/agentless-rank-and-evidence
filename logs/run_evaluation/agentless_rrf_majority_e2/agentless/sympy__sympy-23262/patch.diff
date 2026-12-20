@@ -1,0 +1,13 @@
+diff --git a/sympy/printing/codeprinter.py b/sympy/printing/codeprinter.py
+index 971a180..09ff9f1 100644
+--- a/sympy/printing/codeprinter.py
++++ b/sympy/printing/codeprinter.py
+@@ -39,6 +39,8 @@ def _convert_python_lists(arg):
+         from sympy.codegen.abstract_nodes import List
+         return List(*(_convert_python_lists(e) for e in arg))
+     elif isinstance(arg, tuple):
++        if len(arg) == 1:
++            return (arg[0],)  # Ensure single-element tuple has a trailing comma
+         return tuple(_convert_python_lists(e) for e in arg)
+     else:
+         return arg

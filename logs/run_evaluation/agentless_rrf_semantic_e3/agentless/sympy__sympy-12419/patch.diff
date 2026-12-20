@@ -1,0 +1,19 @@
+diff --git a/sympy/assumptions/refine.py b/sympy/assumptions/refine.py
+index 9239abf..65176ac 100644
+--- a/sympy/assumptions/refine.py
++++ b/sympy/assumptions/refine.py
+@@ -1,3 +1,4 @@
++
+ from __future__ import print_function, division
+ 
+ from sympy.core import S, Add, Expr, Basic
+@@ -26,6 +27,9 @@ def refine(expr, assumptions=True):
+     if not isinstance(expr, Basic):
+         return expr
+     if not expr.is_Atom:
++        if expr.is_Matrix and ask(Q.orthogonal(expr), assumptions):
++            from sympy.matrices import Identity
++            return Identity(expr.shape[0])
+         args = [refine(arg, assumptions) for arg in expr.args]
+         # TODO: this will probably not work with Integral or Polynomial
+         expr = expr.func(*args)

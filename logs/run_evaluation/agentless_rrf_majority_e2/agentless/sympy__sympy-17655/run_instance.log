@@ -1,0 +1,55 @@
+2026-12-16 01:08:11,989 - INFO - Environment image sweb.env.arm64.c795f4b88616b8462021ed:latest found for sympy__sympy-17655
+Building instance image sweb.eval.arm64.sympy__sympy-17655:latest for sympy__sympy-17655
+2026-12-16 01:09:33,829 - INFO - Creating container for sympy__sympy-17655...
+2026-12-16 01:09:33,886 - INFO - Container for sympy__sympy-17655 created: 53943356a3876301fb55944bc9902a95a762f84edd2e0f6dfb00e6e246f87277
+2026-12-16 01:09:33,969 - INFO - Container for sympy__sympy-17655 started: 53943356a3876301fb55944bc9902a95a762f84edd2e0f6dfb00e6e246f87277
+2026-12-16 01:09:33,970 - INFO - Intermediate patch for sympy__sympy-17655 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-17655/patch.diff, now applying to container...
+2026-12-16 01:09:34,110 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 01:09:34,143 - INFO - >>>>> Applied Patch:
+patching file sympy/geometry/point.py
+
+2026-12-16 01:09:34,532 - INFO - Git diff before:
+diff --git a/sympy/geometry/point.py b/sympy/geometry/point.py
+index 7c978c47be..7d4f2a9230 100644
+--- a/sympy/geometry/point.py
++++ b/sympy/geometry/point.py
+@@ -213,6 +213,11 @@ def __add__(self, other):
+         sympy.geometry.point.Point.translate
+ 
+         """
++        from sympy.core.mul import Mul
++        if isinstance(other, Mul):
++            coeff, pt = other.as_coeff_Mul()
++            if isinstance(pt, Point):
++                other = Point([coeff * c for c in pt])
+         try:
+             s, o = Point._normalize_dimension(self, Point(other, evaluate=False))
+         except TypeError:
+2026-12-16 01:09:34,532 - INFO - Eval script for sympy__sympy-17655 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-17655/eval.sh; copying to container...
+2026-12-16 01:09:47,882 - INFO - Test runtime: 13.15 seconds
+2026-12-16 01:09:47,883 - INFO - Test output for sympy__sympy-17655 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-17655/test_output.txt
+2026-12-16 01:09:47,910 - INFO - Git diff after:
+diff --git a/sympy/geometry/point.py b/sympy/geometry/point.py
+index 7c978c47be..7d4f2a9230 100644
+--- a/sympy/geometry/point.py
++++ b/sympy/geometry/point.py
+@@ -213,6 +213,11 @@ def __add__(self, other):
+         sympy.geometry.point.Point.translate
+ 
+         """
++        from sympy.core.mul import Mul
++        if isinstance(other, Mul):
++            coeff, pt = other.as_coeff_Mul()
++            if isinstance(pt, Point):
++                other = Point([coeff * c for c in pt])
+         try:
+             s, o = Point._normalize_dimension(self, Point(other, evaluate=False))
+         except TypeError:
+2026-12-16 01:09:47,910 - INFO - Grading answer for sympy__sympy-17655...
+2026-12-16 01:09:47,911 - INFO - report: {'sympy__sympy-17655': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_point', 'test_point3D']}, 'PASS_TO_PASS': {'success': ['test_Point2D', 'test_issue_9214', 'test_issue_11617', 'test_transform', 'test_concyclic_doctest_bug', 'test_arguments', 'test_unit', 'test_dot', 'test__normalize_dimension'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-17655: resolved: False
+2026-12-16 01:09:47,912 - INFO - Attempting to stop container sweb.eval.sympy__sympy-17655.rrf_majority_e2...
+2026-12-16 01:10:03,030 - INFO - Attempting to remove container sweb.eval.sympy__sympy-17655.rrf_majority_e2...
+2026-12-16 01:10:03,076 - INFO - Container sweb.eval.sympy__sympy-17655.rrf_majority_e2 removed.
+2026-12-16 01:10:03,076 - INFO - Attempting to remove image sweb.eval.arm64.sympy__sympy-17655:latest...
+2026-12-16 01:10:03,349 - INFO - Image sweb.eval.arm64.sympy__sympy-17655:latest removed.

@@ -1,0 +1,59 @@
+2026-12-16 18:20:23,426 - INFO - Environment image sweb.env.arm64.c795f4b88616b8462021ed:latest found for sympy__sympy-24152
+Building instance image sweb.eval.arm64.sympy__sympy-24152:latest for sympy__sympy-24152
+2026-12-16 18:21:47,377 - INFO - Creating container for sympy__sympy-24152...
+2026-12-16 18:21:47,436 - INFO - Container for sympy__sympy-24152 created: f0f3ae1eb697b24ac56b01e2a562ce9e2f5fe6c56e905186d9b02dd3ece5090b
+2026-12-16 18:21:47,517 - INFO - Container for sympy__sympy-24152 started: f0f3ae1eb697b24ac56b01e2a562ce9e2f5fe6c56e905186d9b02dd3ece5090b
+2026-12-16 18:21:47,517 - INFO - Intermediate patch for sympy__sympy-24152 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-24152/patch.diff, now applying to container...
+2026-12-16 18:21:47,633 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 18:21:47,661 - INFO - >>>>> Applied Patch:
+patching file sympy/physics/quantum/tensorproduct.py
+
+2026-12-16 18:21:48,047 - INFO - Git diff before:
+diff --git a/sympy/physics/quantum/tensorproduct.py b/sympy/physics/quantum/tensorproduct.py
+index 78accaf295..c0f21a2449 100644
+--- a/sympy/physics/quantum/tensorproduct.py
++++ b/sympy/physics/quantum/tensorproduct.py
+@@ -246,9 +246,10 @@ def _eval_expand_tensorproduct(self, **hints):
+             if isinstance(args[i], Add):
+                 for aa in args[i].args:
+                     tp = TensorProduct(*args[:i] + (aa,) + args[i + 1:])
+-                    if isinstance(tp, TensorProduct):
+-                        tp = tp._eval_expand_tensorproduct()
+-                    add_args.append(tp)
++                    c_part, nc_part = tp.args_cnc()
++                    if len(nc_part) == 1 and isinstance(nc_part[0], TensorProduct):
++                        nc_part = (nc_part[0]._eval_expand_tensorproduct(),)
++                    add_args.append(Mul(*c_part) * Mul(*nc_part))
+                 break
+ 
+         if add_args:
+2026-12-16 18:21:48,047 - INFO - Eval script for sympy__sympy-24152 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-24152/eval.sh; copying to container...
+2026-12-16 18:21:51,776 - INFO - Test runtime: 3.61 seconds
+2026-12-16 18:21:51,777 - INFO - Test output for sympy__sympy-24152 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-24152/test_output.txt
+2026-12-16 18:21:51,803 - INFO - Git diff after:
+diff --git a/sympy/physics/quantum/tensorproduct.py b/sympy/physics/quantum/tensorproduct.py
+index 78accaf295..c0f21a2449 100644
+--- a/sympy/physics/quantum/tensorproduct.py
++++ b/sympy/physics/quantum/tensorproduct.py
+@@ -246,9 +246,10 @@ def _eval_expand_tensorproduct(self, **hints):
+             if isinstance(args[i], Add):
+                 for aa in args[i].args:
+                     tp = TensorProduct(*args[:i] + (aa,) + args[i + 1:])
+-                    if isinstance(tp, TensorProduct):
+-                        tp = tp._eval_expand_tensorproduct()
+-                    add_args.append(tp)
++                    c_part, nc_part = tp.args_cnc()
++                    if len(nc_part) == 1 and isinstance(nc_part[0], TensorProduct):
++                        nc_part = (nc_part[0]._eval_expand_tensorproduct(),)
++                    add_args.append(Mul(*c_part) * Mul(*nc_part))
+                 break
+ 
+         if add_args:
+2026-12-16 18:21:51,803 - INFO - Grading answer for sympy__sympy-24152...
+2026-12-16 18:21:51,804 - INFO - report: {'sympy__sympy-24152': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_tensor_product_expand'], 'failure': []}, 'PASS_TO_PASS': {'success': ['test_sparse_matrices', 'test_tensor_product_dagger', 'test_tensor_product_abstract', 'test_tensor_product_commutator', 'test_tensor_product_simp', 'test_issue_5923'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-24152: resolved: True
+2026-12-16 18:21:51,804 - INFO - Attempting to stop container sweb.eval.sympy__sympy-24152.agentless_rrf_semantic_e3...
+2026-12-16 18:22:06,917 - INFO - Attempting to remove container sweb.eval.sympy__sympy-24152.agentless_rrf_semantic_e3...
+2026-12-16 18:22:06,947 - INFO - Container sweb.eval.sympy__sympy-24152.agentless_rrf_semantic_e3 removed.
+2026-12-16 18:22:06,947 - INFO - Attempting to remove image sweb.eval.arm64.sympy__sympy-24152:latest...
+2026-12-16 18:22:07,129 - INFO - Image sweb.eval.arm64.sympy__sympy-24152:latest removed.

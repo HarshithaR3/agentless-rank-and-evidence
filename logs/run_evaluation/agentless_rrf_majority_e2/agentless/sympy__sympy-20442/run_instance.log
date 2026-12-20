@@ -1,0 +1,57 @@
+2026-12-16 01:22:43,411 - INFO - Environment image sweb.env.arm64.c795f4b88616b8462021ed:latest found for sympy__sympy-20442
+Building instance image sweb.eval.arm64.sympy__sympy-20442:latest for sympy__sympy-20442
+2026-12-16 01:24:04,614 - INFO - Creating container for sympy__sympy-20442...
+2026-12-16 01:24:04,663 - INFO - Container for sympy__sympy-20442 created: c102872176402cdda8a3deb58d73df5ab3c0c072d4d9c17b91829ca217e3cdb4
+2026-12-16 01:24:04,753 - INFO - Container for sympy__sympy-20442 started: c102872176402cdda8a3deb58d73df5ab3c0c072d4d9c17b91829ca217e3cdb4
+2026-12-16 01:24:04,753 - INFO - Intermediate patch for sympy__sympy-20442 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-20442/patch.diff, now applying to container...
+2026-12-16 01:24:04,900 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 01:24:04,933 - INFO - >>>>> Applied Patch:
+patching file sympy/physics/units/unitsystem.py
+
+2026-12-16 01:24:05,308 - INFO - Git diff before:
+diff --git a/sympy/physics/units/unitsystem.py b/sympy/physics/units/unitsystem.py
+index b196a01719..248741b4e2 100644
+--- a/sympy/physics/units/unitsystem.py
++++ b/sympy/physics/units/unitsystem.py
+@@ -180,9 +180,9 @@ def _collect_factor_and_dimension(self, expr):
+         elif isinstance(expr, Pow):
+             factor, dim = self._collect_factor_and_dimension(expr.base)
+             exp_factor, exp_dim = self._collect_factor_and_dimension(expr.exp)
+-            if exp_dim.is_dimensionless:
+-                exp_dim = 1
+-            return factor ** exp_factor, dim ** (exp_factor * exp_dim)
++            if not exp_dim.is_dimensionless:
++                raise ValueError("Exponent must be dimensionless")
++            return factor ** exp_factor, dim ** exp_factor
+         elif isinstance(expr, Add):
+             factor, dim = self._collect_factor_and_dimension(expr.args[0])
+             for addend in expr.args[1:]:
+2026-12-16 01:24:05,308 - INFO - Eval script for sympy__sympy-20442 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-20442/eval.sh; copying to container...
+2026-12-16 01:24:11,454 - INFO - Test runtime: 5.92 seconds
+2026-12-16 01:24:11,455 - INFO - Test output for sympy__sympy-20442 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-20442/test_output.txt
+2026-12-16 01:24:11,481 - INFO - Git diff after:
+diff --git a/sympy/physics/units/unitsystem.py b/sympy/physics/units/unitsystem.py
+index b196a01719..248741b4e2 100644
+--- a/sympy/physics/units/unitsystem.py
++++ b/sympy/physics/units/unitsystem.py
+@@ -180,9 +180,9 @@ def _collect_factor_and_dimension(self, expr):
+         elif isinstance(expr, Pow):
+             factor, dim = self._collect_factor_and_dimension(expr.base)
+             exp_factor, exp_dim = self._collect_factor_and_dimension(expr.exp)
+-            if exp_dim.is_dimensionless:
+-                exp_dim = 1
+-            return factor ** exp_factor, dim ** (exp_factor * exp_dim)
++            if not exp_dim.is_dimensionless:
++                raise ValueError("Exponent must be dimensionless")
++            return factor ** exp_factor, dim ** exp_factor
+         elif isinstance(expr, Add):
+             factor, dim = self._collect_factor_and_dimension(expr.args[0])
+             for addend in expr.args[1:]:
+2026-12-16 01:24:11,481 - INFO - Grading answer for sympy__sympy-20442...
+2026-12-16 01:24:11,482 - INFO - report: {'sympy__sympy-20442': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_convert_to']}, 'PASS_TO_PASS': {'success': ['test_str_repr', 'test_eq', 'test_Quantity_definition', 'test_abbrev', 'test_print', 'test_Quantity_eq', 'test_add_sub', 'test_quantity_abs', 'test_check_unit_consistency', 'test_mul_div', 'test_units', 'test_issue_quart', 'test_issue_5565', 'test_find_unit', 'test_Quantity_derivative', 'test_quantity_postprocessing', 'test_factor_and_dimension', 'test_dimensional_expr_of_derivative', 'test_get_dimensional_expr_with_function', 'test_binary_information', 'test_conversion_with_2_nonstandard_dimensions', 'test_eval_subs', 'test_issue_14932', 'test_issue_14547'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-20442: resolved: False
+2026-12-16 01:24:11,482 - INFO - Attempting to stop container sweb.eval.sympy__sympy-20442.rrf_majority_e2...
+2026-12-16 01:24:26,609 - INFO - Attempting to remove container sweb.eval.sympy__sympy-20442.rrf_majority_e2...
+2026-12-16 01:24:26,648 - INFO - Container sweb.eval.sympy__sympy-20442.rrf_majority_e2 removed.
+2026-12-16 01:24:26,648 - INFO - Attempting to remove image sweb.eval.arm64.sympy__sympy-20442:latest...
+2026-12-16 01:24:26,894 - INFO - Image sweb.eval.arm64.sympy__sympy-20442:latest removed.

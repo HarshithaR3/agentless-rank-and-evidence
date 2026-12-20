@@ -1,0 +1,17 @@
+diff --git a/django/core/checks/translation.py b/django/core/checks/translation.py
+index e886d8e..a0246e9 100644
+--- a/django/core/checks/translation.py
++++ b/django/core/checks/translation.py
+@@ -31,6 +31,12 @@ def check_setting_language_code(app_configs, **kwargs):
+     tag = settings.LANGUAGE_CODE
+     if not isinstance(tag, str) or not language_code_re.match(tag):
+         return [Error(E001.msg.format(tag), id=E001.id)]
++    # Check if the LANGUAGE_CODE is directly in LANGUAGES
++    if tag not in dict(settings.LANGUAGES):
++        # Check if the base language is available
++        base_language = tag.split('-')[0]
++        if base_language not in dict(settings.LANGUAGES):
++            return [E004]
+     return []
+ 
+ 

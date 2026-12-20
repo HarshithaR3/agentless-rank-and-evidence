@@ -1,0 +1,49 @@
+2026-12-16 01:31:12,250 - INFO - Environment image sweb.env.arm64.c795f4b88616b8462021ed:latest found for sympy__sympy-22005
+Building instance image sweb.eval.arm64.sympy__sympy-22005:latest for sympy__sympy-22005
+2026-12-16 01:32:29,048 - INFO - Creating container for sympy__sympy-22005...
+2026-12-16 01:32:29,103 - INFO - Container for sympy__sympy-22005 created: 08f3642d0ad2d0ec8d49b69ad747ecd2d2def94532d5c30ec2734159cd872d71
+2026-12-16 01:32:29,184 - INFO - Container for sympy__sympy-22005 started: 08f3642d0ad2d0ec8d49b69ad747ecd2d2def94532d5c30ec2734159cd872d71
+2026-12-16 01:32:29,184 - INFO - Intermediate patch for sympy__sympy-22005 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-22005/patch.diff, now applying to container...
+2026-12-16 01:32:29,319 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 01:32:29,349 - INFO - >>>>> Applied Patch:
+patching file sympy/solvers/polysys.py
+
+2026-12-16 01:32:29,774 - INFO - Git diff before:
+diff --git a/sympy/solvers/polysys.py b/sympy/solvers/polysys.py
+index b9809fd4e9..674322d4eb 100644
+--- a/sympy/solvers/polysys.py
++++ b/sympy/solvers/polysys.py
+@@ -240,7 +240,7 @@ def _solve_reduced_system(system, gens, entry=False):
+ 
+         univariate = list(filter(_is_univariate, basis))
+ 
+-        if len(univariate) == 1:
++        if len(univariate) == 1 and len(gens) == 1:
+             f = univariate.pop()
+         else:
+             raise NotImplementedError(filldedent('''
+2026-12-16 01:32:29,774 - INFO - Eval script for sympy__sympy-22005 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-22005/eval.sh; copying to container...
+2026-12-16 01:32:35,808 - INFO - Test runtime: 5.86 seconds
+2026-12-16 01:32:35,809 - INFO - Test output for sympy__sympy-22005 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-22005/test_output.txt
+2026-12-16 01:32:35,833 - INFO - Git diff after:
+diff --git a/sympy/solvers/polysys.py b/sympy/solvers/polysys.py
+index b9809fd4e9..674322d4eb 100644
+--- a/sympy/solvers/polysys.py
++++ b/sympy/solvers/polysys.py
+@@ -240,7 +240,7 @@ def _solve_reduced_system(system, gens, entry=False):
+ 
+         univariate = list(filter(_is_univariate, basis))
+ 
+-        if len(univariate) == 1:
++        if len(univariate) == 1 and len(gens) == 1:
+             f = univariate.pop()
+         else:
+             raise NotImplementedError(filldedent('''
+2026-12-16 01:32:35,833 - INFO - Grading answer for sympy__sympy-22005...
+2026-12-16 01:32:35,834 - INFO - report: {'sympy__sympy-22005': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_solve_poly_system']}, 'PASS_TO_PASS': {'success': ['test_solve_biquadratic', 'test_solve_triangulated'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-22005: resolved: False
+2026-12-16 01:32:35,834 - INFO - Attempting to stop container sweb.eval.sympy__sympy-22005.rrf_majority_e2...
+2026-12-16 01:32:50,929 - INFO - Attempting to remove container sweb.eval.sympy__sympy-22005.rrf_majority_e2...
+2026-12-16 01:32:50,971 - INFO - Container sweb.eval.sympy__sympy-22005.rrf_majority_e2 removed.
+2026-12-16 01:32:50,971 - INFO - Attempting to remove image sweb.eval.arm64.sympy__sympy-22005:latest...
+2026-12-16 01:32:51,218 - INFO - Image sweb.eval.arm64.sympy__sympy-22005:latest removed.

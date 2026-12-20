@@ -1,0 +1,47 @@
+2026-12-15 21:36:51,591 - INFO - Environment image sweb.env.x86_64.31244378a92e3bcce809ac:latest found for matplotlib__matplotlib-24265
+Building instance image sweb.eval.x86_64.matplotlib__matplotlib-24265:latest for matplotlib__matplotlib-24265
+2026-12-15 21:46:05,293 - INFO - Creating container for matplotlib__matplotlib-24265...
+2026-12-15 21:46:05,409 - INFO - Container for matplotlib__matplotlib-24265 created: abcb682bf553de8e9f36d338fe23814567ca4293489615fac3791a4035851519
+2026-12-15 21:46:05,557 - INFO - Container for matplotlib__matplotlib-24265 started: abcb682bf553de8e9f36d338fe23814567ca4293489615fac3791a4035851519
+2026-12-15 21:46:05,558 - INFO - Intermediate patch for matplotlib__matplotlib-24265 written to logs/run_evaluation/rrf_majority_e2/agentless/matplotlib__matplotlib-24265/patch.diff, now applying to container...
+2026-12-15 21:46:05,790 - INFO - Failed to apply patch to container, trying again...
+2026-12-15 21:46:05,842 - INFO - >>>>> Applied Patch:
+patching file lib/matplotlib/style/core.py
+
+2026-12-15 21:46:07,480 - INFO - Git diff before:
+diff --git a/lib/matplotlib/style/core.py b/lib/matplotlib/style/core.py
+index fb0a5426e6..ccd3d5ee5e 100644
+--- a/lib/matplotlib/style/core.py
++++ b/lib/matplotlib/style/core.py
+@@ -254,7 +254,8 @@ available = []
+ def reload_library():
+     """Reload the style library."""
+     global library
+-    library = update_user_library(_base_library)
++    library = _base_library.copy()
++    library.update(update_user_library(_base_library))
+     available[:] = sorted(library.keys())
+2026-12-15 21:46:07,480 - INFO - Eval script for matplotlib__matplotlib-24265 written to logs/run_evaluation/rrf_majority_e2/agentless/matplotlib__matplotlib-24265/eval.sh; copying to container...
+2026-12-15 21:47:11,617 - INFO - Test runtime: 63.95 seconds
+2026-12-15 21:47:11,617 - INFO - Test output for matplotlib__matplotlib-24265 written to logs/run_evaluation/rrf_majority_e2/agentless/matplotlib__matplotlib-24265/test_output.txt
+2026-12-15 21:47:11,676 - INFO - Git diff after:
+diff --git a/lib/matplotlib/style/core.py b/lib/matplotlib/style/core.py
+index fb0a5426e6..ccd3d5ee5e 100644
+--- a/lib/matplotlib/style/core.py
++++ b/lib/matplotlib/style/core.py
+@@ -254,7 +254,8 @@ available = []
+ def reload_library():
+     """Reload the style library."""
+     global library
+-    library = update_user_library(_base_library)
++    library = _base_library.copy()
++    library.update(update_user_library(_base_library))
+     available[:] = sorted(library.keys())
+2026-12-15 21:47:11,676 - INFO - Grading answer for matplotlib__matplotlib-24265...
+2026-12-15 21:47:11,679 - INFO - report: {'matplotlib__matplotlib-24265': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['lib/matplotlib/tests/test_style.py::test_deprecated_seaborn_styles']}, 'PASS_TO_PASS': {'success': ['lib/matplotlib/tests/test_style.py::test_invalid_rc_warning_includes_filename', 'lib/matplotlib/tests/test_style.py::test_available', 'lib/matplotlib/tests/test_style.py::test_use', 'lib/matplotlib/tests/test_style.py::test_use_url', 'lib/matplotlib/tests/test_style.py::test_single_path', 'lib/matplotlib/tests/test_style.py::test_context', 'lib/matplotlib/tests/test_style.py::test_context_with_dict', 'lib/matplotlib/tests/test_style.py::test_context_with_dict_after_namedstyle', 'lib/matplotlib/tests/test_style.py::test_context_with_dict_before_namedstyle', 'lib/matplotlib/tests/test_style.py::test_context_with_union_of_dict_and_namedstyle', 'lib/matplotlib/tests/test_style.py::test_context_with_badparam', 'lib/matplotlib/tests/test_style.py::test_alias[mpl20]', 'lib/matplotlib/tests/test_style.py::test_alias[mpl15]', 'lib/matplotlib/tests/test_style.py::test_xkcd_no_cm', 'lib/matplotlib/tests/test_style.py::test_xkcd_cm', 'lib/matplotlib/tests/test_style.py::test_up_to_date_blacklist'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for matplotlib__matplotlib-24265: resolved: False
+2026-12-15 21:47:11,679 - INFO - Attempting to stop container sweb.eval.matplotlib__matplotlib-24265.rrf_majority_e2...
+2026-12-15 21:47:26,824 - INFO - Attempting to remove container sweb.eval.matplotlib__matplotlib-24265.rrf_majority_e2...
+2026-12-15 21:47:27,039 - INFO - Container sweb.eval.matplotlib__matplotlib-24265.rrf_majority_e2 removed.
+2026-12-15 21:47:27,039 - INFO - Attempting to remove image sweb.eval.x86_64.matplotlib__matplotlib-24265:latest...
+2026-12-15 21:47:27,825 - INFO - Image sweb.eval.x86_64.matplotlib__matplotlib-24265:latest removed.

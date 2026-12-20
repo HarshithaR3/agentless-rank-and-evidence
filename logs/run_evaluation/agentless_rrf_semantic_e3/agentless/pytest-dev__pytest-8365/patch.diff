@@ -1,0 +1,20 @@
+diff --git a/src/_pytest/tmpdir.py b/src/_pytest/tmpdir.py
+index cae5caf..2f5a17d 100644
+--- a/src/_pytest/tmpdir.py
++++ b/src/_pytest/tmpdir.py
+@@ -153,8 +153,14 @@ def get_user() -> Optional[str]:
+     in the current environment (see #1010)."""
+     import getpass
+ 
++    import re
++
+     try:
+-        return getpass.getuser()
++        # Get the username
++        username = getpass.getuser()
++        # Sanitize the username by replacing illegal characters with an underscore
++        sanitized_username = re.sub(r'[<>:"/\\|?*]', '_', username)
++        return sanitized_username
+     except (ImportError, KeyError):
+         return None
+ 

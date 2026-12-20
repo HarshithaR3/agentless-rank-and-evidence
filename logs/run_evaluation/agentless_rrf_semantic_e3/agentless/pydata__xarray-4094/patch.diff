@@ -1,0 +1,18 @@
+diff --git a/xarray/core/dataset.py b/xarray/core/dataset.py
+index 1e17b93..4f852a3 100644
+--- a/xarray/core/dataset.py
++++ b/xarray/core/dataset.py
+@@ -3490,7 +3490,12 @@ class Dataset(Mapping, ImplementsDatasetReduce, DataWithCoords):
+     def _unstack_once(self, dim: Hashable, fill_value, sparse) -> "Dataset":
+         index = self.get_index(dim)
+         index = remove_unused_levels_categories(index)
+-        full_idx = pd.MultiIndex.from_product(index.levels, names=index.names)
++        # Handle the case where the index has only one level, which can occur
++        # with single-dimension variables.
++        if len(index.levels) == 1:
++            full_idx = index
++        else:
++            full_idx = pd.MultiIndex.from_product(index.levels, names=index.names)
+ 
+         # take a shortcut in case the MultiIndex was not modified.
+         if index.equals(full_idx):

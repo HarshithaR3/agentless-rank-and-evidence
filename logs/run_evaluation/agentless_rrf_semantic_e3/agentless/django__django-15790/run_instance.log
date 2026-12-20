@@ -1,0 +1,51 @@
+2026-12-16 11:48:51,398 - INFO - Environment image sweb.env.arm64.a33dddf55cdff5d8e23374:latest found for django__django-15790
+Building instance image sweb.eval.arm64.django__django-15790:latest for django__django-15790
+2026-12-16 11:50:31,588 - INFO - Creating container for django__django-15790...
+2026-12-16 11:50:31,657 - INFO - Container for django__django-15790 created: a6a277a53da978f4c5288fdc3bd3d84d252e90f57082b5e2ef38564884e2666c
+2026-12-16 11:50:31,756 - INFO - Container for django__django-15790 started: a6a277a53da978f4c5288fdc3bd3d84d252e90f57082b5e2ef38564884e2666c
+2026-12-16 11:50:31,757 - INFO - Intermediate patch for django__django-15790 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-15790/patch.diff, now applying to container...
+2026-12-16 11:50:31,921 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 11:50:31,956 - INFO - >>>>> Applied Patch:
+patching file django/template/engine.py
+
+2026-12-16 11:50:32,527 - INFO - Git diff before:
+diff --git a/django/template/engine.py b/django/template/engine.py
+index f2215c0e4e..8ac716e658 100644
+--- a/django/template/engine.py
++++ b/django/template/engine.py
+@@ -121,7 +121,8 @@ class Engine:
+     def get_template_libraries(self, libraries):
+         loaded = {}
+         for name, path in libraries.items():
+-            loaded[name] = import_library(path)
++            if name not in loaded:
++                loaded[name] = import_library(path)
+         return loaded
+ 
+     @cached_property
+2026-12-16 11:50:32,527 - INFO - Eval script for django__django-15790 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-15790/eval.sh; copying to container...
+2026-12-16 11:50:36,538 - INFO - Test runtime: 3.84 seconds
+2026-12-16 11:50:36,539 - INFO - Test output for django__django-15790 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-15790/test_output.txt
+2026-12-16 11:50:36,561 - INFO - Git diff after:
+diff --git a/django/template/engine.py b/django/template/engine.py
+index f2215c0e4e..8ac716e658 100644
+--- a/django/template/engine.py
++++ b/django/template/engine.py
+@@ -121,7 +121,8 @@ class Engine:
+     def get_template_libraries(self, libraries):
+         loaded = {}
+         for name, path in libraries.items():
+-            loaded[name] = import_library(path)
++            if name not in loaded:
++                loaded[name] = import_library(path)
+         return loaded
+ 
+     @cached_property
+2026-12-16 11:50:36,561 - INFO - Grading answer for django__django-15790...
+2026-12-16 11:50:36,562 - INFO - report: {'django__django-15790': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_template_tags_same_library_in_installed_apps_libraries (check_framework.test_templates.CheckTemplateTagLibrariesWithSameName)']}, 'PASS_TO_PASS': {'success': ['Error if template loaders are specified and APP_DIRS is True.', 'test_app_dirs_removed (check_framework.test_templates.CheckTemplateSettingsAppDirsTest)', 'test_loaders_removed (check_framework.test_templates.CheckTemplateSettingsAppDirsTest)', 'test_string_if_invalid_both_are_strings (check_framework.test_templates.CheckTemplateStringIfInvalidTest)', 'test_string_if_invalid_first_is_string (check_framework.test_templates.CheckTemplateStringIfInvalidTest)', 'test_string_if_invalid_not_specified (check_framework.test_templates.CheckTemplateStringIfInvalidTest)', 'test_string_if_invalid_not_string (check_framework.test_templates.CheckTemplateStringIfInvalidTest)', 'test_template_tags_with_different_library_name (check_framework.test_templates.CheckTemplateTagLibrariesWithSameName)', 'test_template_tags_with_different_name (check_framework.test_templates.CheckTemplateTagLibrariesWithSameName)', 'test_template_tags_with_same_library_name (check_framework.test_templates.CheckTemplateTagLibrariesWithSameName)', 'test_template_tags_with_same_library_name_and_module_name (check_framework.test_templates.CheckTemplateTagLibrariesWithSameName)', 'test_template_tags_with_same_name (check_framework.test_templates.CheckTemplateTagLibrariesWithSameName)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-15790: resolved: False
+2026-12-16 11:50:36,562 - INFO - Attempting to stop container sweb.eval.django__django-15790.agentless_rrf_semantic_e3...
+2026-12-16 11:50:51,653 - INFO - Attempting to remove container sweb.eval.django__django-15790.agentless_rrf_semantic_e3...
+2026-12-16 11:50:51,689 - INFO - Container sweb.eval.django__django-15790.agentless_rrf_semantic_e3 removed.
+2026-12-16 11:50:51,689 - INFO - Attempting to remove image sweb.eval.arm64.django__django-15790:latest...
+2026-12-16 11:50:51,993 - INFO - Image sweb.eval.arm64.django__django-15790:latest removed.

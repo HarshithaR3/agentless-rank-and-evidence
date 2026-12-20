@@ -1,0 +1,13 @@
+diff --git a/django/contrib/admin/helpers.py b/django/contrib/admin/helpers.py
+index 4b76ba4..b4191aa 100644
+--- a/django/contrib/admin/helpers.py
++++ b/django/contrib/admin/helpers.py
+@@ -188,6 +188,8 @@ class AdminReadonlyField:
+         if not self.is_first:
+             attrs["class"] = "inline"
+         label = self.field['label']
++        if not self.is_readonly:
++            attrs['for'] = self.field['id']
+         return format_html('<label{}>{}{}</label>', flatatt(attrs), capfirst(label), self.form.label_suffix)
+ 
+     def get_admin_url(self, remote_field, remote_obj):

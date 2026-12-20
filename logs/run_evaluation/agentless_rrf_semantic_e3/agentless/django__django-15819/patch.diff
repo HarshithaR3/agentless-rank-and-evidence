@@ -1,0 +1,21 @@
+diff --git a/django/core/management/commands/inspectdb.py b/django/core/management/commands/inspectdb.py
+index c5ea5ea..638a71b 100644
+--- a/django/core/management/commands/inspectdb.py
++++ b/django/core/management/commands/inspectdb.py
+@@ -182,10 +182,16 @@ class Command(BaseCommand):
+                             if ref_db_table == table_name
+                             else table2model(ref_db_table)
+                         )
++                        relation_count = sum(1 for _ in filter(lambda x: rel_to in x, used_column_names)) + 1
++                        related_name = "%s_%s_set" % (att_name, relation_count) if relation_count > 1 else None
++
+                         if rel_to in known_models:
+                             field_type = "%s(%s" % (rel_type, rel_to)
+                         else:
+                             field_type = "%s('%s'" % (rel_type, rel_to)
++
++                        if related_name:
++                            extra_params["related_name"] = related_name
+                     else:
+                         # Calling `get_field_type` to get the field type string and any
+                         # additional parameters and notes.

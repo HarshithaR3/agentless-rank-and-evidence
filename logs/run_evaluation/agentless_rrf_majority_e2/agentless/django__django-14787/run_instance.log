@@ -1,0 +1,45 @@
+2026-12-15 19:41:20,837 - INFO - Environment image sweb.env.arm64.934a137824256b612e9dc5:latest found for django__django-14787
+Building instance image sweb.eval.arm64.django__django-14787:latest for django__django-14787
+2026-12-15 19:43:04,938 - INFO - Creating container for django__django-14787...
+2026-12-15 19:43:05,096 - INFO - Container for django__django-14787 created: 5d1031b19d2bf43484533eca0618f3a33579aa60f4862fb16617439326ba18cc
+2026-12-15 19:43:05,182 - INFO - Container for django__django-14787 started: 5d1031b19d2bf43484533eca0618f3a33579aa60f4862fb16617439326ba18cc
+2026-12-15 19:43:05,182 - INFO - Intermediate patch for django__django-14787 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-14787/patch.diff, now applying to container...
+2026-12-15 19:43:05,322 - INFO - Failed to apply patch to container, trying again...
+2026-12-15 19:43:05,355 - INFO - >>>>> Applied Patch:
+patching file django/utils/decorators.py
+
+2026-12-15 19:43:05,938 - INFO - Git diff before:
+diff --git a/django/utils/decorators.py b/django/utils/decorators.py
+index 5c9a5d01c7..57ace1140d 100644
+--- a/django/utils/decorators.py
++++ b/django/utils/decorators.py
+@@ -73,6 +73,7 @@ def method_decorator(decorator, name=''):
+                 "%s (%s)." % (name, obj, method)
+             )
+         _wrapper = _multi_decorate(decorator, method)
++        update_wrapper(_wrapper, method)
+         setattr(obj, name, _wrapper)
+         return obj
+2026-12-15 19:43:05,938 - INFO - Eval script for django__django-14787 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-14787/eval.sh; copying to container...
+2026-12-15 19:43:10,063 - INFO - Test runtime: 3.80 seconds
+2026-12-15 19:43:10,063 - INFO - Test output for django__django-14787 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-14787/test_output.txt
+2026-12-15 19:43:10,089 - INFO - Git diff after:
+diff --git a/django/utils/decorators.py b/django/utils/decorators.py
+index 5c9a5d01c7..57ace1140d 100644
+--- a/django/utils/decorators.py
++++ b/django/utils/decorators.py
+@@ -73,6 +73,7 @@ def method_decorator(decorator, name=''):
+                 "%s (%s)." % (name, obj, method)
+             )
+         _wrapper = _multi_decorate(decorator, method)
++        update_wrapper(_wrapper, method)
+         setattr(obj, name, _wrapper)
+         return obj
+2026-12-15 19:43:10,090 - INFO - Grading answer for django__django-14787...
+2026-12-15 19:43:10,091 - INFO - report: {'django__django-14787': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['@method_decorator preserves wrapper assignments.']}, 'PASS_TO_PASS': {'success': ['test_cache_control_decorator_http_request (decorators.tests.CacheControlDecoratorTest)', 'Ensures @xframe_options_deny properly sets the X-Frame-Options header.', 'Ensures @xframe_options_exempt properly instructs the', 'Ensures @xframe_options_sameorigin properly sets the X-Frame-Options', 'Built-in decorators set certain attributes of the wrapped function.', 'test_cache_page (decorators.tests.DecoratorsTest)', 'Test for the require_safe decorator.', 'The user_passes_test decorator can be applied multiple times (#9474).', 'test_never_cache_decorator (decorators.tests.NeverCacheDecoratorTest)', 'test_never_cache_decorator_http_request (decorators.tests.NeverCacheDecoratorTest)', 'test_argumented (decorators.tests.MethodDecoratorTests)', 'test_bad_iterable (decorators.tests.MethodDecoratorTests)', '@method_decorator can be used to decorate a class and its methods.', 'test_descriptors (decorators.tests.MethodDecoratorTests)', '@method_decorator on a nonexistent method raises an error.', '@method_decorator on a non-callable attribute raises an error.', 'A decorator that sets a new attribute on the method.', 'test_preserve_attributes (decorators.tests.MethodDecoratorTests)', 'test_preserve_signature (decorators.tests.MethodDecoratorTests)', '@method_decorator can accept a tuple of decorators.'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-14787: resolved: False
+2026-12-15 19:43:10,092 - INFO - Attempting to stop container sweb.eval.django__django-14787.rrf_majority_e2...
+2026-12-15 19:43:25,194 - INFO - Attempting to remove container sweb.eval.django__django-14787.rrf_majority_e2...
+2026-12-15 19:43:25,230 - INFO - Container sweb.eval.django__django-14787.rrf_majority_e2 removed.
+2026-12-15 19:43:25,230 - INFO - Attempting to remove image sweb.eval.arm64.django__django-14787:latest...
+2026-12-15 19:43:25,549 - INFO - Image sweb.eval.arm64.django__django-14787:latest removed.

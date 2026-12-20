@@ -1,0 +1,63 @@
+diff --git a/sympy/core/sympify.py b/sympy/core/sympify.py
+index 30e8894..5575bb4 100644
+--- a/sympy/core/sympify.py
++++ b/sympy/core/sympify.py
+@@ -359,34 +359,30 @@ def sympify(a, locals=None, convert_xor=True, strict=False, rational=False,
+     # _sympy_ (which is a canonical and robust way to convert
+     # anything to SymPy expression).
+     #
+-    # As a last chance, we try to take "a"'s normal form via unicode()
+-    # and try to parse it. If it fails, then we have no luck and
+-    # return an exception
+-    try:
+-        from .compatibility import unicode
+-        a = unicode(a)
+-    except Exception as exc:
+-        raise SympifyError(a, exc)
+-
+-    from sympy.parsing.sympy_parser import (parse_expr, TokenError,
+-                                            standard_transformations)
+-    from sympy.parsing.sympy_parser import convert_xor as t_convert_xor
+-    from sympy.parsing.sympy_parser import rationalize as t_rationalize
+-
+-    transformations = standard_transformations
+-
+-    if rational:
+-        transformations += (t_rationalize,)
+-    if convert_xor:
+-        transformations += (t_convert_xor,)
+-
+-    try:
+-        a = a.replace('\n', '')
+-        expr = parse_expr(a, local_dict=locals, transformations=transformations, evaluate=evaluate)
+-    except (TokenError, SyntaxError) as exc:
+-        raise SympifyError('could not parse %r' % a, exc)
+-
+-    return expr
++    # As a last chance, we try to convert it to a string and
++    # parse it if it looks like a valid expression. If it fails,
++    # then we have no luck and return an exception.
++    if isinstance(a, string_types):
++        from sympy.parsing.sympy_parser import (parse_expr, TokenError,
++                                                standard_transformations)
++        from sympy.parsing.sympy_parser import convert_xor as t_convert_xor
++        from sympy.parsing.sympy_parser import rationalize as t_rationalize
++
++        transformations = standard_transformations
++
++        if rational:
++            transformations += (t_rationalize,)
++        if convert_xor:
++            transformations += (t_convert_xor,)
++
++        try:
++            a = a.replace('\n', '')
++            expr = parse_expr(a, local_dict=locals, transformations=transformations, evaluate=evaluate)
++            return expr
++        except (TokenError, SyntaxError) as exc:
++            raise SympifyError('could not parse %r' % a, exc)
++
++    raise SympifyError('could not convert %r to a SymPy expression' % a)
+ 
+ 
+ def _sympify(a):

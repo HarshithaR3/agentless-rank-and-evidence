@@ -1,0 +1,49 @@
+2026-12-16 15:51:56,598 - INFO - Environment image sweb.env.x86_64.aa92880033da20ca313928:latest found for scikit-learn__scikit-learn-10508
+Building instance image sweb.eval.x86_64.scikit-learn__scikit-learn-10508:latest for scikit-learn__scikit-learn-10508
+2026-12-16 15:56:25,514 - INFO - Creating container for scikit-learn__scikit-learn-10508...
+2026-12-16 15:56:25,562 - INFO - Container for scikit-learn__scikit-learn-10508 created: 18107cbe51dd958f9e42df41810a490fdf285e82b5cd126fa5cfbe07ea1b1938
+2026-12-16 15:56:25,649 - INFO - Container for scikit-learn__scikit-learn-10508 started: 18107cbe51dd958f9e42df41810a490fdf285e82b5cd126fa5cfbe07ea1b1938
+2026-12-16 15:56:25,650 - INFO - Intermediate patch for scikit-learn__scikit-learn-10508 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/scikit-learn__scikit-learn-10508/patch.diff, now applying to container...
+2026-12-16 15:56:25,867 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 15:56:25,929 - INFO - >>>>> Applied Patch:
+patching file sklearn/preprocessing/label.py
+
+2026-12-16 15:56:26,289 - INFO - Git diff before:
+diff --git a/sklearn/preprocessing/label.py b/sklearn/preprocessing/label.py
+index 61b8d4a21a..f6dcd1a7d0 100644
+--- a/sklearn/preprocessing/label.py
++++ b/sklearn/preprocessing/label.py
+@@ -127,6 +127,8 @@ class LabelEncoder(BaseEstimator, TransformerMixin):
+         check_is_fitted(self, 'classes_')
+         y = column_or_1d(y, warn=True)
+ 
++        if len(y) == 0:
++            return np.array([], dtype=np.int64)
+         classes = np.unique(y)
+         if len(np.intersect1d(classes, self.classes_)) < len(classes):
+             diff = np.setdiff1d(classes, self.classes_)
+2026-12-16 15:56:26,290 - INFO - Eval script for scikit-learn__scikit-learn-10508 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/scikit-learn__scikit-learn-10508/eval.sh; copying to container...
+2026-12-16 15:56:32,197 - INFO - Test runtime: 5.76 seconds
+2026-12-16 15:56:32,197 - INFO - Test output for scikit-learn__scikit-learn-10508 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/scikit-learn__scikit-learn-10508/test_output.txt
+2026-12-16 15:56:32,273 - INFO - Git diff after:
+diff --git a/sklearn/preprocessing/label.py b/sklearn/preprocessing/label.py
+index 61b8d4a21a..f6dcd1a7d0 100644
+--- a/sklearn/preprocessing/label.py
++++ b/sklearn/preprocessing/label.py
+@@ -127,6 +127,8 @@ class LabelEncoder(BaseEstimator, TransformerMixin):
+         check_is_fitted(self, 'classes_')
+         y = column_or_1d(y, warn=True)
+ 
++        if len(y) == 0:
++            return np.array([], dtype=np.int64)
+         classes = np.unique(y)
+         if len(np.intersect1d(classes, self.classes_)) < len(classes):
+             diff = np.setdiff1d(classes, self.classes_)
+2026-12-16 15:56:32,273 - INFO - Grading answer for scikit-learn__scikit-learn-10508...
+2026-12-16 15:56:32,276 - INFO - report: {'scikit-learn__scikit-learn-10508': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['sklearn/preprocessing/tests/test_label.py::test_label_encoder_errors', 'sklearn/preprocessing/tests/test_label.py::test_label_encoder_empty_array']}, 'PASS_TO_PASS': {'success': ['sklearn/preprocessing/tests/test_label.py::test_label_binarizer', 'sklearn/preprocessing/tests/test_label.py::test_label_binarizer_unseen_labels', 'sklearn/preprocessing/tests/test_label.py::test_label_binarizer_set_label_encoding', 'sklearn/preprocessing/tests/test_label.py::test_label_binarizer_errors', 'sklearn/preprocessing/tests/test_label.py::test_label_encoder', 'sklearn/preprocessing/tests/test_label.py::test_label_encoder_fit_transform', 'sklearn/preprocessing/tests/test_label.py::test_sparse_output_multilabel_binarizer', 'sklearn/preprocessing/tests/test_label.py::test_multilabel_binarizer', 'sklearn/preprocessing/tests/test_label.py::test_multilabel_binarizer_empty_sample', 'sklearn/preprocessing/tests/test_label.py::test_multilabel_binarizer_unknown_class', 'sklearn/preprocessing/tests/test_label.py::test_multilabel_binarizer_given_classes', 'sklearn/preprocessing/tests/test_label.py::test_multilabel_binarizer_same_length_sequence', 'sklearn/preprocessing/tests/test_label.py::test_multilabel_binarizer_non_integer_labels', 'sklearn/preprocessing/tests/test_label.py::test_multilabel_binarizer_non_unique', 'sklearn/preprocessing/tests/test_label.py::test_multilabel_binarizer_inverse_validation', 'sklearn/preprocessing/tests/test_label.py::test_label_binarize_with_class_order', 'sklearn/preprocessing/tests/test_label.py::test_invalid_input_label_binarize', 'sklearn/preprocessing/tests/test_label.py::test_inverse_binarize_multiclass'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for scikit-learn__scikit-learn-10508: resolved: False
+2026-12-16 15:56:32,276 - INFO - Attempting to stop container sweb.eval.scikit-learn__scikit-learn-10508.agentless_rrf_semantic_e3...
+2026-12-16 15:56:47,381 - INFO - Attempting to remove container sweb.eval.scikit-learn__scikit-learn-10508.agentless_rrf_semantic_e3...
+2026-12-16 15:56:47,407 - INFO - Container sweb.eval.scikit-learn__scikit-learn-10508.agentless_rrf_semantic_e3 removed.
+2026-12-16 15:56:47,407 - INFO - Attempting to remove image sweb.eval.x86_64.scikit-learn__scikit-learn-10508:latest...
+2026-12-16 15:56:47,566 - INFO - Image sweb.eval.x86_64.scikit-learn__scikit-learn-10508:latest removed.

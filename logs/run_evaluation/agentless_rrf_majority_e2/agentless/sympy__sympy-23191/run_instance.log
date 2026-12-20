@@ -1,0 +1,51 @@
+2026-12-16 01:34:35,666 - INFO - Environment image sweb.env.arm64.c795f4b88616b8462021ed:latest found for sympy__sympy-23191
+Building instance image sweb.eval.arm64.sympy__sympy-23191:latest for sympy__sympy-23191
+2026-12-16 01:35:52,196 - INFO - Creating container for sympy__sympy-23191...
+2026-12-16 01:35:52,262 - INFO - Container for sympy__sympy-23191 created: 3f98e0db5dafad74a7752dd1970415e4a641c4f657823c24c5da9f290ce8ea5f
+2026-12-16 01:35:52,350 - INFO - Container for sympy__sympy-23191 started: 3f98e0db5dafad74a7752dd1970415e4a641c4f657823c24c5da9f290ce8ea5f
+2026-12-16 01:35:52,350 - INFO - Intermediate patch for sympy__sympy-23191 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-23191/patch.diff, now applying to container...
+2026-12-16 01:35:52,486 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 01:35:52,521 - INFO - >>>>> Applied Patch:
+patching file sympy/printing/pretty/pretty.py
+
+2026-12-16 01:35:52,993 - INFO - Git diff before:
+diff --git a/sympy/printing/pretty/pretty.py b/sympy/printing/pretty/pretty.py
+index 66461181d0..0f417bbf4f 100644
+--- a/sympy/printing/pretty/pretty.py
++++ b/sympy/printing/pretty/pretty.py
+@@ -1148,8 +1148,7 @@ def _print_BasisDependent(self, expr):
+                     for paren in range(len(tempstr)):
+                         flag[i] = 1
+                         if tempstr[paren] == '\N{right parenthesis extension}':
+-                            tempstr = tempstr[:paren] + '\N{right parenthesis extension}'\
+-                                         + ' '  + vectstrs[i] + tempstr[paren + 1:]
++                            tempstr = tempstr[:paren + 1] + ' ' + vectstrs[i] + tempstr[paren + 1:]
+                             break
+                 elif '\N{RIGHT PARENTHESIS LOWER HOOK}' in tempstr:
+                     flag[i] = 1
+2026-12-16 01:35:52,993 - INFO - Eval script for sympy__sympy-23191 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-23191/eval.sh; copying to container...
+2026-12-16 01:35:57,558 - INFO - Test runtime: 4.32 seconds
+2026-12-16 01:35:57,558 - INFO - Test output for sympy__sympy-23191 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-23191/test_output.txt
+2026-12-16 01:35:57,582 - INFO - Git diff after:
+diff --git a/sympy/printing/pretty/pretty.py b/sympy/printing/pretty/pretty.py
+index 66461181d0..0f417bbf4f 100644
+--- a/sympy/printing/pretty/pretty.py
++++ b/sympy/printing/pretty/pretty.py
+@@ -1148,8 +1148,7 @@ def _print_BasisDependent(self, expr):
+                     for paren in range(len(tempstr)):
+                         flag[i] = 1
+                         if tempstr[paren] == '\N{right parenthesis extension}':
+-                            tempstr = tempstr[:paren] + '\N{right parenthesis extension}'\
+-                                         + ' '  + vectstrs[i] + tempstr[paren + 1:]
++                            tempstr = tempstr[:paren + 1] + ' ' + vectstrs[i] + tempstr[paren + 1:]
+                             break
+                 elif '\N{RIGHT PARENTHESIS LOWER HOOK}' in tempstr:
+                     flag[i] = 1
+2026-12-16 01:35:57,582 - INFO - Grading answer for sympy__sympy-23191...
+2026-12-16 01:35:57,583 - INFO - report: {'sympy__sympy-23191': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_issue_23058']}, 'PASS_TO_PASS': {'success': ['test_str_printing', 'test_pretty_print_unicode_v', 'test_latex_printing'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-23191: resolved: False
+2026-12-16 01:35:57,584 - INFO - Attempting to stop container sweb.eval.sympy__sympy-23191.rrf_majority_e2...
+2026-12-16 01:36:12,675 - INFO - Attempting to remove container sweb.eval.sympy__sympy-23191.rrf_majority_e2...
+2026-12-16 01:36:12,722 - INFO - Container sweb.eval.sympy__sympy-23191.rrf_majority_e2 removed.
+2026-12-16 01:36:12,722 - INFO - Attempting to remove image sweb.eval.arm64.sympy__sympy-23191:latest...
+2026-12-16 01:36:12,980 - INFO - Image sweb.eval.arm64.sympy__sympy-23191:latest removed.

@@ -1,0 +1,12 @@
+diff --git a/sympy/simplify/simplify.py b/sympy/simplify/simplify.py
+index 1ed5a09..b69fec9 100644
+--- a/sympy/simplify/simplify.py
++++ b/sympy/simplify/simplify.py
+@@ -580,6 +580,7 @@ def simplify(expr, ratio=1.7, measure=count_ops, fu=False):
+     if expr.has(Product):
+         expr = product_simplify(expr)
+ 
++    expr = nsimplify(expr)
+     short = shorter(powsimp(expr, combine='exp', deep=True), powsimp(expr), expr)
+     short = shorter(short, factor_terms(short), expand_power_exp(expand_mul(short)))
+     if short.has(TrigonometricFunction, HyperbolicFunction, ExpBase):

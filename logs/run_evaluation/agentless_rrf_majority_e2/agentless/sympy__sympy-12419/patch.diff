@@ -1,0 +1,17 @@
+diff --git a/sympy/matrices/expressions/matexpr.py b/sympy/matrices/expressions/matexpr.py
+index 8f30d0d..e554bbf 100644
+--- a/sympy/matrices/expressions/matexpr.py
++++ b/sympy/matrices/expressions/matexpr.py
+@@ -476,10 +476,8 @@ class Identity(MatrixExpr):
+         return self
+ 
+     def _entry(self, i, j):
+-        if i == j:
+-            return S.One
+-        else:
+-            return S.Zero
++        from sympy import KroneckerDelta  # Import the KroneckerDelta function
++        return KroneckerDelta(i, j)  # Use KroneckerDelta to handle symbolic indices
+ 
+     def _eval_determinant(self):
+         return S.One

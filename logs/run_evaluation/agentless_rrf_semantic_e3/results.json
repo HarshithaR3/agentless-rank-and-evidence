@@ -1,0 +1,46 @@
+{
+  "run": "agentless_rrf_semantic_e3",
+  "total_issues": 300,
+  "outcomes": {
+    "resolved": {
+      "count": 116,
+      "percentage": 38.67,
+      "definition": "Patch applied successfully and all required FAIL_TO_PASS tests passed."
+    },
+    "unresolved": {
+      "count": 174,
+      "percentage": 58.0,
+      "definition": "Patch applied successfully, but one or more required FAIL_TO_PASS tests failed."
+    },
+    "not_evaluated": {
+      "count": 10,
+      "percentage": 3.33,
+      "definition": "Evaluation could not be completed or required results were unavailable, including infrastructure errors."
+    }
+  },
+  "not_evaluated_breakdown": {
+    "missing_report_files": 8,
+    "issues_without_run_directory": 2,
+    "other_unavailable_evaluations": 0
+  },
+  "aggregate_test_totals": {
+    "FAIL_TO_FAIL": {
+      "passed": 0,
+      "failed": 0
+    },
+    "FAIL_TO_PASS": {
+      "passed": 782,
+      "failed": 235
+    },
+    "PASS_TO_FAIL": {
+      "passed": 0,
+      "failed": 0
+    },
+    "PASS_TO_PASS": {
+      "passed": 22582,
+      "failed": 1067
+    }
+  },
+  "classification_basis": "Per-issue report.json resolved field; patch_successfully_applied was true for all 290 report entries.",
+  "data_note": "The report resolved field does not fully agree with FAIL_TO_PASS test arrays: 4 entries marked resolved=true contain FAIL_TO_PASS failures, and 23 entries marked resolved=false contain no recorded FAIL_TO_PASS or PASS_TO_PASS failures. Treat the resolved counts as the report field outcome."
+}

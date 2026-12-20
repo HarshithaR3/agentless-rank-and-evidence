@@ -1,0 +1,13 @@
+diff --git a/django/core/handlers/base.py b/django/core/handlers/base.py
+index 0b165fd..2b1158c 100644
+--- a/django/core/handlers/base.py
++++ b/django/core/handlers/base.py
+@@ -99,6 +99,8 @@ class BaseHandler:
+ 
+         resolver_match = resolver.resolve(request.path_info)
+         callback, callback_args, callback_kwargs = resolver_match
++        # Remove None values from callback_args to avoid passing unexpected arguments
++        callback_args = [arg for arg in callback_args if arg is not None]
+         request.resolver_match = resolver_match
+ 
+         # Apply view middleware

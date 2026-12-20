@@ -1,0 +1,14 @@
+diff --git a/pylint/lint/pylinter.py b/pylint/lint/pylinter.py
+index b77ec7c..6e0051d 100644
+--- a/pylint/lint/pylinter.py
++++ b/pylint/lint/pylinter.py
+@@ -1339,7 +1339,8 @@ class PyLinter(
+             for checker in rawcheckers:
+                 checker.process_module(node)
+             for checker in tokencheckers:
+-                checker.process_tokens(tokens)
++                # Ensure punctuation-only note tags are processed
++                checker.process_tokens(tokens, allow_punctuation_notes=True)
+         # generate events to astroid checkers
+         walker.walk(node)
+         return True

@@ -1,0 +1,28 @@
+diff --git a/django/contrib/staticfiles/storage.py b/django/contrib/staticfiles/storage.py
+index 3fb83f0..a744b7d 100644
+--- a/django/contrib/staticfiles/storage.py
++++ b/django/contrib/staticfiles/storage.py
+@@ -25,6 +25,9 @@ class StaticFilesStorage(FileSystemStorage):
+             location = settings.STATIC_ROOT
+         if base_url is None:
+             base_url = settings.STATIC_URL
++        script_name = getattr(settings, 'FORCE_SCRIPT_NAME', '') or ''
++        if script_name:
++            base_url = script_name.rstrip('/') + '/' + base_url.lstrip('/')
+         check_settings(base_url)
+         super().__init__(location, base_url, *args, **kwargs)
+         # FileSystemStorage fallbacks to MEDIA_ROOT when location
+diff --git a/django/template/defaulttags.py b/django/template/defaulttags.py
+index 3fb46e2..cca393d 100644
+--- a/django/template/defaulttags.py
++++ b/django/template/defaulttags.py
+@@ -452,7 +452,8 @@ class URLNode(Node):
+         else:
+             if context.autoescape:
+                 url = conditional_escape(url)
+-            return url
++            script_name = context.request.META.get('SCRIPT_NAME', '')
++            return script_name.rstrip('/') + url
+ 
+ 
+ class VerbatimNode(Node):

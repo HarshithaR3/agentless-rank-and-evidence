@@ -1,0 +1,24 @@
+diff --git a/django/db/models/fields/__init__.py b/django/db/models/fields/__init__.py
+index 16823e9..e51214d 100644
+--- a/django/db/models/fields/__init__.py
++++ b/django/db/models/fields/__init__.py
+@@ -975,8 +975,17 @@ class CharField(Field):
+                     id='fields.E121',
+                 )
+             ]
+-        else:
+-            return []
++        elif self.choices:
++            longest_choice = max(len(str(choice[0])) for choice in self.choices)
++            if self.max_length < longest_choice:
++                return [
++                    checks.Error(
++                        "'max_length' is too small to fit the longest choice.",
++                        obj=self,
++                        id='fields.E122',
++                    )
++                ]
++        return []
+ 
+     def cast_db_type(self, connection):
+         if self.max_length is None:

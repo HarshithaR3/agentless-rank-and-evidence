@@ -1,0 +1,14 @@
+diff --git a/sklearn/cluster/_affinity_propagation.py b/sklearn/cluster/_affinity_propagation.py
+index 0511594..1e31f90 100644
+--- a/sklearn/cluster/_affinity_propagation.py
++++ b/sklearn/cluster/_affinity_propagation.py
+@@ -201,6 +201,9 @@ def affinity_propagation(S, preference=None, convergence_iter=15, max_iter=200,
+         if verbose:
+             print("Did not converge")
+ 
++        # Set labels to -1 if not converged
++        E = np.zeros(n_samples, dtype=bool)
++
+     I = np.flatnonzero(E)
+     K = I.size  # Identify exemplars
+ 

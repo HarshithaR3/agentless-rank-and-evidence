@@ -1,0 +1,49 @@
+2026-12-16 18:20:01,931 - INFO - Environment image sweb.env.arm64.c795f4b88616b8462021ed:latest found for sympy__sympy-24102
+Building instance image sweb.eval.arm64.sympy__sympy-24102:latest for sympy__sympy-24102
+2026-12-16 18:21:26,973 - INFO - Creating container for sympy__sympy-24102...
+2026-12-16 18:21:27,018 - INFO - Container for sympy__sympy-24102 created: e08c595d03948f5351a5791e89cef91c77561aeccd00da04c7a08d73dbd7e5ee
+2026-12-16 18:21:27,084 - INFO - Container for sympy__sympy-24102 started: e08c595d03948f5351a5791e89cef91c77561aeccd00da04c7a08d73dbd7e5ee
+2026-12-16 18:21:27,084 - INFO - Intermediate patch for sympy__sympy-24102 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-24102/patch.diff, now applying to container...
+2026-12-16 18:21:27,198 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 18:21:27,230 - INFO - >>>>> Applied Patch:
+patching file sympy/parsing/mathematica.py
+
+2026-12-16 18:21:27,543 - INFO - Git diff before:
+diff --git a/sympy/parsing/mathematica.py b/sympy/parsing/mathematica.py
+index 7ea14ce33a..0daebffec7 100644
+--- a/sympy/parsing/mathematica.py
++++ b/sympy/parsing/mathematica.py
+@@ -586,7 +586,7 @@ def parse(self, s):
+         "##": lambda: ["SlotSequence", "1"],
+     }
+ 
+-    _literal = r"[A-Za-z][A-Za-z0-9]*"
++    _literal = r"[A-Za-zΑ-Ωα-ω][A-Za-z0-9Α-Ωα-ω]*"
+     _number = r"(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)"
+ 
+     _enclosure_open = ["(", "[", "[[", "{"]
+2026-12-16 18:21:27,544 - INFO - Eval script for sympy__sympy-24102 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-24102/eval.sh; copying to container...
+2026-12-16 18:21:30,999 - INFO - Test runtime: 3.36 seconds
+2026-12-16 18:21:30,999 - INFO - Test output for sympy__sympy-24102 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-24102/test_output.txt
+2026-12-16 18:21:31,019 - INFO - Git diff after:
+diff --git a/sympy/parsing/mathematica.py b/sympy/parsing/mathematica.py
+index 7ea14ce33a..0daebffec7 100644
+--- a/sympy/parsing/mathematica.py
++++ b/sympy/parsing/mathematica.py
+@@ -586,7 +586,7 @@ def parse(self, s):
+         "##": lambda: ["SlotSequence", "1"],
+     }
+ 
+-    _literal = r"[A-Za-z][A-Za-z0-9]*"
++    _literal = r"[A-Za-zΑ-Ωα-ω][A-Za-z0-9Α-Ωα-ω]*"
+     _number = r"(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)"
+ 
+     _enclosure_open = ["(", "[", "[[", "{"]
+2026-12-16 18:21:31,019 - INFO - Grading answer for sympy__sympy-24102...
+2026-12-16 18:21:31,019 - INFO - report: {'sympy__sympy-24102': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_parser_mathematica_tokenizer'], 'failure': ['test_mathematica']}, 'PASS_TO_PASS': {'success': [], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-24102: resolved: False
+2026-12-16 18:21:31,019 - INFO - Attempting to stop container sweb.eval.sympy__sympy-24102.agentless_rrf_semantic_e3...
+2026-12-16 18:21:46,100 - INFO - Attempting to remove container sweb.eval.sympy__sympy-24102.agentless_rrf_semantic_e3...
+2026-12-16 18:21:46,136 - INFO - Container sweb.eval.sympy__sympy-24102.agentless_rrf_semantic_e3 removed.
+2026-12-16 18:21:46,136 - INFO - Attempting to remove image sweb.eval.arm64.sympy__sympy-24102:latest...
+2026-12-16 18:21:46,344 - INFO - Image sweb.eval.arm64.sympy__sympy-24102:latest removed.

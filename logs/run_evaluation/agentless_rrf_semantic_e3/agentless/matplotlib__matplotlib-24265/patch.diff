@@ -1,0 +1,30 @@
+diff --git a/lib/matplotlib/style/core.py b/lib/matplotlib/style/core.py
+index 6520b77..9cfbced 100644
+--- a/lib/matplotlib/style/core.py
++++ b/lib/matplotlib/style/core.py
+@@ -246,7 +246,19 @@ def update_nested_dict(main_dict, new_dict):
+ 
+ # Load style library
+ # ==================
++import matplotlib.style as mpl_style
+ _base_library = read_style_directory(BASE_LIBRARY_PATH)
++
++# Ensure seaborn styles are included if available
++try:
++    import seaborn
++    seaborn_styles = {name: dict(seaborn.rcmod._style_library[name])
++                      for name in seaborn.rcmod._style_library
++                      if name.startswith('seaborn')}
++    _base_library.update(seaborn_styles)
++except ImportError:
++    # Seaborn not installed, continue without seaborn styles
++    pass
+ library = None
+ available = []
+ 
+@@ -258,4 +270,4 @@ def reload_library():
+     available[:] = sorted(library.keys())
+ 
+ 
+-reload_library()
++reload_library()

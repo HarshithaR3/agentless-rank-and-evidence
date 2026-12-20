@@ -1,0 +1,17 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 9d8d506..ff1f2c1 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -2348,8 +2348,10 @@ class Query(BaseExpression):
+             # setting the new names.
+             self.deferred_loading = field_names.difference(existing), False
+         else:
+-            # Replace any existing "immediate load" field names.
+-            self.deferred_loading = frozenset(field_names), False
++            # Include the fields from the related models accessed via select_related.
++            related_model_fields = {field for field in field_names if LOOKUP_SEP in field}
++            immediate_fields = field_names.union(related_model_fields)
++            self.deferred_loading = frozenset(immediate_fields), False
+ 
+     def set_annotation_mask(self, names):
+         """Set the mask of annotations that will be returned by the SELECT."""

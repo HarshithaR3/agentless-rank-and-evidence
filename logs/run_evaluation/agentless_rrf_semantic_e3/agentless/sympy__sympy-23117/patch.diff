@@ -1,0 +1,13 @@
+diff --git a/sympy/tensor/array/ndim_array.py b/sympy/tensor/array/ndim_array.py
+index 76cf2dd..dbe4aa0 100644
+--- a/sympy/tensor/array/ndim_array.py
++++ b/sympy/tensor/array/ndim_array.py
+@@ -191,7 +191,7 @@ class NDimArray(Printable):
+     @classmethod
+     def _scan_iterable_shape(cls, iterable):
+         def f(pointer):
+-            if not isinstance(pointer, Iterable):
++            if not isinstance(pointer, Iterable) or not pointer:
+                 return [pointer], ()
+ 
+             result = []

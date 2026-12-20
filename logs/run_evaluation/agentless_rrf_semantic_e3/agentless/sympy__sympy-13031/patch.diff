@@ -1,0 +1,17 @@
+diff --git a/sympy/matrices/common.py b/sympy/matrices/common.py
+index 79b3d5e..97c3c03 100644
+--- a/sympy/matrices/common.py
++++ b/sympy/matrices/common.py
+@@ -378,7 +378,11 @@ class MatrixShaping(MatrixRequired):
+             return cls._new()
+ 
+         kls = type(args[0])
+-        return reduce(kls.row_join, args)
++        if all(arg.rows == 0 for arg in args):
++            total_cols = sum(arg.cols for arg in args)
++            return cls.zeros(0, total_cols)
++        else:
++            return reduce(kls.row_join, args)
+ 
+     def reshape(self, rows, cols):
+         """Reshape the matrix. Total number of elements must remain the same.

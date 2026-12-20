@@ -1,0 +1,55 @@
+2026-12-15 19:54:40,111 - INFO - Environment image sweb.env.arm64.934a137824256b612e9dc5:latest found for django__django-15400
+Building instance image sweb.eval.arm64.django__django-15400:latest for django__django-15400
+2026-12-15 19:56:21,769 - INFO - Creating container for django__django-15400...
+2026-12-15 19:56:21,901 - INFO - Container for django__django-15400 created: f8996653b9a91f349519fc6c690a87aa6dba09e405203525593a3494bd2b28a7
+2026-12-15 19:56:21,974 - INFO - Container for django__django-15400 started: f8996653b9a91f349519fc6c690a87aa6dba09e405203525593a3494bd2b28a7
+2026-12-15 19:56:21,975 - INFO - Intermediate patch for django__django-15400 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-15400/patch.diff, now applying to container...
+2026-12-15 19:56:22,097 - INFO - Failed to apply patch to container, trying again...
+2026-12-15 19:56:22,128 - INFO - >>>>> Applied Patch:
+patching file django/utils/functional.py
+
+2026-12-15 19:56:23,816 - INFO - Git diff before:
+diff --git a/django/utils/functional.py b/django/utils/functional.py
+index 9e1be0fe0f..a14971dae4 100644
+--- a/django/utils/functional.py
++++ b/django/utils/functional.py
+@@ -423,6 +423,11 @@ class SimpleLazyObject(LazyObject):
+             # If initialized, return a copy of the wrapped object.
+             return copy.copy(self._wrapped)
+ 
++    def __radd__(self, other):
++        if self._wrapped is empty:
++            self._setup()
++        return other + self._wrapped
++
+     def __deepcopy__(self, memo):
+         if self._wrapped is empty:
+             # We have to use SimpleLazyObject, not self.__class__, because the
+2026-12-15 19:56:23,816 - INFO - Eval script for django__django-15400 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-15400/eval.sh; copying to container...
+2026-12-15 19:56:27,393 - INFO - Test runtime: 3.45 seconds
+2026-12-15 19:56:27,393 - INFO - Test output for django__django-15400 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-15400/test_output.txt
+2026-12-15 19:56:27,439 - INFO - Git diff after:
+diff --git a/django/utils/functional.py b/django/utils/functional.py
+index 9e1be0fe0f..a14971dae4 100644
+--- a/django/utils/functional.py
++++ b/django/utils/functional.py
+@@ -423,6 +423,11 @@ class SimpleLazyObject(LazyObject):
+             # If initialized, return a copy of the wrapped object.
+             return copy.copy(self._wrapped)
+ 
++    def __radd__(self, other):
++        if self._wrapped is empty:
++            self._setup()
++        return other + self._wrapped
++
+     def __deepcopy__(self, memo):
+         if self._wrapped is empty:
+             # We have to use SimpleLazyObject, not self.__class__, because the
+2026-12-15 19:56:27,440 - INFO - Grading answer for django__django-15400...
+2026-12-15 19:56:27,442 - INFO - report: {'django__django-15400': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_radd (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)'], 'failure': ['test_add (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)']}, 'PASS_TO_PASS': {'success': ['test_bool (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_bytes (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_class (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_cmp (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_contains (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_copy_class (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_copy_class_no_evaluation (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_copy_list (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_copy_list_no_evaluation (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_deepcopy_class (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_deepcopy_class_no_evaluation (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_deepcopy_list (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_deepcopy_list_no_evaluation (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_delattr (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_delitem (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_dir (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_getattr (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_getitem (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_gt (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_hash (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_iter (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_len (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_lt (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_pickle (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_setattr (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_setattr2 (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_setitem (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_text (utils_tests.test_lazyobject.LazyObjectTestCase)', 'test_bool (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_bytes (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_class (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_cmp (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_contains (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_copy_class (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_copy_class_no_evaluation (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_copy_list (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_copy_list_no_evaluation (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_deepcopy_class (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_deepcopy_class_no_evaluation (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_deepcopy_list (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_deepcopy_list_no_evaluation (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_delattr (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_delitem (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_dict (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_dir (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_getattr (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_getitem (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_gt (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_hash (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_iter (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_len (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_list_set (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_lt (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_none (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_pickle (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_repr (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_setattr (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_setattr2 (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_setitem (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_text (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'test_trace (utils_tests.test_lazyobject.SimpleLazyObjectTestCase)', 'Test in a fairly synthetic setting.'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-15400: resolved: False
+2026-12-15 19:56:27,442 - INFO - Attempting to stop container sweb.eval.django__django-15400.rrf_majority_e2...
+2026-12-15 19:56:42,541 - INFO - Attempting to remove container sweb.eval.django__django-15400.rrf_majority_e2...
+2026-12-15 19:56:42,571 - INFO - Container sweb.eval.django__django-15400.rrf_majority_e2 removed.
+2026-12-15 19:56:42,571 - INFO - Attempting to remove image sweb.eval.arm64.django__django-15400:latest...
+2026-12-15 19:56:42,802 - INFO - Image sweb.eval.arm64.django__django-15400:latest removed.

@@ -1,0 +1,49 @@
+2026-12-16 01:20:48,633 - INFO - Environment image sweb.env.arm64.c795f4b88616b8462021ed:latest found for sympy__sympy-20212
+Building instance image sweb.eval.arm64.sympy__sympy-20212:latest for sympy__sympy-20212
+2026-12-16 01:22:04,116 - INFO - Creating container for sympy__sympy-20212...
+2026-12-16 01:22:04,173 - INFO - Container for sympy__sympy-20212 created: aa17aac475f2b2f8063fd063312a7a17fcc7d98056cbedbf01337bd2a1b530fb
+2026-12-16 01:22:04,261 - INFO - Container for sympy__sympy-20212 started: aa17aac475f2b2f8063fd063312a7a17fcc7d98056cbedbf01337bd2a1b530fb
+2026-12-16 01:22:04,262 - INFO - Intermediate patch for sympy__sympy-20212 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-20212/patch.diff, now applying to container...
+2026-12-16 01:22:04,399 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 01:22:04,434 - INFO - >>>>> Applied Patch:
+patching file sympy/core/numbers.py
+
+2026-12-16 01:22:04,847 - INFO - Git diff before:
+diff --git a/sympy/core/numbers.py b/sympy/core/numbers.py
+index 2c50002de3..5d175d1dc2 100644
+--- a/sympy/core/numbers.py
++++ b/sympy/core/numbers.py
+@@ -2625,7 +2625,7 @@ def __neg__():
+     def _eval_power(self, expt):
+         if expt.is_positive:
+             return self
+-        if expt.is_negative:
++        if expt.is_negative or expt is S.NegativeInfinity:
+             return S.ComplexInfinity
+         if expt.is_extended_real is False:
+             return S.NaN
+2026-12-16 01:22:04,847 - INFO - Eval script for sympy__sympy-20212 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-20212/eval.sh; copying to container...
+2026-12-16 01:22:27,918 - INFO - Test runtime: 22.83 seconds
+2026-12-16 01:22:27,919 - INFO - Test output for sympy__sympy-20212 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-20212/test_output.txt
+2026-12-16 01:22:27,976 - INFO - Git diff after:
+diff --git a/sympy/core/numbers.py b/sympy/core/numbers.py
+index 2c50002de3..5d175d1dc2 100644
+--- a/sympy/core/numbers.py
++++ b/sympy/core/numbers.py
+@@ -2625,7 +2625,7 @@ def __neg__():
+     def _eval_power(self, expt):
+         if expt.is_positive:
+             return self
+-        if expt.is_negative:
++        if expt.is_negative or expt is S.NegativeInfinity:
+             return S.ComplexInfinity
+         if expt.is_extended_real is False:
+             return S.NaN
+2026-12-16 01:22:27,976 - INFO - Grading answer for sympy__sympy-20212...
+2026-12-16 01:22:27,977 - INFO - report: {'sympy__sympy-20212': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_zero'], 'failure': []}, 'PASS_TO_PASS': {'success': ['test_rational', 'test_large_rational', 'test_negative_real', 'test_expand', 'test_issue_3449', 'test_issue_3866', 'test_negative_one', 'test_issue_4362', 'test_Pow_Expr_args', 'test_Pow_signs', 'test_power_with_noncommutative_mul_as_base', 'test_power_rewrite_exp', 'test_pow_as_base_exp', 'test_nseries', 'test_issue_6100_12942_4473', 'test_issue_6208', 'test_issue_6990', 'test_issue_6068', 'test_issue_6782', 'test_issue_6653', 'test_issue_6429', 'test_issue_7638', 'test_issue_8582', 'test_issue_8650', 'test_issue_13914', 'test_better_sqrt', 'test_issue_2993', 'test_issue_17450', 'test_issue_18190', 'test_issue_14815', 'test_issue_18509', 'test_issue_18762'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-20212: resolved: True
+2026-12-16 01:22:27,978 - INFO - Attempting to stop container sweb.eval.sympy__sympy-20212.rrf_majority_e2...
+2026-12-16 01:22:43,093 - INFO - Attempting to remove container sweb.eval.sympy__sympy-20212.rrf_majority_e2...
+2026-12-16 01:22:43,127 - INFO - Container sweb.eval.sympy__sympy-20212.rrf_majority_e2 removed.
+2026-12-16 01:22:43,127 - INFO - Attempting to remove image sweb.eval.arm64.sympy__sympy-20212:latest...
+2026-12-16 01:22:43,360 - INFO - Image sweb.eval.arm64.sympy__sympy-20212:latest removed.

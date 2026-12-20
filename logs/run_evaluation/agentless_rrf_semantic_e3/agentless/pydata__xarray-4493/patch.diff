@@ -1,0 +1,17 @@
+diff --git a/xarray/core/variable.py b/xarray/core/variable.py
+index f4ce0fd..86c903e 100644
+--- a/xarray/core/variable.py
++++ b/xarray/core/variable.py
+@@ -327,7 +327,11 @@ class Variable(
+             Well-behaved code to serialize a Variable should ignore
+             unrecognized encoding items.
+         """
+-        self._data = as_compatible_data(data, fastpath=fastpath)
++        import dask.array as da
++        if isinstance(data, da.Array) and not fastpath:
++            self._data = data
++        else:
++            self._data = as_compatible_data(data, fastpath=fastpath)
+         self._dims = self._parse_dimensions(dims)
+         self._attrs = None
+         self._encoding = None

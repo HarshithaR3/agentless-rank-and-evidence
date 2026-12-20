@@ -1,0 +1,71 @@
+2026-12-16 11:46:49,727 - INFO - Environment image sweb.env.arm64.a33dddf55cdff5d8e23374:latest found for django__django-15789
+Building instance image sweb.eval.arm64.django__django-15789:latest for django__django-15789
+2026-12-16 11:48:30,590 - INFO - Creating container for django__django-15789...
+2026-12-16 11:48:30,727 - INFO - Container for django__django-15789 created: ff78dc4c995638eddaf1f7c9d13453af1e5ffbfe0aa80fc655cc805c88104002
+2026-12-16 11:48:30,813 - INFO - Container for django__django-15789 started: ff78dc4c995638eddaf1f7c9d13453af1e5ffbfe0aa80fc655cc805c88104002
+2026-12-16 11:48:30,813 - INFO - Intermediate patch for django__django-15789 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-15789/patch.diff, now applying to container...
+2026-12-16 11:48:30,950 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 11:48:30,983 - INFO - >>>>> Applied Patch:
+patching file django/utils/html.py
+
+2026-12-16 11:48:32,066 - INFO - Git diff before:
+diff --git a/django/utils/html.py b/django/utils/html.py
+index d0bc97be80..cd7486283e 100644
+--- a/django/utils/html.py
++++ b/django/utils/html.py
+@@ -59,7 +59,7 @@ _json_script_escapes = {
+ }
+ 
+ 
+-def json_script(value, element_id=None):
++def json_script(value, element_id=None, encoder=None):
+     """
+     Escape all the HTML/XML special characters with their unicode escapes, so
+     value is safe to be output anywhere except for inside a tag attribute. Wrap
+@@ -67,7 +67,9 @@ def json_script(value, element_id=None):
+     """
+     from django.core.serializers.json import DjangoJSONEncoder
+ 
+-    json_str = json.dumps(value, cls=DjangoJSONEncoder).translate(_json_script_escapes)
++    if encoder is None:
++        encoder = DjangoJSONEncoder
++    json_str = json.dumps(value, cls=encoder).translate(_json_script_escapes)
+     if element_id:
+         template = '<script id="{}" type="application/json">{}</script>'
+         args = (element_id, mark_safe(json_str))
+2026-12-16 11:48:32,066 - INFO - Eval script for django__django-15789 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-15789/eval.sh; copying to container...
+2026-12-16 11:48:35,951 - INFO - Test runtime: 3.76 seconds
+2026-12-16 11:48:35,952 - INFO - Test output for django__django-15789 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-15789/test_output.txt
+2026-12-16 11:48:35,990 - INFO - Git diff after:
+diff --git a/django/utils/html.py b/django/utils/html.py
+index d0bc97be80..cd7486283e 100644
+--- a/django/utils/html.py
++++ b/django/utils/html.py
+@@ -59,7 +59,7 @@ _json_script_escapes = {
+ }
+ 
+ 
+-def json_script(value, element_id=None):
++def json_script(value, element_id=None, encoder=None):
+     """
+     Escape all the HTML/XML special characters with their unicode escapes, so
+     value is safe to be output anywhere except for inside a tag attribute. Wrap
+@@ -67,7 +67,9 @@ def json_script(value, element_id=None):
+     """
+     from django.core.serializers.json import DjangoJSONEncoder
+ 
+-    json_str = json.dumps(value, cls=DjangoJSONEncoder).translate(_json_script_escapes)
++    if encoder is None:
++        encoder = DjangoJSONEncoder
++    json_str = json.dumps(value, cls=encoder).translate(_json_script_escapes)
+     if element_id:
+         template = '<script id="{}" type="application/json">{}</script>'
+         args = (element_id, mark_safe(json_str))
+2026-12-16 11:48:35,990 - INFO - Grading answer for django__django-15789...
+2026-12-16 11:48:35,995 - INFO - report: {'django__django-15789': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_json_script_custom_encoder (utils_tests.test_html.TestUtilsHtml)'], 'failure': []}, 'PASS_TO_PASS': {'success': ['test_conditional_escape (utils_tests.test_html.TestUtilsHtml)', 'test_escape (utils_tests.test_html.TestUtilsHtml)', 'test_escapejs (utils_tests.test_html.TestUtilsHtml)', 'test_format_html (utils_tests.test_html.TestUtilsHtml)', 'test_html_safe (utils_tests.test_html.TestUtilsHtml)', 'test_html_safe_defines_html_error (utils_tests.test_html.TestUtilsHtml)', 'test_html_safe_doesnt_define_str (utils_tests.test_html.TestUtilsHtml)', 'test_html_safe_subclass (utils_tests.test_html.TestUtilsHtml)', 'test_json_script (utils_tests.test_html.TestUtilsHtml)', 'test_json_script_without_id (utils_tests.test_html.TestUtilsHtml)', 'test_linebreaks (utils_tests.test_html.TestUtilsHtml)', 'test_smart_urlquote (utils_tests.test_html.TestUtilsHtml)', 'test_strip_spaces_between_tags (utils_tests.test_html.TestUtilsHtml)', 'test_urlize (utils_tests.test_html.TestUtilsHtml)', 'test_urlize_unchanged_inputs (utils_tests.test_html.TestUtilsHtml)'], 'failure': ['test_strip_tags (utils_tests.test_html.TestUtilsHtml)', 'test_strip_tags_files (utils_tests.test_html.TestUtilsHtml)']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-15789: resolved: False
+2026-12-16 11:48:35,995 - INFO - Attempting to stop container sweb.eval.django__django-15789.agentless_rrf_semantic_e3...
+2026-12-16 11:48:51,095 - INFO - Attempting to remove container sweb.eval.django__django-15789.agentless_rrf_semantic_e3...
+2026-12-16 11:48:51,124 - INFO - Container sweb.eval.django__django-15789.agentless_rrf_semantic_e3 removed.
+2026-12-16 11:48:51,124 - INFO - Attempting to remove image sweb.eval.arm64.django__django-15789:latest...
+2026-12-16 11:48:51,348 - INFO - Image sweb.eval.arm64.django__django-15789:latest removed.

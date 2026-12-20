@@ -1,0 +1,27 @@
+diff --git a/sympy/matrices/expressions/blockmatrix.py b/sympy/matrices/expressions/blockmatrix.py
+index 5a4ea29..aa9a9d8 100644
+--- a/sympy/matrices/expressions/blockmatrix.py
++++ b/sympy/matrices/expressions/blockmatrix.py
+@@ -164,7 +164,21 @@ class BlockMatrix(MatrixExpr):
+     def _blockmul(self, other):
+         if (isinstance(other, BlockMatrix) and
+                 self.colblocksizes == other.rowblocksizes):
+-            return BlockMatrix(self.blocks*other.blocks)
++            # Perform block multiplication while preserving ZeroMatrix
++            from sympy.matrices import ImmutableMatrix
++            result_blocks = [[None] * other.blockshape[1] for _ in range(self.blockshape[0])]
++            for i in range(self.blockshape[0]):
++                for j in range(other.blockshape[1]):
++                    sum_blocks = None
++                    for k in range(self.blockshape[1]):
++                        product = self.blocks[i, k] * other.blocks[k, j]
++                        if isinstance(product, ZeroMatrix):
++                            if sum_blocks is None:
++                                sum_blocks = ZeroMatrix(product.rows, product.cols)
++                        else:
++                            sum_blocks = product if sum_blocks is None else sum_blocks + product
++                    result_blocks[i][j] = sum_blocks
++            return BlockMatrix(ImmutableMatrix(result_blocks))
+ 
+         return self * other
+ 

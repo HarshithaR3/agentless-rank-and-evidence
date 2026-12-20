@@ -1,0 +1,53 @@
+2026-12-16 17:11:13,825 - INFO - Environment image sweb.env.arm64.c795f4b88616b8462021ed:latest found for sympy__sympy-13437
+Building instance image sweb.eval.arm64.sympy__sympy-13437:latest for sympy__sympy-13437
+2026-12-16 17:12:32,360 - INFO - Creating container for sympy__sympy-13437...
+2026-12-16 17:12:32,407 - INFO - Container for sympy__sympy-13437 created: 2f93814906e5991d6118c67678c3541319ea22854989d4e09c669133a53aaf09
+2026-12-16 17:12:32,480 - INFO - Container for sympy__sympy-13437 started: 2f93814906e5991d6118c67678c3541319ea22854989d4e09c669133a53aaf09
+2026-12-16 17:12:32,481 - INFO - Intermediate patch for sympy__sympy-13437 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-13437/patch.diff, now applying to container...
+2026-12-16 17:12:32,619 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 17:12:32,652 - INFO - >>>>> Applied Patch:
+patching file sympy/functions/combinatorial/numbers.py
+
+2026-12-16 17:12:32,988 - INFO - Git diff before:
+diff --git a/sympy/functions/combinatorial/numbers.py b/sympy/functions/combinatorial/numbers.py
+index 896729ac87..22a8ebe8b5 100644
+--- a/sympy/functions/combinatorial/numbers.py
++++ b/sympy/functions/combinatorial/numbers.py
+@@ -434,7 +434,9 @@ def _bell_incomplete_poly(n, k, symbols):
+ 
+     @classmethod
+     def eval(cls, n, k_sym=None, symbols=None):
+-        if n.is_Integer and n.is_nonnegative:
++        if n.is_infinite:
++            return S.Infinity
++        elif n.is_Integer and n.is_nonnegative:
+             if k_sym is None:
+                 return Integer(cls._bell(int(n)))
+             elif symbols is None:
+2026-12-16 17:12:32,988 - INFO - Eval script for sympy__sympy-13437 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-13437/eval.sh; copying to container...
+2026-12-16 17:12:40,978 - INFO - Test runtime: 7.87 seconds
+2026-12-16 17:12:40,978 - INFO - Test output for sympy__sympy-13437 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-13437/test_output.txt
+2026-12-16 17:12:41,002 - INFO - Git diff after:
+diff --git a/sympy/functions/combinatorial/numbers.py b/sympy/functions/combinatorial/numbers.py
+index 896729ac87..22a8ebe8b5 100644
+--- a/sympy/functions/combinatorial/numbers.py
++++ b/sympy/functions/combinatorial/numbers.py
+@@ -434,7 +434,9 @@ def _bell_incomplete_poly(n, k, symbols):
+ 
+     @classmethod
+     def eval(cls, n, k_sym=None, symbols=None):
+-        if n.is_Integer and n.is_nonnegative:
++        if n.is_infinite:
++            return S.Infinity
++        elif n.is_Integer and n.is_nonnegative:
+             if k_sym is None:
+                 return Integer(cls._bell(int(n)))
+             elif symbols is None:
+2026-12-16 17:12:41,002 - INFO - Grading answer for sympy__sympy-13437...
+2026-12-16 17:12:41,003 - INFO - report: {'sympy__sympy-13437': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_bell']}, 'PASS_TO_PASS': {'success': ['test_bernoulli', 'test_fibonacci', 'test_harmonic', 'test_harmonic_rational', 'test_harmonic_evalf', 'test_harmonic_rewrite_polygamma', 'test_harmonic_rewrite_sum', 'test_euler', 'test_euler_odd', 'test_euler_polynomials', 'test_euler_polynomial_rewrite', 'test_catalan', 'test_genocchi', 'test_nC_nP_nT', 'test_issue_8496'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-13437: resolved: False
+2026-12-16 17:12:41,003 - INFO - Attempting to stop container sweb.eval.sympy__sympy-13437.agentless_rrf_semantic_e3...
+2026-12-16 17:12:56,131 - INFO - Attempting to remove container sweb.eval.sympy__sympy-13437.agentless_rrf_semantic_e3...
+2026-12-16 17:12:56,185 - INFO - Container sweb.eval.sympy__sympy-13437.agentless_rrf_semantic_e3 removed.
+2026-12-16 17:12:56,185 - INFO - Attempting to remove image sweb.eval.arm64.sympy__sympy-13437:latest...
+2026-12-16 17:12:56,569 - INFO - Image sweb.eval.arm64.sympy__sympy-13437:latest removed.

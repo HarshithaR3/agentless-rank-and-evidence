@@ -1,0 +1,96 @@
+2026-12-15 19:36:18,080 - INFO - Environment image sweb.env.arm64.297af196949a2a635bce66:latest found for django__django-14667
+Building instance image sweb.eval.arm64.django__django-14667:latest for django__django-14667
+2026-12-15 19:38:22,940 - INFO - Creating container for django__django-14667...
+2026-12-15 19:38:22,986 - INFO - Container for django__django-14667 created: 1d3928eb5e0ca68665c3ec3a2b399d9b6088cf61eabcb5921b43a0257dc8866f
+2026-12-15 19:38:23,052 - INFO - Container for django__django-14667 started: 1d3928eb5e0ca68665c3ec3a2b399d9b6088cf61eabcb5921b43a0257dc8866f
+2026-12-15 19:38:23,053 - INFO - Intermediate patch for django__django-14667 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-14667/patch.diff, now applying to container...
+2026-12-15 19:38:23,182 - INFO - Failed to apply patch to container, trying again...
+2026-12-15 19:38:23,215 - INFO - >>>>> Applied Patch:
+patching file django/db/models/query.py
+patching file django/db/models/sql/query.py
+
+2026-12-15 19:38:23,810 - INFO - Git diff before:
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index 71a52fb754..6c9bd0ed3e 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -1227,8 +1227,8 @@ class QuerySet:
+     def only(self, *fields):
+         """
+         Essentially, the opposite of defer(). Only the fields passed into this
+-        method and that are not already specified as deferred are loaded
+-        immediately when the queryset is evaluated.
++        method are loaded immediately when the queryset is evaluated.
++        Any fields specified in defer() are overridden by only().
+         """
+         self._not_support_combined_queries('only')
+         if self._fields is not None:
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 8837881579..4a779aeb86 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -2104,13 +2104,9 @@ class Query(BaseExpression):
+             field_names.remove('pk')
+             field_names.add(self.get_meta().pk.name)
+ 
+-        if defer:
+-            # Remove any existing deferred names from the current set before
+-            # setting the new names.
+-            self.deferred_loading = field_names.difference(existing), False
+-        else:
+-            # Replace any existing "immediate load" field names.
+-            self.deferred_loading = frozenset(field_names), False
++        # Remove any existing deferred names from the current set before
++        # setting the new names.
++        self.deferred_loading = field_names.difference(existing), False
+ 
+     def get_loaded_field_names(self):
+         """
+2026-12-15 19:38:23,810 - INFO - Eval script for django__django-14667 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-14667/eval.sh; copying to container...
+2026-12-15 19:38:28,357 - INFO - Test runtime: 4.26 seconds
+2026-12-15 19:38:28,357 - INFO - Test output for django__django-14667 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-14667/test_output.txt
+2026-12-15 19:38:28,384 - INFO - Git diff after:
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index 71a52fb754..6c9bd0ed3e 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -1227,8 +1227,8 @@ class QuerySet:
+     def only(self, *fields):
+         """
+         Essentially, the opposite of defer(). Only the fields passed into this
+-        method and that are not already specified as deferred are loaded
+-        immediately when the queryset is evaluated.
++        method are loaded immediately when the queryset is evaluated.
++        Any fields specified in defer() are overridden by only().
+         """
+         self._not_support_combined_queries('only')
+         if self._fields is not None:
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 8837881579..4a779aeb86 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -2104,13 +2104,9 @@ class Query(BaseExpression):
+             field_names.remove('pk')
+             field_names.add(self.get_meta().pk.name)
+ 
+-        if defer:
+-            # Remove any existing deferred names from the current set before
+-            # setting the new names.
+-            self.deferred_loading = field_names.difference(existing), False
+-        else:
+-            # Replace any existing "immediate load" field names.
+-            self.deferred_loading = frozenset(field_names), False
++        # Remove any existing deferred names from the current set before
++        # setting the new names.
++        self.deferred_loading = field_names.difference(existing), False
+ 
+     def get_loaded_field_names(self):
+         """
+2026-12-15 19:38:28,384 - INFO - Grading answer for django__django-14667...
+2026-12-15 19:38:28,385 - INFO - report: {'django__django-14667': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_defer_only_chaining (defer.tests.DeferTests)']}, 'PASS_TO_PASS': {'success': ['test_custom_refresh_on_deferred_loading (defer.tests.TestDefer2)', 'When an inherited model is fetched from the DB, its PK is also fetched.', 'Ensure select_related together with only on a proxy model behaves', 'test_eq (defer.tests.TestDefer2)', 'test_refresh_not_loading_deferred_fields (defer.tests.TestDefer2)', 'test_defer_baseclass_when_subclass_has_added_field (defer.tests.BigChildDeferTests)', 'test_defer_subclass (defer.tests.BigChildDeferTests)', 'test_defer_subclass_both (defer.tests.BigChildDeferTests)', 'test_only_baseclass_when_subclass_has_added_field (defer.tests.BigChildDeferTests)', 'test_only_subclass (defer.tests.BigChildDeferTests)', 'test_defer (defer.tests.DeferTests)', 'test_defer_baseclass_when_subclass_has_no_added_fields (defer.tests.DeferTests)', 'test_defer_extra (defer.tests.DeferTests)', 'test_defer_foreign_keys_are_deferred_and_not_traversed (defer.tests.DeferTests)', 'test_defer_none_to_clear_deferred_set (defer.tests.DeferTests)', 'test_defer_of_overridden_scalar (defer.tests.DeferTests)', 'test_defer_on_an_already_deferred_field (defer.tests.DeferTests)', 'test_defer_only_clear (defer.tests.DeferTests)', 'test_defer_select_related_raises_invalid_query (defer.tests.DeferTests)', 'test_defer_values_does_not_defer (defer.tests.DeferTests)', 'test_defer_with_select_related (defer.tests.DeferTests)', 'test_get (defer.tests.DeferTests)', 'test_only (defer.tests.DeferTests)', 'test_only_baseclass_when_subclass_has_no_added_fields (defer.tests.DeferTests)', 'test_only_none_raises_error (defer.tests.DeferTests)', 'test_only_select_related_raises_invalid_query (defer.tests.DeferTests)', 'test_only_values_does_not_defer (defer.tests.DeferTests)', 'test_only_with_select_related (defer.tests.DeferTests)', 'test_saving_object_with_deferred_field (defer.tests.DeferTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-14667: resolved: False
+2026-12-15 19:38:28,386 - INFO - Attempting to stop container sweb.eval.django__django-14667.rrf_majority_e2...
+2026-12-15 19:38:43,499 - INFO - Attempting to remove container sweb.eval.django__django-14667.rrf_majority_e2...
+2026-12-15 19:38:43,528 - INFO - Container sweb.eval.django__django-14667.rrf_majority_e2 removed.
+2026-12-15 19:38:43,528 - INFO - Attempting to remove image sweb.eval.arm64.django__django-14667:latest...
+2026-12-15 19:38:43,773 - INFO - Image sweb.eval.arm64.django__django-14667:latest removed.

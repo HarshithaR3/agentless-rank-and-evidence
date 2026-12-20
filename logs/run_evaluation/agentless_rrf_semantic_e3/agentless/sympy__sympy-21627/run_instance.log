@@ -1,0 +1,55 @@
+2026-12-16 18:11:56,087 - INFO - Environment image sweb.env.arm64.c795f4b88616b8462021ed:latest found for sympy__sympy-21627
+Building instance image sweb.eval.arm64.sympy__sympy-21627:latest for sympy__sympy-21627
+2026-12-16 18:13:06,634 - INFO - Creating container for sympy__sympy-21627...
+2026-12-16 18:13:06,681 - INFO - Container for sympy__sympy-21627 created: 3f03f0fddc4a8b507eb9d30e1661497246501c3cd49506b7a5a69a5d291dd26d
+2026-12-16 18:13:06,745 - INFO - Container for sympy__sympy-21627 started: 3f03f0fddc4a8b507eb9d30e1661497246501c3cd49506b7a5a69a5d291dd26d
+2026-12-16 18:13:06,746 - INFO - Intermediate patch for sympy__sympy-21627 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-21627/patch.diff, now applying to container...
+2026-12-16 18:13:06,861 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 18:13:06,888 - INFO - >>>>> Applied Patch:
+patching file sympy/functions/elementary/hyperbolic.py
+
+2026-12-16 18:13:07,227 - INFO - Git diff before:
+diff --git a/sympy/functions/elementary/hyperbolic.py b/sympy/functions/elementary/hyperbolic.py
+index 892e19cabb..50048b3d62 100644
+--- a/sympy/functions/elementary/hyperbolic.py
++++ b/sympy/functions/elementary/hyperbolic.py
+@@ -266,8 +266,9 @@ def _eval_is_finite(self):
+ 
+     def _eval_is_zero(self):
+         arg = self.args[0]
+-        if arg.is_zero:
+-            return True
++        # Prevent infinite recursion for complex nested expressions
++        if arg.is_zero is not None:
++            return arg.is_zero
+ 
+ 
+ class cosh(HyperbolicFunction):
+2026-12-16 18:13:07,228 - INFO - Eval script for sympy__sympy-21627 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-21627/eval.sh; copying to container...
+2026-12-16 18:13:14,498 - INFO - Test runtime: 7.16 seconds
+2026-12-16 18:13:14,498 - INFO - Test output for sympy__sympy-21627 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-21627/test_output.txt
+2026-12-16 18:13:14,518 - INFO - Git diff after:
+diff --git a/sympy/functions/elementary/hyperbolic.py b/sympy/functions/elementary/hyperbolic.py
+index 892e19cabb..50048b3d62 100644
+--- a/sympy/functions/elementary/hyperbolic.py
++++ b/sympy/functions/elementary/hyperbolic.py
+@@ -266,8 +266,9 @@ def _eval_is_finite(self):
+ 
+     def _eval_is_zero(self):
+         arg = self.args[0]
+-        if arg.is_zero:
+-            return True
++        # Prevent infinite recursion for complex nested expressions
++        if arg.is_zero is not None:
++            return arg.is_zero
+ 
+ 
+ class cosh(HyperbolicFunction):
+2026-12-16 18:13:14,518 - INFO - Grading answer for sympy__sympy-21627...
+2026-12-16 18:13:14,522 - INFO - report: {'sympy__sympy-21627': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_Abs']}, 'PASS_TO_PASS': {'success': ['test_re', 'test_im', 'test_sign', 'test_as_real_imag', 'test_Abs_rewrite', 'test_Abs_real', 'test_Abs_properties', 'test_abs', 'test_arg', 'test_arg_rewrite', 'test_adjoint', 'test_conjugate', 'test_conjugate_transpose', 'test_transpose', 'test_polarify', 'test_unpolarify', 'test_issue_4035', 'test_issue_3206', 'test_issue_4754_derivative_conjugate', 'test_derivatives_issue_4757', 'test_issue_11413', 'test_periodic_argument', 'test_principal_branch', 'test_issue_14216', 'test_issue_14238', 'test_zero_assumptions'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-21627: resolved: False
+2026-12-16 18:13:14,522 - INFO - Attempting to stop container sweb.eval.sympy__sympy-21627.agentless_rrf_semantic_e3...
+2026-12-16 18:13:29,634 - INFO - Attempting to remove container sweb.eval.sympy__sympy-21627.agentless_rrf_semantic_e3...
+2026-12-16 18:13:29,664 - INFO - Container sweb.eval.sympy__sympy-21627.agentless_rrf_semantic_e3 removed.
+2026-12-16 18:13:29,664 - INFO - Attempting to remove image sweb.eval.arm64.sympy__sympy-21627:latest...
+2026-12-16 18:13:29,843 - INFO - Image sweb.eval.arm64.sympy__sympy-21627:latest removed.

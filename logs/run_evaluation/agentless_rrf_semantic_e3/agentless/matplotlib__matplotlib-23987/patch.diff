@@ -1,0 +1,13 @@
+diff --git a/lib/matplotlib/figure.py b/lib/matplotlib/figure.py
+index 71845c8..0cbfdac 100644
+--- a/lib/matplotlib/figure.py
++++ b/lib/matplotlib/figure.py
+@@ -2747,6 +2747,8 @@ class Figure(FigureBase):
+         _parameters = constrained if isinstance(constrained, dict) else {}
+         if _constrained:
+             self.set_layout_engine(ConstrainedLayoutEngine(**_parameters))
++        else:
++            self.set_layout_engine('none')
+         self.stale = True
+ 
+     @_api.deprecated(

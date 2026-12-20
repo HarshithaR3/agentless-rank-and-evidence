@@ -1,0 +1,14 @@
+diff --git a/sympy/functions/elementary/hyperbolic.py b/sympy/functions/elementary/hyperbolic.py
+index db125b2..42d263a 100644
+--- a/sympy/functions/elementary/hyperbolic.py
++++ b/sympy/functions/elementary/hyperbolic.py
+@@ -268,6 +268,9 @@ class sinh(HyperbolicFunction):
+         arg = self.args[0]
+         if arg.is_zero:
+             return True
++        # Handle complex expressions to avoid recursion errors
++        if arg.is_complex:
++            return False
+ 
+ 
+ class cosh(HyperbolicFunction):

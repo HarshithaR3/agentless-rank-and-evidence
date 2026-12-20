@@ -1,0 +1,57 @@
+2026-12-16 10:48:42,693 - INFO - Environment image sweb.env.arm64.e83e37f52c09532c62acfb:latest found for django__django-12915
+Building instance image sweb.eval.arm64.django__django-12915:latest for django__django-12915
+2026-12-16 10:50:15,904 - INFO - Creating container for django__django-12915...
+2026-12-16 10:50:15,950 - INFO - Container for django__django-12915 created: c9530ee4e6d9988bb5f97151ee8026f89fe987a6651eea3b56487979d9468feb
+2026-12-16 10:50:16,034 - INFO - Container for django__django-12915 started: c9530ee4e6d9988bb5f97151ee8026f89fe987a6651eea3b56487979d9468feb
+2026-12-16 10:50:16,035 - INFO - Intermediate patch for django__django-12915 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-12915/patch.diff, now applying to container...
+2026-12-16 10:50:16,166 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 10:50:16,202 - INFO - >>>>> Applied Patch:
+patching file django/contrib/staticfiles/handlers.py
+
+2026-12-16 10:50:16,814 - INFO - Git diff before:
+diff --git a/django/contrib/staticfiles/handlers.py b/django/contrib/staticfiles/handlers.py
+index 711d8864ad..0b59bc5e5a 100644
+--- a/django/contrib/staticfiles/handlers.py
++++ b/django/contrib/staticfiles/handlers.py
+@@ -46,6 +46,12 @@ class StaticFilesHandlerMixin:
+         """Serve the request path."""
+         return serve(request, self.file_path(request.path), insecure=True)
+ 
++    async def get_response_async(self, request):
++        try:
++            return self.serve(request)
++        except Http404 as e:
++            return response_for_exception(request, e)
++
+     def get_response(self, request):
+         try:
+             return self.serve(request)
+2026-12-16 10:50:16,815 - INFO - Eval script for django__django-12915 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-12915/eval.sh; copying to container...
+2026-12-16 10:50:24,178 - INFO - Test runtime: 7.25 seconds
+2026-12-16 10:50:24,179 - INFO - Test output for django__django-12915 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-12915/test_output.txt
+2026-12-16 10:50:24,207 - INFO - Git diff after:
+diff --git a/django/contrib/staticfiles/handlers.py b/django/contrib/staticfiles/handlers.py
+index 711d8864ad..0b59bc5e5a 100644
+--- a/django/contrib/staticfiles/handlers.py
++++ b/django/contrib/staticfiles/handlers.py
+@@ -46,6 +46,12 @@ class StaticFilesHandlerMixin:
+         """Serve the request path."""
+         return serve(request, self.file_path(request.path), insecure=True)
+ 
++    async def get_response_async(self, request):
++        try:
++            return self.serve(request)
++        except Http404 as e:
++            return response_for_exception(request, e)
++
+     def get_response(self, request):
+         try:
+             return self.serve(request)
+2026-12-16 10:50:24,207 - INFO - Grading answer for django__django-12915...
+2026-12-16 10:50:24,208 - INFO - report: {'django__django-12915': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_get_async_response (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler)', 'test_get_async_response_not_found (staticfiles_tests.test_handlers.TestASGIStaticFilesHandler)', 'test_static_file_response (asgi.tests.ASGITest)'], 'failure': []}, 'PASS_TO_PASS': {'success': ['test_disconnect (asgi.tests.ASGITest)', 'test_file_response (asgi.tests.ASGITest)', 'test_get_asgi_application (asgi.tests.ASGITest)', 'test_get_query_string (asgi.tests.ASGITest)', 'test_headers (asgi.tests.ASGITest)', 'test_non_unicode_query_string (asgi.tests.ASGITest)', 'test_request_lifecycle_signals_dispatched_with_thread_sensitive (asgi.tests.ASGITest)', 'test_wrong_connection_type (asgi.tests.ASGITest)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-12915: resolved: True
+2026-12-16 10:50:24,209 - INFO - Attempting to stop container sweb.eval.django__django-12915.agentless_rrf_semantic_e3...
+2026-12-16 10:50:39,342 - INFO - Attempting to remove container sweb.eval.django__django-12915.agentless_rrf_semantic_e3...
+2026-12-16 10:50:39,379 - INFO - Container sweb.eval.django__django-12915.agentless_rrf_semantic_e3 removed.
+2026-12-16 10:50:39,379 - INFO - Attempting to remove image sweb.eval.arm64.django__django-12915:latest...
+2026-12-16 10:50:39,701 - INFO - Image sweb.eval.arm64.django__django-12915:latest removed.

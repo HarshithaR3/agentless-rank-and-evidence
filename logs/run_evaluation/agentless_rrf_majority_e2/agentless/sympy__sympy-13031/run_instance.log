@@ -1,0 +1,57 @@
+2026-12-16 00:40:47,696 - INFO - Environment image sweb.env.arm64.c795f4b88616b8462021ed:latest found for sympy__sympy-13031
+Building instance image sweb.eval.arm64.sympy__sympy-13031:latest for sympy__sympy-13031
+2026-12-16 00:42:07,899 - INFO - Creating container for sympy__sympy-13031...
+2026-12-16 00:42:07,956 - INFO - Container for sympy__sympy-13031 created: a8f3b46ef733b81fcdfada514d25a9203a153dd62037e57aff07f2f606ce9a92
+2026-12-16 00:42:08,101 - INFO - Container for sympy__sympy-13031 started: a8f3b46ef733b81fcdfada514d25a9203a153dd62037e57aff07f2f606ce9a92
+2026-12-16 00:42:08,102 - INFO - Intermediate patch for sympy__sympy-13031 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-13031/patch.diff, now applying to container...
+2026-12-16 00:42:08,297 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 00:42:08,353 - INFO - >>>>> Applied Patch:
+patching file sympy/matrices/common.py
+
+2026-12-16 00:42:08,695 - INFO - Git diff before:
+diff --git a/sympy/matrices/common.py b/sympy/matrices/common.py
+index 7ef51bc847..2c7f4b0687 100644
+--- a/sympy/matrices/common.py
++++ b/sympy/matrices/common.py
+@@ -378,7 +378,11 @@ def hstack(cls, *args):
+             return cls._new()
+ 
+         kls = type(args[0])
+-        return reduce(kls.row_join, args)
++        if all(arg.rows == 0 for arg in args):
++            total_cols = sum(arg.cols for arg in args)
++            return cls.zeros(0, total_cols)
++        else:
++            return reduce(kls.row_join, args)
+ 
+     def reshape(self, rows, cols):
+         """Reshape the matrix. Total number of elements must remain the same.
+2026-12-16 00:42:08,695 - INFO - Eval script for sympy__sympy-13031 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-13031/eval.sh; copying to container...
+2026-12-16 00:42:13,591 - INFO - Test runtime: 4.74 seconds
+2026-12-16 00:42:13,591 - INFO - Test output for sympy__sympy-13031 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-13031/test_output.txt
+2026-12-16 00:42:13,622 - INFO - Git diff after:
+diff --git a/sympy/matrices/common.py b/sympy/matrices/common.py
+index 7ef51bc847..2c7f4b0687 100644
+--- a/sympy/matrices/common.py
++++ b/sympy/matrices/common.py
+@@ -378,7 +378,11 @@ def hstack(cls, *args):
+             return cls._new()
+ 
+         kls = type(args[0])
+-        return reduce(kls.row_join, args)
++        if all(arg.rows == 0 for arg in args):
++            total_cols = sum(arg.cols for arg in args)
++            return cls.zeros(0, total_cols)
++        else:
++            return reduce(kls.row_join, args)
+ 
+     def reshape(self, rows, cols):
+         """Reshape the matrix. Total number of elements must remain the same.
+2026-12-16 00:42:13,622 - INFO - Grading answer for sympy__sympy-13031...
+2026-12-16 00:42:13,623 - INFO - report: {'sympy__sympy-13031': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_sparse_matrix']}, 'PASS_TO_PASS': {'success': ['test_transpose', 'test_trace', 'test_CL_RL', 'test_add', 'test_errors', 'test_len', 'test_sparse_zeros_sparse_eye', 'test_copyin', 'test_sparse_solve'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-13031: resolved: False
+2026-12-16 00:42:13,623 - INFO - Attempting to stop container sweb.eval.sympy__sympy-13031.rrf_majority_e2...
+2026-12-16 00:42:28,751 - INFO - Attempting to remove container sweb.eval.sympy__sympy-13031.rrf_majority_e2...
+2026-12-16 00:42:28,810 - INFO - Container sweb.eval.sympy__sympy-13031.rrf_majority_e2 removed.
+2026-12-16 00:42:28,810 - INFO - Attempting to remove image sweb.eval.arm64.sympy__sympy-13031:latest...
+2026-12-16 00:42:29,054 - INFO - Image sweb.eval.arm64.sympy__sympy-13031:latest removed.

@@ -1,0 +1,34 @@
+2026-12-16 00:15:36,929 - INFO - Environment image sweb.env.arm64.3a59860bcd0dab8bbfb2ff:latest found for scikit-learn__scikit-learn-25747
+Building instance image sweb.eval.arm64.scikit-learn__scikit-learn-25747:latest for scikit-learn__scikit-learn-25747
+2026-12-16 00:16:51,734 - INFO - Traceback (most recent call last):
+  File "/Users/harshitha/Desktop/Fall 2026/CSI 5187/agentless-rank-and-evidence-main/.venv/lib/python3.14/site-packages/swebench/harness/docker_build.py", line 147, in build_image
+    raise docker.errors.BuildError(
+        chunk["errorDetail"]["message"], buildlog
+    )
+docker.errors.BuildError: The command '/bin/sh -c /bin/bash /root/setup_repo.sh' returned a non-zero code: 2
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/harshitha/Desktop/Fall 2026/CSI 5187/agentless-rank-and-evidence-main/.venv/lib/python3.14/site-packages/swebench/harness/run_evaluation.py", line 117, in run_instance
+    container = build_container(test_spec, client, run_id, logger, rm_image, force_rebuild)
+  File "/Users/harshitha/Desktop/Fall 2026/CSI 5187/agentless-rank-and-evidence-main/.venv/lib/python3.14/site-packages/swebench/harness/docker_build.py", line 497, in build_container
+    build_instance_image(test_spec, client, logger, nocache)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/harshitha/Desktop/Fall 2026/CSI 5187/agentless-rank-and-evidence-main/.venv/lib/python3.14/site-packages/swebench/harness/docker_build.py", line 457, in build_instance_image
+    build_image(
+    ~~~~~~~~~~~^
+        image_name=image_name,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        nocache=nocache,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/harshitha/Desktop/Fall 2026/CSI 5187/agentless-rank-and-evidence-main/.venv/lib/python3.14/site-packages/swebench/harness/docker_build.py", line 153, in build_image
+    raise BuildImageError(image_name, str(e), logger) from e
+swebench.harness.docker_build.BuildImageError: Error building image sweb.eval.arm64.scikit-learn__scikit-learn-25747:latest: The command '/bin/sh -c /bin/bash /root/setup_repo.sh' returned a non-zero code: 2
+Check (logs/build_images/instances/sweb.eval.arm64.scikit-learn__scikit-learn-25747__latest/build_image.log) for more information.
+
+2026-12-16 00:16:51,736 - INFO - Attempting to remove image sweb.eval.arm64.scikit-learn__scikit-learn-25747:latest...
+2026-12-16 00:16:51,745 - INFO - Image sweb.eval.arm64.scikit-learn__scikit-learn-25747:latest not found, removing has no effect.

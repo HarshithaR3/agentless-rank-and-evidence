@@ -1,0 +1,25 @@
+diff --git a/sphinx/builders/latex/__init__.py b/sphinx/builders/latex/__init__.py
+index e316785..17a39a1 100644
+--- a/sphinx/builders/latex/__init__.py
++++ b/sphinx/builders/latex/__init__.py
+@@ -436,11 +436,17 @@ class LaTeXBuilder(Builder):
+ 
+     def write_message_catalog(self) -> None:
+         formats = self.config.numfig_format
++        def ensure_placeholder(fmt, key):
++            if '%s' not in fmt:
++                logger.warning(__("The '%s' format does not contain a placeholder for numbering."), key)
++                return fmt + ' %s'
++            return fmt
++
+         context = {
+             'addtocaptions': r'\@iden',
+-            'figurename': formats.get('figure', '').split('%s', 1),
+-            'tablename': formats.get('table', '').split('%s', 1),
+-            'literalblockname': formats.get('code-block', '').split('%s', 1)
++            'figurename': ensure_placeholder(formats.get('figure', ''), 'figure').split('%s', 1),
++            'tablename': ensure_placeholder(formats.get('table', ''), 'table').split('%s', 1),
++            'literalblockname': ensure_placeholder(formats.get('code-block', ''), 'code-block').split('%s', 1)
+         }
+ 
+         if self.context['babel'] or self.context['polyglossia']:

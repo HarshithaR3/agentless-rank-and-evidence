@@ -1,0 +1,51 @@
+2026-12-16 01:29:35,335 - INFO - Environment image sweb.env.arm64.c795f4b88616b8462021ed:latest found for sympy__sympy-21627
+Building instance image sweb.eval.arm64.sympy__sympy-21627:latest for sympy__sympy-21627
+2026-12-16 01:30:46,170 - INFO - Creating container for sympy__sympy-21627...
+2026-12-16 01:30:46,221 - INFO - Container for sympy__sympy-21627 created: 9da7d50d4dea38fc5a2383c4290d954841285f0c73cc809d2e03dc592fd5b459
+2026-12-16 01:30:46,295 - INFO - Container for sympy__sympy-21627 started: 9da7d50d4dea38fc5a2383c4290d954841285f0c73cc809d2e03dc592fd5b459
+2026-12-16 01:30:46,295 - INFO - Intermediate patch for sympy__sympy-21627 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-21627/patch.diff, now applying to container...
+2026-12-16 01:30:46,425 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 01:30:46,460 - INFO - >>>>> Applied Patch:
+patching file sympy/functions/elementary/hyperbolic.py
+
+2026-12-16 01:30:46,875 - INFO - Git diff before:
+diff --git a/sympy/functions/elementary/hyperbolic.py b/sympy/functions/elementary/hyperbolic.py
+index 892e19cabb..534d1c0a49 100644
+--- a/sympy/functions/elementary/hyperbolic.py
++++ b/sympy/functions/elementary/hyperbolic.py
+@@ -268,6 +268,9 @@ def _eval_is_zero(self):
+         arg = self.args[0]
+         if arg.is_zero:
+             return True
++        # Handle complex expressions to avoid recursion errors
++        if arg.is_complex:
++            return False
+ 
+ 
+ class cosh(HyperbolicFunction):
+2026-12-16 01:30:46,876 - INFO - Eval script for sympy__sympy-21627 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-21627/eval.sh; copying to container...
+2026-12-16 01:30:56,688 - INFO - Test runtime: 9.66 seconds
+2026-12-16 01:30:56,689 - INFO - Test output for sympy__sympy-21627 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-21627/test_output.txt
+2026-12-16 01:30:56,717 - INFO - Git diff after:
+diff --git a/sympy/functions/elementary/hyperbolic.py b/sympy/functions/elementary/hyperbolic.py
+index 892e19cabb..534d1c0a49 100644
+--- a/sympy/functions/elementary/hyperbolic.py
++++ b/sympy/functions/elementary/hyperbolic.py
+@@ -268,6 +268,9 @@ def _eval_is_zero(self):
+         arg = self.args[0]
+         if arg.is_zero:
+             return True
++        # Handle complex expressions to avoid recursion errors
++        if arg.is_complex:
++            return False
+ 
+ 
+ class cosh(HyperbolicFunction):
+2026-12-16 01:30:56,717 - INFO - Grading answer for sympy__sympy-21627...
+2026-12-16 01:30:56,721 - INFO - report: {'sympy__sympy-21627': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_Abs']}, 'PASS_TO_PASS': {'success': ['test_re', 'test_im', 'test_sign', 'test_as_real_imag', 'test_Abs_rewrite', 'test_Abs_real', 'test_Abs_properties', 'test_abs', 'test_arg', 'test_arg_rewrite', 'test_adjoint', 'test_conjugate', 'test_conjugate_transpose', 'test_transpose', 'test_polarify', 'test_unpolarify', 'test_issue_4035', 'test_issue_3206', 'test_issue_4754_derivative_conjugate', 'test_derivatives_issue_4757', 'test_issue_11413', 'test_periodic_argument', 'test_principal_branch', 'test_issue_14216', 'test_issue_14238', 'test_zero_assumptions'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-21627: resolved: False
+2026-12-16 01:30:56,722 - INFO - Attempting to stop container sweb.eval.sympy__sympy-21627.rrf_majority_e2...
+2026-12-16 01:31:11,825 - INFO - Attempting to remove container sweb.eval.sympy__sympy-21627.rrf_majority_e2...
+2026-12-16 01:31:11,872 - INFO - Container sweb.eval.sympy__sympy-21627.rrf_majority_e2 removed.
+2026-12-16 01:31:11,872 - INFO - Attempting to remove image sweb.eval.arm64.sympy__sympy-21627:latest...
+2026-12-16 01:31:12,162 - INFO - Image sweb.eval.arm64.sympy__sympy-21627:latest removed.

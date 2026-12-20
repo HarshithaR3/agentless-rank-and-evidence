@@ -1,0 +1,13 @@
+diff --git a/sympy/integrals/intpoly.py b/sympy/integrals/intpoly.py
+index 1e4efa0..d2b279f 100644
+--- a/sympy/integrals/intpoly.py
++++ b/sympy/integrals/intpoly.py
+@@ -593,7 +593,7 @@ def decompose(expr, separate=False):
+         poly_dict[0] = expr
+ 
+     if separate:
+-        return list(poly_dict.values())
++        return [poly_dict[key] for key in sorted(poly_dict)]
+     return poly_dict
+ 
+ 

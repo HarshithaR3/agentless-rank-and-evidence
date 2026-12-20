@@ -1,0 +1,15 @@
+diff --git a/django/db/models/options.py b/django/db/models/options.py
+index 69e5965..ca50390 100644
+--- a/django/db/models/options.py
++++ b/django/db/models/options.py
+@@ -190,6 +190,10 @@ class Options:
+             if self.verbose_name_plural is None:
+                 self.verbose_name_plural = format_lazy('{}s', self.verbose_name)
+ 
++            # Ensure ordering is inherited correctly for child models.
++            if not self.ordering and hasattr(cls, '_meta') and cls._meta.ordering:
++                self.ordering = cls._meta.ordering
++
+             # order_with_respect_and ordering are mutually exclusive.
+             self._ordering_clash = bool(self.ordering and self.order_with_respect_to)
+ 

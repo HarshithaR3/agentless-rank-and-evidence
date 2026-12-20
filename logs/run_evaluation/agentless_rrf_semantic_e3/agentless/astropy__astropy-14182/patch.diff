@@ -1,0 +1,37 @@
+diff --git a/astropy/io/ascii/core.py b/astropy/io/ascii/core.py
+index 4656111..5aab41b 100644
+--- a/astropy/io/ascii/core.py
++++ b/astropy/io/ascii/core.py
+@@ -1812,6 +1812,8 @@ def _get_writer(Writer, fast_writer, **kwargs):
+         return FAST_CLASSES[f"fast_{Writer._format_name}"](**kwargs)
+ 
+     writer_kwargs = {k: v for k, v in kwargs.items() if k not in extra_writer_pars}
++    if "header_rows" in kwargs:
++        writer_kwargs["header_rows"] = kwargs["header_rows"]
+     writer = Writer(**writer_kwargs)
+ 
+     if "delimiter" in kwargs:
+@@ -1851,4 +1853,4 @@ def _get_writer(Writer, fast_writer, **kwargs):
+         writer.data.fill_include_names = kwargs["fill_include_names"]
+     if "fill_exclude_names" in kwargs:
+         writer.data.fill_exclude_names = kwargs["fill_exclude_names"]
+-    return writer
++    return writer
+diff --git a/astropy/io/ascii/rst.py b/astropy/io/ascii/rst.py
+index 00bbbaf..3c1a554 100644
+--- a/astropy/io/ascii/rst.py
++++ b/astropy/io/ascii/rst.py
+@@ -57,10 +57,11 @@ class RST(FixedWidth):
+     data_class = SimpleRSTData
+     header_class = SimpleRSTHeader
+ 
+-    def __init__(self):
++    def __init__(self, header_rows=None):
++        self.header_rows = header_rows
+         super().__init__(delimiter_pad=None, bookend=False)
+ 
+     def write(self, lines):
+         lines = super().write(lines)
+         lines = [lines[1]] + lines + [lines[1]]
+-        return lines
++        return lines

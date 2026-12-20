@@ -1,0 +1,15 @@
+diff --git a/src/_pytest/tmpdir.py b/src/_pytest/tmpdir.py
+index cae5caf..a98736c 100644
+--- a/src/_pytest/tmpdir.py
++++ b/src/_pytest/tmpdir.py
+@@ -154,7 +154,9 @@ def get_user() -> Optional[str]:
+     import getpass
+ 
+     try:
+-        return getpass.getuser()
++        username = getpass.getuser()
++        # Replace backslashes with underscores or any suitable character
++        return username.replace("\\", "_")
+     except (ImportError, KeyError):
+         return None
+ 

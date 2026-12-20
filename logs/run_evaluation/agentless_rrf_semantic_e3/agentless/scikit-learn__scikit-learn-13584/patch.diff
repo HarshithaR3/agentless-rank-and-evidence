@@ -1,0 +1,15 @@
+diff --git a/sklearn/utils/_pprint.py b/sklearn/utils/_pprint.py
+index 4da71d3..f2fa3de 100644
+--- a/sklearn/utils/_pprint.py
++++ b/sklearn/utils/_pprint.py
+@@ -332,7 +332,10 @@ class _EstimatorPrettyPrinter(pprint.PrettyPrinter):
+ def _safe_repr(object, context, maxlevels, level, changed_only=False):
+     """Same as the builtin _safe_repr, with added support for Estimator
+     objects."""
++    import numpy as np
+     typ = type(object)
++    if isinstance(object, np.ndarray):
++        return repr(object.tolist()), True, False
+ 
+     if typ in pprint._builtin_scalars:
+         return repr(object), True, False

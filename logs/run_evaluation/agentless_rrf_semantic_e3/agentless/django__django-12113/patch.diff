@@ -1,0 +1,14 @@
+diff --git a/django/db/backends/sqlite3/base.py b/django/db/backends/sqlite3/base.py
+index 730e4b7..fd99a5b 100644
+--- a/django/db/backends/sqlite3/base.py
++++ b/django/db/backends/sqlite3/base.py
+@@ -201,7 +201,9 @@ class DatabaseWrapper(BaseDatabaseWrapper):
+ 
+     @async_unsafe
+     def get_new_connection(self, conn_params):
++        conn_params['timeout'] = 20  # Set a 20 seconds timeout for database locked
+         conn = Database.connect(**conn_params)
++        conn.isolation_level = None  # Set to autocommit mode to reduce locks
+         conn.create_function("django_date_extract", 2, _sqlite_datetime_extract)
+         conn.create_function("django_date_trunc", 2, _sqlite_date_trunc)
+         conn.create_function('django_datetime_cast_date', 3, _sqlite_datetime_cast_date)

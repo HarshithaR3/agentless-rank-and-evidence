@@ -1,0 +1,55 @@
+2026-12-16 11:24:42,329 - INFO - Environment image sweb.env.arm64.297af196949a2a635bce66:latest found for django__django-14667
+Building instance image sweb.eval.arm64.django__django-14667:latest for django__django-14667
+2026-12-16 11:26:46,554 - INFO - Creating container for django__django-14667...
+2026-12-16 11:26:46,613 - INFO - Container for django__django-14667 created: 4f764629ddfb46aa714b78a2ba4090bb0dd8d09ddb18ce04d73a6c34ea4dc3cf
+2026-12-16 11:26:46,742 - INFO - Container for django__django-14667 started: 4f764629ddfb46aa714b78a2ba4090bb0dd8d09ddb18ce04d73a6c34ea4dc3cf
+2026-12-16 11:26:46,742 - INFO - Intermediate patch for django__django-14667 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-14667/patch.diff, now applying to container...
+2026-12-16 11:26:46,911 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 11:26:46,955 - INFO - >>>>> Applied Patch:
+patching file django/db/models/sql/query.py
+
+2026-12-16 11:26:47,685 - INFO - Git diff before:
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 8837881579..c1a2e27aa4 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -2085,8 +2085,9 @@ class Query(BaseExpression):
+             # Add to existing deferred names.
+             self.deferred_loading = existing.union(field_names), True
+         else:
+-            # Remove names from the set of any existing "immediate load" names.
+-            self.deferred_loading = existing.difference(field_names), False
++            # Ensure that deferred fields do not get added to immediate loading.
++            existing_immediate = existing if defer else existing.difference(field_names)
++            self.deferred_loading = existing_immediate, False
+ 
+     def add_immediate_loading(self, field_names):
+         """
+2026-12-16 11:26:47,686 - INFO - Eval script for django__django-14667 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-14667/eval.sh; copying to container...
+2026-12-16 11:26:53,443 - INFO - Test runtime: 5.56 seconds
+2026-12-16 11:26:53,444 - INFO - Test output for django__django-14667 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-14667/test_output.txt
+2026-12-16 11:26:53,481 - INFO - Git diff after:
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 8837881579..c1a2e27aa4 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -2085,8 +2085,9 @@ class Query(BaseExpression):
+             # Add to existing deferred names.
+             self.deferred_loading = existing.union(field_names), True
+         else:
+-            # Remove names from the set of any existing "immediate load" names.
+-            self.deferred_loading = existing.difference(field_names), False
++            # Ensure that deferred fields do not get added to immediate loading.
++            existing_immediate = existing if defer else existing.difference(field_names)
++            self.deferred_loading = existing_immediate, False
+ 
+     def add_immediate_loading(self, field_names):
+         """
+2026-12-16 11:26:53,481 - INFO - Grading answer for django__django-14667...
+2026-12-16 11:26:53,483 - INFO - report: {'django__django-14667': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_defer_only_chaining (defer.tests.DeferTests)']}, 'PASS_TO_PASS': {'success': ['test_custom_refresh_on_deferred_loading (defer.tests.TestDefer2)', 'When an inherited model is fetched from the DB, its PK is also fetched.', 'Ensure select_related together with only on a proxy model behaves', 'test_eq (defer.tests.TestDefer2)', 'test_refresh_not_loading_deferred_fields (defer.tests.TestDefer2)', 'test_defer_baseclass_when_subclass_has_added_field (defer.tests.BigChildDeferTests)', 'test_defer_subclass (defer.tests.BigChildDeferTests)', 'test_defer_subclass_both (defer.tests.BigChildDeferTests)', 'test_only_baseclass_when_subclass_has_added_field (defer.tests.BigChildDeferTests)', 'test_only_subclass (defer.tests.BigChildDeferTests)', 'test_defer (defer.tests.DeferTests)', 'test_defer_baseclass_when_subclass_has_no_added_fields (defer.tests.DeferTests)', 'test_defer_extra (defer.tests.DeferTests)', 'test_defer_foreign_keys_are_deferred_and_not_traversed (defer.tests.DeferTests)', 'test_defer_none_to_clear_deferred_set (defer.tests.DeferTests)', 'test_defer_of_overridden_scalar (defer.tests.DeferTests)', 'test_defer_on_an_already_deferred_field (defer.tests.DeferTests)', 'test_defer_only_clear (defer.tests.DeferTests)', 'test_defer_select_related_raises_invalid_query (defer.tests.DeferTests)', 'test_defer_values_does_not_defer (defer.tests.DeferTests)', 'test_defer_with_select_related (defer.tests.DeferTests)', 'test_get (defer.tests.DeferTests)', 'test_only (defer.tests.DeferTests)', 'test_only_baseclass_when_subclass_has_no_added_fields (defer.tests.DeferTests)', 'test_only_none_raises_error (defer.tests.DeferTests)', 'test_only_select_related_raises_invalid_query (defer.tests.DeferTests)', 'test_only_values_does_not_defer (defer.tests.DeferTests)', 'test_only_with_select_related (defer.tests.DeferTests)', 'test_saving_object_with_deferred_field (defer.tests.DeferTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-14667: resolved: False
+2026-12-16 11:26:53,484 - INFO - Attempting to stop container sweb.eval.django__django-14667.agentless_rrf_semantic_e3...
+2026-12-16 11:27:08,603 - INFO - Attempting to remove container sweb.eval.django__django-14667.agentless_rrf_semantic_e3...
+2026-12-16 11:27:08,649 - INFO - Container sweb.eval.django__django-14667.agentless_rrf_semantic_e3 removed.
+2026-12-16 11:27:08,649 - INFO - Attempting to remove image sweb.eval.arm64.django__django-14667:latest...
+2026-12-16 11:27:09,049 - INFO - Image sweb.eval.arm64.django__django-14667:latest removed.

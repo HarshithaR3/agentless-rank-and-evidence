@@ -1,0 +1,13 @@
+diff --git a/src/_pytest/assertion/util.py b/src/_pytest/assertion/util.py
+index c9b4ff0..3430179 100644
+--- a/src/_pytest/assertion/util.py
++++ b/src/_pytest/assertion/util.py
+@@ -272,7 +272,7 @@ def _compare_eq_sequence(left, right, verbose=0):
+         else:
+             len_diff = 0 - len_diff
+             dir_with_more = "Right"
+-            extra = saferepr(right[len_left])
++            extra = repr(right[len_left:len_left+1])
+ 
+         if len_diff == 1:
+             explanation += [

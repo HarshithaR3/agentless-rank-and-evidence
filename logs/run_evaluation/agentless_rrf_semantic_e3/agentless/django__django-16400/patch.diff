@@ -1,0 +1,26 @@
+diff --git a/django/core/management/commands/migrate.py b/django/core/management/commands/migrate.py
+index 485b8be..bd6cc96 100644
+--- a/django/core/management/commands/migrate.py
++++ b/django/core/management/commands/migrate.py
+@@ -383,7 +383,7 @@ class Command(BaseCommand):
+         emit_post_migrate_signal(
+             self.verbosity,
+             self.interactive,
+-            connection.alias,
++            database,
+             stdout=self.stdout,
+             apps=post_migrate_apps,
+             plan=plan,
+diff --git a/django/db/migrations/executor.py b/django/db/migrations/executor.py
+index 05a8e83..88cf7d3 100644
+--- a/django/db/migrations/executor.py
++++ b/django/db/migrations/executor.py
+@@ -390,7 +390,7 @@ class MigrationExecutor:
+                     else:
+                         found_add_field_migration = True
+                         continue
+-                with self.connection.cursor() as cursor:
++                with self.connection.cursor(using=self.connection.alias) as cursor:
+                     columns = self.connection.introspection.get_table_description(
+                         cursor, table
+                     )

@@ -1,0 +1,53 @@
+2026-12-16 15:51:25,930 - INFO - Environment image sweb.env.x86_64.aa92880033da20ca313928:latest found for scikit-learn__scikit-learn-10297
+Building instance image sweb.eval.x86_64.scikit-learn__scikit-learn-10297:latest for scikit-learn__scikit-learn-10297
+2026-12-16 15:55:53,969 - INFO - Creating container for scikit-learn__scikit-learn-10297...
+2026-12-16 15:55:54,052 - INFO - Container for scikit-learn__scikit-learn-10297 created: 772eb523f6689bdb2bc7d729d9e95cd875bb494ddeabaed6c9bce9a9553caaff
+2026-12-16 15:55:54,180 - INFO - Container for scikit-learn__scikit-learn-10297 started: 772eb523f6689bdb2bc7d729d9e95cd875bb494ddeabaed6c9bce9a9553caaff
+2026-12-16 15:55:54,181 - INFO - Intermediate patch for scikit-learn__scikit-learn-10297 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/scikit-learn__scikit-learn-10297/patch.diff, now applying to container...
+2026-12-16 15:55:54,413 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 15:55:54,480 - INFO - >>>>> Applied Patch:
+patching file sklearn/linear_model/ridge.py
+
+2026-12-16 15:55:54,838 - INFO - Git diff before:
+diff --git a/sklearn/linear_model/ridge.py b/sklearn/linear_model/ridge.py
+index 911c74ae3b..5ec041264a 100644
+--- a/sklearn/linear_model/ridge.py
++++ b/sklearn/linear_model/ridge.py
+@@ -1333,7 +1333,9 @@ class RidgeClassifierCV(LinearClassifierMixin, _BaseRidgeCV):
+     advantage of the multi-variate response support in Ridge.
+     """
+     def __init__(self, alphas=(0.1, 1.0, 10.0), fit_intercept=True,
+-                 normalize=False, scoring=None, cv=None, class_weight=None):
++                 normalize=False, scoring=None, cv=None, class_weight=None,
++                 store_cv_values=False):
++        self.store_cv_values = store_cv_values
+         super(RidgeClassifierCV, self).__init__(
+             alphas=alphas, fit_intercept=fit_intercept, normalize=normalize,
+             scoring=scoring, cv=cv)
+2026-12-16 15:55:54,839 - INFO - Eval script for scikit-learn__scikit-learn-10297 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/scikit-learn__scikit-learn-10297/eval.sh; copying to container...
+2026-12-16 15:56:00,886 - INFO - Test runtime: 5.84 seconds
+2026-12-16 15:56:00,886 - INFO - Test output for scikit-learn__scikit-learn-10297 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/scikit-learn__scikit-learn-10297/test_output.txt
+2026-12-16 15:56:00,957 - INFO - Git diff after:
+diff --git a/sklearn/linear_model/ridge.py b/sklearn/linear_model/ridge.py
+index 911c74ae3b..5ec041264a 100644
+--- a/sklearn/linear_model/ridge.py
++++ b/sklearn/linear_model/ridge.py
+@@ -1333,7 +1333,9 @@ class RidgeClassifierCV(LinearClassifierMixin, _BaseRidgeCV):
+     advantage of the multi-variate response support in Ridge.
+     """
+     def __init__(self, alphas=(0.1, 1.0, 10.0), fit_intercept=True,
+-                 normalize=False, scoring=None, cv=None, class_weight=None):
++                 normalize=False, scoring=None, cv=None, class_weight=None,
++                 store_cv_values=False):
++        self.store_cv_values = store_cv_values
+         super(RidgeClassifierCV, self).__init__(
+             alphas=alphas, fit_intercept=fit_intercept, normalize=normalize,
+             scoring=scoring, cv=cv)
+2026-12-16 15:56:00,957 - INFO - Grading answer for scikit-learn__scikit-learn-10297...
+2026-12-16 15:56:00,959 - INFO - report: {'scikit-learn__scikit-learn-10297': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['sklearn/linear_model/tests/test_ridge.py::test_ridge_classifier_cv_store_cv_values']}, 'PASS_TO_PASS': {'success': ['sklearn/linear_model/tests/test_ridge.py::test_ridge', 'sklearn/linear_model/tests/test_ridge.py::test_primal_dual_relationship', 'sklearn/linear_model/tests/test_ridge.py::test_ridge_singular', 'sklearn/linear_model/tests/test_ridge.py::test_ridge_regression_sample_weights', 'sklearn/linear_model/tests/test_ridge.py::test_ridge_sample_weights', 'sklearn/linear_model/tests/test_ridge.py::test_ridge_shapes', 'sklearn/linear_model/tests/test_ridge.py::test_ridge_intercept', 'sklearn/linear_model/tests/test_ridge.py::test_toy_ridge_object', 'sklearn/linear_model/tests/test_ridge.py::test_ridge_vs_lstsq', 'sklearn/linear_model/tests/test_ridge.py::test_ridge_individual_penalties', 'sklearn/linear_model/tests/test_ridge.py::test_ridge_cv_sparse_svd', 'sklearn/linear_model/tests/test_ridge.py::test_ridge_sparse_svd', 'sklearn/linear_model/tests/test_ridge.py::test_class_weights', 'sklearn/linear_model/tests/test_ridge.py::test_class_weight_vs_sample_weight', 'sklearn/linear_model/tests/test_ridge.py::test_class_weights_cv', 'sklearn/linear_model/tests/test_ridge.py::test_ridgecv_store_cv_values', 'sklearn/linear_model/tests/test_ridge.py::test_ridgecv_sample_weight', 'sklearn/linear_model/tests/test_ridge.py::test_raises_value_error_if_sample_weights_greater_than_1d', 'sklearn/linear_model/tests/test_ridge.py::test_sparse_design_with_sample_weights', 'sklearn/linear_model/tests/test_ridge.py::test_raises_value_error_if_solver_not_supported', 'sklearn/linear_model/tests/test_ridge.py::test_sparse_cg_max_iter', 'sklearn/linear_model/tests/test_ridge.py::test_n_iter', 'sklearn/linear_model/tests/test_ridge.py::test_ridge_fit_intercept_sparse', 'sklearn/linear_model/tests/test_ridge.py::test_errors_and_values_helper', 'sklearn/linear_model/tests/test_ridge.py::test_errors_and_values_svd_helper', 'sklearn/linear_model/tests/test_ridge.py::test_ridge_classifier_no_support_multilabel', 'sklearn/linear_model/tests/test_ridge.py::test_dtype_match', 'sklearn/linear_model/tests/test_ridge.py::test_dtype_match_cholesky'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for scikit-learn__scikit-learn-10297: resolved: False
+2026-12-16 15:56:00,959 - INFO - Attempting to stop container sweb.eval.scikit-learn__scikit-learn-10297.agentless_rrf_semantic_e3...
+2026-12-16 15:56:16,060 - INFO - Attempting to remove container sweb.eval.scikit-learn__scikit-learn-10297.agentless_rrf_semantic_e3...
+2026-12-16 15:56:16,744 - INFO - Container sweb.eval.scikit-learn__scikit-learn-10297.agentless_rrf_semantic_e3 removed.
+2026-12-16 15:56:16,744 - INFO - Attempting to remove image sweb.eval.x86_64.scikit-learn__scikit-learn-10297:latest...
+2026-12-16 15:56:16,974 - INFO - Image sweb.eval.x86_64.scikit-learn__scikit-learn-10297:latest removed.

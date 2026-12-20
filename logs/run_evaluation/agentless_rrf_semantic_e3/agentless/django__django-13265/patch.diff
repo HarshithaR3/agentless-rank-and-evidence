@@ -1,0 +1,15 @@
+diff --git a/django/db/migrations/operations/models.py b/django/db/migrations/operations/models.py
+index 05e9a94..8058c2c 100644
+--- a/django/db/migrations/operations/models.py
++++ b/django/db/migrations/operations/models.py
+@@ -748,6 +748,10 @@ class AddIndex(IndexOperation):
+ 
+     def state_forwards(self, app_label, state):
+         model_state = state.models[app_label, self.model_name_lower]
++        # Ensure that the _order field is created before adding an index on it
++        if '_order' in self.index.fields:
++            model_state.options['order_with_respect_to'] = self.index.fields[0]
++            state.reload_model(app_label, self.model_name_lower, delay=True)
+         model_state.options[self.option_name] = [*model_state.options[self.option_name], self.index.clone()]
+         state.reload_model(app_label, self.model_name_lower, delay=True)
+ 

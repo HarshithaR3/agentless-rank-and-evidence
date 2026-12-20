@@ -1,0 +1,44 @@
+diff --git a/sympy/matrices/expressions/blockmatrix.py b/sympy/matrices/expressions/blockmatrix.py
+index 0612235..5911618 100644
+--- a/sympy/matrices/expressions/blockmatrix.py
++++ b/sympy/matrices/expressions/blockmatrix.py
+@@ -234,17 +234,32 @@ class BlockMatrix(MatrixExpr):
+ 
+     def _entry(self, i, j, **kwargs):
+         # Find row entry
++        from sympy import Integer, Symbol
++
++        symbolic_i = isinstance(i, Symbol)
++        symbolic_j = isinstance(j, Symbol)
++
+         for row_block, numrows in enumerate(self.rowblocksizes):
+-            if (i < numrows) != False:
++            if symbolic_i or i < numrows:
+                 break
+-            else:
+-                i -= numrows
++            i -= numrows
++
+         for col_block, numcols in enumerate(self.colblocksizes):
+-            if (j < numcols) != False:
++            if symbolic_j or j < numcols:
+                 break
+-            else:
+-                j -= numcols
+-        return self.blocks[row_block, col_block][i, j]
++            j -= numcols
++
++        if symbolic_i:
++            row_block_index = i
++        else:
++            row_block_index = Integer(i)
++
++        if symbolic_j:
++            col_block_index = j
++        else:
++            col_block_index = Integer(j)
++
++        return self.blocks[row_block, col_block][row_block_index, col_block_index]
+ 
+     @property
+     def is_Identity(self):

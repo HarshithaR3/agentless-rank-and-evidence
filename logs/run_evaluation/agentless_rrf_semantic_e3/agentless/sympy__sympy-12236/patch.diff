@@ -1,0 +1,15 @@
+diff --git a/sympy/polys/partfrac.py b/sympy/polys/partfrac.py
+index 03af2f5..535a5d3 100644
+--- a/sympy/polys/partfrac.py
++++ b/sympy/polys/partfrac.py
+@@ -127,8 +127,9 @@ def apart(f, x=None, full=False, **options):
+ 
+     common, P, Q = P.cancel(Q)
+ 
+-    poly, P = P.div(Q, auto=True)
++    # Ensure P and Q are properly handled with symbolic coefficients
+     P, Q = P.rat_clear_denoms(Q)
++    poly, P = P.div(Q, auto=True)
+ 
+     if Q.degree() <= 1:
+         partial = P/Q

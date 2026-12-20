@@ -1,0 +1,12 @@
+diff --git a/sympy/core/symbol.py b/sympy/core/symbol.py
+index 3b46a26..7f7e6d3 100644
+--- a/sympy/core/symbol.py
++++ b/sympy/core/symbol.py
+@@ -269,6 +269,7 @@ class Symbol(AtomicExpr, Boolean):
+             raise TypeError("name should be a string, not %s" % repr(type(name)))
+ 
+         obj = Expr.__new__(cls)
++        obj.__slots__ = ('name', '_assumptions')
+         obj.name = name
+ 
+         # TODO: Issue #8873: Forcing the commutative assumption here means

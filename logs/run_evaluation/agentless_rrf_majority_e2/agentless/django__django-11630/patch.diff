@@ -1,0 +1,20 @@
+diff --git a/django/db/models/options.py b/django/db/models/options.py
+index c5f3683..419e318 100644
+--- a/django/db/models/options.py
++++ b/django/db/models/options.py
+@@ -204,8 +204,13 @@ class Options:
+ 
+         # If the db_table wasn't provided, use the app_label + model_name.
+         if not self.db_table:
+-            self.db_table = "%s_%s" % (self.app_label, self.model_name)
+-            self.db_table = truncate_name(self.db_table, connection.ops.max_name_length())
++            # Check if the app is supposed to be using a separate database
++            # If so, skip the unique table name enforcement
++            if getattr(self, 'uses_separate_db', False):
++                self.db_table = self.model_name
++            else:
++                self.db_table = "%s_%s" % (self.app_label, self.model_name)
++                self.db_table = truncate_name(self.db_table, connection.ops.max_name_length())
+ 
+     def _format_names_with_class(self, cls, objs):
+         """App label/class name interpolation for object names."""

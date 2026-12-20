@@ -1,0 +1,16 @@
+diff --git a/lib/matplotlib/colorbar.py b/lib/matplotlib/colorbar.py
+index e2866af..17aa3ec 100644
+--- a/lib/matplotlib/colorbar.py
++++ b/lib/matplotlib/colorbar.py
+@@ -507,9 +507,8 @@ class Colorbar:
+         self.mappable = mappable
+         self.set_alpha(mappable.get_alpha())
+         self.cmap = mappable.cmap
+-        if mappable.norm != self.norm:
+-            self.norm = mappable.norm
+-            self._reset_locator_formatter_scale()
++        self.norm = mappable.norm
++        self._reset_locator_formatter_scale()
+ 
+         self._draw_all()
+         if isinstance(self.mappable, contour.ContourSet):

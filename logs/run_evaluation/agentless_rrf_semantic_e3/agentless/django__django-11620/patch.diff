@@ -1,0 +1,17 @@
+diff --git a/django/urls/resolvers.py b/django/urls/resolvers.py
+index 37e3b61..005ac2f 100644
+--- a/django/urls/resolvers.py
++++ b/django/urls/resolvers.py
+@@ -532,7 +532,12 @@ class URLResolver:
+         return name in self._callback_strs
+ 
+     def resolve(self, path):
++        from django.conf import settings
++        from django.views import debug
++
+         path = str(path)  # path may be a reverse_lazy object
++        if settings.DEBUG:
++            debug.technical_404_response = debug.technical_404_response
+         tried = []
+         match = self.pattern.match(path)
+         if match:

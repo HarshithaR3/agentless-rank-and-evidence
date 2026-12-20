@@ -1,0 +1,19 @@
+diff --git a/lib/matplotlib/pyplot.py b/lib/matplotlib/pyplot.py
+index 9ba243c..5d3f0e1 100644
+--- a/lib/matplotlib/pyplot.py
++++ b/lib/matplotlib/pyplot.py
+@@ -588,7 +588,13 @@ def rc(group, **kwargs):
+ 
+ @_copy_docstring_and_deprecators(matplotlib.rc_context)
+ def rc_context(rc=None, fname=None):
+-    return matplotlib.rc_context(rc, fname)
++    # Preserve the current figures in Gcf before entering rc_context
++    original_figs = plt._pylab_helpers.Gcf.figs.copy()
++    try:
++        return matplotlib.rc_context(rc, fname)
++    finally:
++        # Restore the figures after exiting rc_context
++        plt._pylab_helpers.Gcf.figs.update(original_figs)
+ 
+ 
+ @_copy_docstring_and_deprecators(matplotlib.rcdefaults)

@@ -1,0 +1,13 @@
+diff --git a/src/_pytest/pytester.py b/src/_pytest/pytester.py
+index 67fea3e..f1345f0 100644
+--- a/src/_pytest/pytester.py
++++ b/src/_pytest/pytester.py
+@@ -830,7 +830,7 @@ class Testdir:
+         """
+         config = self.parseconfigure(path)
+         session = Session.from_config(config)
+-        x = session.fspath.bestrelpath(path)
++        x = path.relto(session.config.invocation_dir)
+         config.hook.pytest_sessionstart(session=session)
+         res = session.perform_collect([x], genitems=False)[0]
+         config.hook.pytest_sessionfinish(session=session, exitstatus=ExitCode.OK)

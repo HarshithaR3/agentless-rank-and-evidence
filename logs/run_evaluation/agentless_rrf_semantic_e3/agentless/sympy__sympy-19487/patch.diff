@@ -1,0 +1,16 @@
+diff --git a/sympy/core/function.py b/sympy/core/function.py
+index 8682270..e48544c 100644
+--- a/sympy/core/function.py
++++ b/sympy/core/function.py
+@@ -340,6 +340,11 @@ class Application(Basic, metaclass=FunctionClass):
+     def func(self):
+         return self.__class__
+ 
++    def _eval_rewrite_as_Abs(self, **kwargs):
++        from sympy import Abs, Piecewise
++        z = self.args[0]
++        return Piecewise((0, z.is_zero), (z / Abs(z), True))
++
+     def _eval_subs(self, old, new):
+         if (old.is_Function and new.is_Function and
+             callable(old) and callable(new) and

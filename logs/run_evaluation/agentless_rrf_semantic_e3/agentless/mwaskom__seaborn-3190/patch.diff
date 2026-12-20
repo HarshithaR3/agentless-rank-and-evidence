@@ -1,0 +1,16 @@
+diff --git a/seaborn/_core/scales.py b/seaborn/_core/scales.py
+index 9be3959..1017462 100644
+--- a/seaborn/_core/scales.py
++++ b/seaborn/_core/scales.py
+@@ -346,7 +346,10 @@ class ContinuousBase(Scale):
+                 vmin, vmax = data.min(), data.max()
+             else:
+                 vmin, vmax = new.norm
+-            vmin, vmax = axis.convert_units((vmin, vmax))
++            if data.dtype == bool:
++                vmin, vmax = 0, 1
++            else:
++                vmin, vmax = axis.convert_units((vmin, vmax))
+             a = forward(vmin)
+             b = forward(vmax) - forward(vmin)
+ 

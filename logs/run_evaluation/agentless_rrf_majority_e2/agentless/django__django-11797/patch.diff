@@ -1,0 +1,14 @@
+diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py
+index 946e695..1664e07 100644
+--- a/django/db/models/sql/compiler.py
++++ b/django/db/models/sql/compiler.py
+@@ -90,7 +90,8 @@ class SQLCompiler:
+         # The query.group_by is either None (no GROUP BY at all), True
+         # (group by select fields), or a list of expressions to be added
+         # to the group by.
+-        if self.query.group_by is None:
++        if self.query.group_by is None or self.query.is_subquery:
++            # Ensure no GROUP BY for entirely empty or subquery when not needed.
+             return []
+         expressions = []
+         if self.query.group_by is not True:

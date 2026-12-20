@@ -1,0 +1,51 @@
+2026-12-16 10:24:23,690 - INFO - Environment image sweb.env.arm64.2baaea72acc974f6c02079:latest found for django__django-11630
+Building instance image sweb.eval.arm64.django__django-11630:latest for django__django-11630
+2026-12-16 10:25:58,194 - INFO - Creating container for django__django-11630...
+2026-12-16 10:25:58,240 - INFO - Container for django__django-11630 created: 524b3653e32dfdb6502d64e0b42f803fe2adb5bb426463a9bb8c91bf89c4e762
+2026-12-16 10:25:58,317 - INFO - Container for django__django-11630 started: 524b3653e32dfdb6502d64e0b42f803fe2adb5bb426463a9bb8c91bf89c4e762
+2026-12-16 10:25:58,317 - INFO - Intermediate patch for django__django-11630 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-11630/patch.diff, now applying to container...
+2026-12-16 10:25:58,444 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 10:25:58,542 - INFO - >>>>> Applied Patch:
+patching file django/db/models/options.py
+
+2026-12-16 10:25:59,101 - INFO - Git diff before:
+diff --git a/django/db/models/options.py b/django/db/models/options.py
+index 1f11e26d87..402b57cb98 100644
+--- a/django/db/models/options.py
++++ b/django/db/models/options.py
+@@ -204,7 +204,8 @@ class Options:
+ 
+         # If the db_table wasn't provided, use the app_label + model_name.
+         if not self.db_table:
+-            self.db_table = "%s_%s" % (self.app_label, self.model_name)
++            # Ensure the db_table name is unique across apps by including the app_label.
++            self.db_table = "%s_%s_%s" % (self.app_label, cls._meta.app_label, self.model_name)
+             self.db_table = truncate_name(self.db_table, connection.ops.max_name_length())
+ 
+     def _format_names_with_class(self, cls, objs):
+2026-12-16 10:25:59,101 - INFO - Eval script for django__django-11630 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-11630/eval.sh; copying to container...
+2026-12-16 10:26:03,253 - INFO - Test runtime: 4.05 seconds
+2026-12-16 10:26:03,253 - INFO - Test output for django__django-11630 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/django__django-11630/test_output.txt
+2026-12-16 10:26:03,277 - INFO - Git diff after:
+diff --git a/django/db/models/options.py b/django/db/models/options.py
+index 1f11e26d87..402b57cb98 100644
+--- a/django/db/models/options.py
++++ b/django/db/models/options.py
+@@ -204,7 +204,8 @@ class Options:
+ 
+         # If the db_table wasn't provided, use the app_label + model_name.
+         if not self.db_table:
+-            self.db_table = "%s_%s" % (self.app_label, self.model_name)
++            # Ensure the db_table name is unique across apps by including the app_label.
++            self.db_table = "%s_%s_%s" % (self.app_label, cls._meta.app_label, self.model_name)
+             self.db_table = truncate_name(self.db_table, connection.ops.max_name_length())
+ 
+     def _format_names_with_class(self, cls, objs):
+2026-12-16 10:26:03,277 - INFO - Grading answer for django__django-11630...
+2026-12-16 10:26:03,278 - INFO - report: {'django__django-11630': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_collision_across_apps_database_routers_installed (check_framework.test_model_checks.DuplicateDBTableTests)', 'test_collision_in_same_app_database_routers_installed (check_framework.test_model_checks.DuplicateDBTableTests)']}, 'PASS_TO_PASS': {'success': ['test_collision_abstract_model (check_framework.test_model_checks.IndexNameTests)', 'test_collision_across_apps (check_framework.test_model_checks.IndexNameTests)', 'test_collision_in_different_models (check_framework.test_model_checks.IndexNameTests)', 'test_collision_in_same_model (check_framework.test_model_checks.IndexNameTests)', 'test_no_collision_abstract_model_interpolation (check_framework.test_model_checks.IndexNameTests)', 'test_no_collision_across_apps_interpolation (check_framework.test_model_checks.IndexNameTests)', 'test_collision_abstract_model (check_framework.test_model_checks.ConstraintNameTests)', 'test_collision_across_apps (check_framework.test_model_checks.ConstraintNameTests)', 'test_collision_in_different_models (check_framework.test_model_checks.ConstraintNameTests)', 'test_collision_in_same_model (check_framework.test_model_checks.ConstraintNameTests)', 'test_no_collision_abstract_model_interpolation (check_framework.test_model_checks.ConstraintNameTests)', 'test_no_collision_across_apps_interpolation (check_framework.test_model_checks.ConstraintNameTests)', 'test_collision_across_apps (check_framework.test_model_checks.DuplicateDBTableTests)', 'test_collision_in_same_app (check_framework.test_model_checks.DuplicateDBTableTests)', 'test_no_collision_for_proxy_models (check_framework.test_model_checks.DuplicateDBTableTests)', 'test_no_collision_for_unmanaged_models (check_framework.test_model_checks.DuplicateDBTableTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-11630: resolved: False
+2026-12-16 10:26:03,279 - INFO - Attempting to stop container sweb.eval.django__django-11630.agentless_rrf_semantic_e3...
+2026-12-16 10:26:18,401 - INFO - Attempting to remove container sweb.eval.django__django-11630.agentless_rrf_semantic_e3...
+2026-12-16 10:26:18,434 - INFO - Container sweb.eval.django__django-11630.agentless_rrf_semantic_e3 removed.
+2026-12-16 10:26:18,434 - INFO - Attempting to remove image sweb.eval.arm64.django__django-11630:latest...
+2026-12-16 10:26:18,772 - INFO - Image sweb.eval.arm64.django__django-11630:latest removed.

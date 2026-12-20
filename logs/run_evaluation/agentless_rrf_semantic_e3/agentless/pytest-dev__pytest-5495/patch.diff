@@ -1,0 +1,16 @@
+diff --git a/src/_pytest/assertion/util.py b/src/_pytest/assertion/util.py
+index c9b4ff0..85e063b 100644
+--- a/src/_pytest/assertion/util.py
++++ b/src/_pytest/assertion/util.py
+@@ -280,8 +280,9 @@ def _compare_eq_sequence(left, right, verbose=0):
+             ]
+         else:
+             explanation += [
+-                "%s contains %d more items, first extra item: %s"
+-                % (dir_with_more, len_diff, extra)
++                "{} contains {} more items, first extra item: {!r} (byte value: {})".format(
++                    dir_with_more, len_diff, extra, ord(extra)
++                )
+             ]
+     return explanation
+ 

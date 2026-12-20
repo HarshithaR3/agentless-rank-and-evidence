@@ -1,0 +1,34 @@
+diff --git a/sympy/core/power.py b/sympy/core/power.py
+index 53e26ca..7d094c7 100644
+--- a/sympy/core/power.py
++++ b/sympy/core/power.py
+@@ -199,8 +199,8 @@ class Pow(Expr):
+                 return b
+             # Only perform autosimplification if exponent or base is a Symbol or number
+             elif (b.is_Symbol or b.is_number) and (e.is_Symbol or e.is_number) and\
+-                e.is_integer and _coeff_isneg(b):
+-                if e.is_even:
++                e.is_integer and _coeff_isneg(b) and e.is_real:
++                if e.is_even and e.is_real:
+                     b = -b
+                 elif e.is_odd:
+                     return -Pow(-b, e)
+@@ -1581,4 +1581,4 @@ class Pow(Expr):
+ from .add import Add
+ from .numbers import Integer
+ from .mul import Mul, _keep_coeff
+-from .symbol import Symbol, Dummy, symbols
++from .symbol import Symbol, Dummy, symbols
+diff --git a/sympy/simplify/simplify.py b/sympy/simplify/simplify.py
+index a6ca9db..664bde3 100644
+--- a/sympy/simplify/simplify.py
++++ b/sympy/simplify/simplify.py
+@@ -553,7 +553,7 @@ def simplify(expr, ratio=1.7, measure=count_ops, rational=False):
+         floats = True
+         expr = nsimplify(expr, rational=True)
+ 
+-    expr = bottom_up(expr, lambda w: w.normal())
++    expr = bottom_up(expr, lambda w: w.normal() if not w.has(Pow) else w)
+     expr = Mul(*powsimp(expr).as_content_primitive())
+     _e = cancel(expr)
+     expr1 = shorter(_e, _mexpand(_e).cancel())  # issue 6829

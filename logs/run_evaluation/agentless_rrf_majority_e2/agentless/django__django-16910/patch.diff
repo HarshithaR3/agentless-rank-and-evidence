@@ -1,0 +1,13 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 9d8d506..97dc648 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -2349,7 +2349,7 @@ class Query(BaseExpression):
+             self.deferred_loading = field_names.difference(existing), False
+         else:
+             # Replace any existing "immediate load" field names.
+-            self.deferred_loading = frozenset(field_names), False
++            self.deferred_loading = frozenset(field_names.union(existing)), False
+ 
+     def set_annotation_mask(self, names):
+         """Set the mask of annotations that will be returned by the SELECT."""

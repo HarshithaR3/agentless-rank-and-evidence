@@ -1,0 +1,125 @@
+2026-12-16 18:03:14,716 - INFO - Environment image sweb.env.arm64.c795f4b88616b8462021ed:latest found for sympy__sympy-21055
+Building instance image sweb.eval.arm64.sympy__sympy-21055:latest for sympy__sympy-21055
+2026-12-16 18:04:40,715 - INFO - Creating container for sympy__sympy-21055...
+2026-12-16 18:04:40,759 - INFO - Container for sympy__sympy-21055 created: fd1959e6a7c3eec0fb1bf22396b7907e814dca0e582d01d94ff498c3c07e55f1
+2026-12-16 18:04:40,832 - INFO - Container for sympy__sympy-21055 started: fd1959e6a7c3eec0fb1bf22396b7907e814dca0e582d01d94ff498c3c07e55f1
+2026-12-16 18:04:40,832 - INFO - Intermediate patch for sympy__sympy-21055 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-21055/patch.diff, now applying to container...
+2026-12-16 18:04:40,956 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 18:04:40,985 - INFO - >>>>> Applied Patch:
+patching file sympy/assumptions/refine.py
+
+2026-12-16 18:04:41,323 - INFO - Git diff before:
+diff --git a/sympy/assumptions/refine.py b/sympy/assumptions/refine.py
+index e1f97190c0..e28ce4d142 100644
+--- a/sympy/assumptions/refine.py
++++ b/sympy/assumptions/refine.py
+@@ -1,3 +1,4 @@
++
+ from typing import Dict, Callable
+ 
+ from sympy.core import S, Add, Expr, Basic, Mul
+@@ -55,6 +56,9 @@ def refine(expr, assumptions=True):
+         if ref_expr is not None:
+             return ref_expr
+     name = expr.__class__.__name__
++    if name == 'arg':
++        return refine_arg(expr, assumptions)
++
+     handler = handlers_dict.get(name, None)
+     if handler is None:
+         return expr
+@@ -66,6 +70,31 @@ def refine(expr, assumptions=True):
+     return refine(new_expr, assumptions)
+ 
+ 
++def refine_arg(expr, assumptions):
++    """
++    Handler for the argument function.
++
++    Examples
++    ========
++
++    >>> from sympy import Q, arg, pi
++    >>> from sympy.assumptions.refine import refine_arg
++    >>> from sympy.abc import x
++    >>> refine_arg(arg(x), Q.positive(x))
++    0
++    >>> refine_arg(arg(x), Q.negative(x))
++    pi
++
++    """
++    from sympy.functions.elementary.complexes import arg
++    arg_expr = expr.args[0]
++    if ask(Q.positive(arg_expr), assumptions):
++        return S.Zero
++    if ask(Q.negative(arg_expr), assumptions):
++        return S.Pi
++    return expr
++
++
+ def refine_abs(expr, assumptions):
+     """
+     Handler for the absolute value.
+2026-12-16 18:04:41,324 - INFO - Eval script for sympy__sympy-21055 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-21055/eval.sh; copying to container...
+2026-12-16 18:04:46,682 - INFO - Test runtime: 5.20 seconds
+2026-12-16 18:04:46,683 - INFO - Test output for sympy__sympy-21055 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-21055/test_output.txt
+2026-12-16 18:04:46,705 - INFO - Git diff after:
+diff --git a/sympy/assumptions/refine.py b/sympy/assumptions/refine.py
+index e1f97190c0..e28ce4d142 100644
+--- a/sympy/assumptions/refine.py
++++ b/sympy/assumptions/refine.py
+@@ -1,3 +1,4 @@
++
+ from typing import Dict, Callable
+ 
+ from sympy.core import S, Add, Expr, Basic, Mul
+@@ -55,6 +56,9 @@ def refine(expr, assumptions=True):
+         if ref_expr is not None:
+             return ref_expr
+     name = expr.__class__.__name__
++    if name == 'arg':
++        return refine_arg(expr, assumptions)
++
+     handler = handlers_dict.get(name, None)
+     if handler is None:
+         return expr
+@@ -66,6 +70,31 @@ def refine(expr, assumptions=True):
+     return refine(new_expr, assumptions)
+ 
+ 
++def refine_arg(expr, assumptions):
++    """
++    Handler for the argument function.
++
++    Examples
++    ========
++
++    >>> from sympy import Q, arg, pi
++    >>> from sympy.assumptions.refine import refine_arg
++    >>> from sympy.abc import x
++    >>> refine_arg(arg(x), Q.positive(x))
++    0
++    >>> refine_arg(arg(x), Q.negative(x))
++    pi
++
++    """
++    from sympy.functions.elementary.complexes import arg
++    arg_expr = expr.args[0]
++    if ask(Q.positive(arg_expr), assumptions):
++        return S.Zero
++    if ask(Q.negative(arg_expr), assumptions):
++        return S.Pi
++    return expr
++
++
+ def refine_abs(expr, assumptions):
+     """
+     Handler for the absolute value.
+2026-12-16 18:04:46,705 - INFO - Grading answer for sympy__sympy-21055...
+2026-12-16 18:04:46,705 - INFO - report: {'sympy__sympy-21055': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_arg'], 'failure': []}, 'PASS_TO_PASS': {'success': ['test_Abs', 'test_pow1', 'test_pow2', 'test_exp', 'test_Piecewise', 'test_atan2', 'test_re', 'test_im', 'test_complex', 'test_sign', 'test_func_args', 'test_eval_refine', 'test_refine_issue_12724'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-21055: resolved: True
+2026-12-16 18:04:46,706 - INFO - Attempting to stop container sweb.eval.sympy__sympy-21055.agentless_rrf_semantic_e3...
+2026-12-16 18:05:01,802 - INFO - Attempting to remove container sweb.eval.sympy__sympy-21055.agentless_rrf_semantic_e3...
+2026-12-16 18:05:01,836 - INFO - Container sweb.eval.sympy__sympy-21055.agentless_rrf_semantic_e3 removed.
+2026-12-16 18:05:01,836 - INFO - Attempting to remove image sweb.eval.arm64.sympy__sympy-21055:latest...
+2026-12-16 18:05:02,057 - INFO - Image sweb.eval.arm64.sympy__sympy-21055:latest removed.

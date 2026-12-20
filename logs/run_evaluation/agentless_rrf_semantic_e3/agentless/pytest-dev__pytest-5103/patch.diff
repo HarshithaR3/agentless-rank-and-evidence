@@ -1,0 +1,38 @@
+diff --git a/src/_pytest/assertion/rewrite.py b/src/_pytest/assertion/rewrite.py
+index 4810cdd..3b2ee3d 100644
+--- a/src/_pytest/assertion/rewrite.py
++++ b/src/_pytest/assertion/rewrite.py
+@@ -840,7 +840,32 @@ class AssertionRewriter(ast.NodeVisitor):
+         self.on_failure = []
+         self.push_format_context()
+         # Rewrite assert into a bunch of statements.
+-        top_condition, explanation = self.visit(assert_.test)
++        if isinstance(assert_.test, ast.Call) and isinstance(assert_.test.func, ast.Name) and assert_.test.func.id in {"all", "any"}:
++            # Special handling for all/any calls
++            iterable = assert_.test.args[0]
++            if isinstance(iterable, (ast.GeneratorExp, ast.ListComp)):
++                # Unroll the generator/list comprehension
++                loop_var = iterable.elt
++                loop_iter = iterable.generators[0].iter
++                loop_target = iterable.generators[0].target
++                self.statements.append(ast.For(
++                    target=loop_target,
++                    iter=loop_iter,
++                    body=[
++                        ast.If(
++                            test=ast.UnaryOp(op=ast.Not(), operand=loop_var),
++                            body=self.on_failure + [ast.Break()],
++                            orelse=[]
++                        )
++                    ],
++                    orelse=[]
++                ))
++                top_condition = ast.NameConstant(True)
++                explanation = f"{assert_.test.func.id}({self.explanation_param(self.display(iterable))})"
++            else:
++                top_condition, explanation = self.visit(assert_.test)
++        else:
++            top_condition, explanation = self.visit(assert_.test)
+         # If in a test module, check if directly asserting None, in order to warn [Issue #3191]
+         if self.module_path is not None:
+             self.statements.append(

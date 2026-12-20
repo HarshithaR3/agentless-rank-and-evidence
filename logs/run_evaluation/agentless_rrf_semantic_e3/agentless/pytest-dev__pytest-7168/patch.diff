@@ -1,0 +1,13 @@
+diff --git a/src/_pytest/_io/saferepr.py b/src/_pytest/_io/saferepr.py
+index adc421d..bebc3cc 100644
+--- a/src/_pytest/_io/saferepr.py
++++ b/src/_pytest/_io/saferepr.py
+@@ -8,6 +8,8 @@ def _try_repr_or_str(obj):
+         return repr(obj)
+     except (KeyboardInterrupt, SystemExit):
+         raise
++    except RuntimeError:
++        return '{}(error in __repr__)'.format(type(obj).__name__)
+     except BaseException:
+         return '{}("{}")'.format(type(obj).__name__, obj)
+ 

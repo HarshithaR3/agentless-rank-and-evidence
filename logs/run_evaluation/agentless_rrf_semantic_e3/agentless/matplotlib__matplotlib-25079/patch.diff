@@ -1,0 +1,13 @@
+diff --git a/lib/matplotlib/cm.py b/lib/matplotlib/cm.py
+index 06f543d..b06f128 100644
+--- a/lib/matplotlib/cm.py
++++ b/lib/matplotlib/cm.py
+@@ -618,6 +618,8 @@ class ScalarMappable:
+                                                     self.changed)
+         if not in_init:
+             self.changed()
++            if self.colorbar is not None:
++                self.colorbar.update_normal(self)
+ 
+     def set_norm(self, norm):
+         """

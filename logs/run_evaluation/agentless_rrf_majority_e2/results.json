@@ -1,0 +1,45 @@
+{
+  "run": "agentless_rrf_majority_e2",
+  "total_issues": 300,
+  "outcomes": {
+    "resolved": {
+      "count": 104,
+      "percentage": 34.67,
+      "definition": "Patch applied successfully and all required FAIL_TO_PASS tests passed."
+    },
+    "unresolved": {
+      "count": 187,
+      "percentage": 62.33,
+      "definition": "Patch applied successfully, but one or more required FAIL_TO_PASS tests failed."
+    },
+    "not_evaluated": {
+      "count": 9,
+      "percentage": 3.0,
+      "definition": "Evaluation could not be completed or required results were unavailable, including infrastructure errors."
+    }
+  },
+  "not_evaluated_breakdown": {
+    "missing_report_files": 7,
+    "issues_without_run_directory": 2,
+    "other_unavailable_evaluations": 0
+  },
+  "aggregate_test_totals": {
+    "FAIL_TO_FAIL": {
+      "passed": 0,
+      "failed": 0
+    },
+    "FAIL_TO_PASS": {
+      "passed": 706,
+      "failed": 312
+    },
+    "PASS_TO_FAIL": {
+      "passed": 0,
+      "failed": 0
+    },
+    "PASS_TO_PASS": {
+      "passed": 22721,
+      "failed": 1075
+    }
+  },
+  "classification_basis": "Per-issue report.json resolved field; patch_successfully_applied was true for all reported entries."
+}

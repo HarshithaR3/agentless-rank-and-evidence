@@ -1,0 +1,53 @@
+2026-12-16 16:17:46,513 - INFO - Environment image sweb.env.x86_64.aa92880033da20ca313928:latest found for scikit-learn__scikit-learn-13584
+Building instance image sweb.eval.x86_64.scikit-learn__scikit-learn-13584:latest for scikit-learn__scikit-learn-13584
+2026-12-16 16:22:53,020 - INFO - Creating container for scikit-learn__scikit-learn-13584...
+2026-12-16 16:22:53,083 - INFO - Container for scikit-learn__scikit-learn-13584 created: 955496009e2553e7e4ac1a0702874ff895d618a49276deb051db93762cd1718b
+2026-12-16 16:22:53,178 - INFO - Container for scikit-learn__scikit-learn-13584 started: 955496009e2553e7e4ac1a0702874ff895d618a49276deb051db93762cd1718b
+2026-12-16 16:22:53,178 - INFO - Intermediate patch for scikit-learn__scikit-learn-13584 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/scikit-learn__scikit-learn-13584/patch.diff, now applying to container...
+2026-12-16 16:22:53,403 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 16:22:53,504 - INFO - >>>>> Applied Patch:
+patching file sklearn/utils/_pprint.py
+
+2026-12-16 16:22:53,909 - INFO - Git diff before:
+diff --git a/sklearn/utils/_pprint.py b/sklearn/utils/_pprint.py
+index b8686dba5b..974b52316e 100644
+--- a/sklearn/utils/_pprint.py
++++ b/sklearn/utils/_pprint.py
+@@ -332,7 +332,10 @@ class _EstimatorPrettyPrinter(pprint.PrettyPrinter):
+ def _safe_repr(object, context, maxlevels, level, changed_only=False):
+     """Same as the builtin _safe_repr, with added support for Estimator
+     objects."""
++    import numpy as np
+     typ = type(object)
++    if isinstance(object, np.ndarray):
++        return repr(object.tolist()), True, False
+ 
+     if typ in pprint._builtin_scalars:
+         return repr(object), True, False
+2026-12-16 16:22:53,910 - INFO - Eval script for scikit-learn__scikit-learn-13584 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/scikit-learn__scikit-learn-13584/eval.sh; copying to container...
+2026-12-16 16:22:59,412 - INFO - Test runtime: 5.31 seconds
+2026-12-16 16:22:59,413 - INFO - Test output for scikit-learn__scikit-learn-13584 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/scikit-learn__scikit-learn-13584/test_output.txt
+2026-12-16 16:22:59,476 - INFO - Git diff after:
+diff --git a/sklearn/utils/_pprint.py b/sklearn/utils/_pprint.py
+index b8686dba5b..974b52316e 100644
+--- a/sklearn/utils/_pprint.py
++++ b/sklearn/utils/_pprint.py
+@@ -332,7 +332,10 @@ class _EstimatorPrettyPrinter(pprint.PrettyPrinter):
+ def _safe_repr(object, context, maxlevels, level, changed_only=False):
+     """Same as the builtin _safe_repr, with added support for Estimator
+     objects."""
++    import numpy as np
+     typ = type(object)
++    if isinstance(object, np.ndarray):
++        return repr(object.tolist()), True, False
+ 
+     if typ in pprint._builtin_scalars:
+         return repr(object), True, False
+2026-12-16 16:22:59,476 - INFO - Grading answer for scikit-learn__scikit-learn-13584...
+2026-12-16 16:22:59,479 - INFO - report: {'scikit-learn__scikit-learn-13584': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['sklearn/utils/tests/test_pprint.py::test_changed_only', 'sklearn/utils/tests/test_pprint.py::test_pipeline', 'sklearn/utils/tests/test_pprint.py::test_deeply_nested', 'sklearn/utils/tests/test_pprint.py::test_gridsearch', 'sklearn/utils/tests/test_pprint.py::test_gridsearch_pipeline', 'sklearn/utils/tests/test_pprint.py::test_n_max_elements_to_show']}, 'PASS_TO_PASS': {'success': ['sklearn/utils/tests/test_pprint.py::test_basic', 'sklearn/utils/tests/test_pprint.py::test_length_constraint', 'sklearn/utils/tests/test_pprint.py::test_builtin_prettyprinter'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for scikit-learn__scikit-learn-13584: resolved: False
+2026-12-16 16:22:59,480 - INFO - Attempting to stop container sweb.eval.scikit-learn__scikit-learn-13584.agentless_rrf_semantic_e3...
+2026-12-16 16:23:14,657 - INFO - Attempting to remove container sweb.eval.scikit-learn__scikit-learn-13584.agentless_rrf_semantic_e3...
+2026-12-16 16:23:14,770 - INFO - Container sweb.eval.scikit-learn__scikit-learn-13584.agentless_rrf_semantic_e3 removed.
+2026-12-16 16:23:14,770 - INFO - Attempting to remove image sweb.eval.x86_64.scikit-learn__scikit-learn-13584:latest...
+2026-12-16 16:23:15,061 - INFO - Image sweb.eval.x86_64.scikit-learn__scikit-learn-13584:latest removed.

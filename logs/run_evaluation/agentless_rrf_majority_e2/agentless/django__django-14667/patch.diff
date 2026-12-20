@@ -1,0 +1,36 @@
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index 5d0565e..b8a49eb 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -1227,8 +1227,8 @@ class QuerySet:
+     def only(self, *fields):
+         """
+         Essentially, the opposite of defer(). Only the fields passed into this
+-        method and that are not already specified as deferred are loaded
+-        immediately when the queryset is evaluated.
++        method are loaded immediately when the queryset is evaluated.
++        Any fields specified in defer() are overridden by only().
+         """
+         self._not_support_combined_queries('only')
+         if self._fields is not None:
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 8635bf4..9a0b516 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -2104,13 +2104,9 @@ class Query(BaseExpression):
+             field_names.remove('pk')
+             field_names.add(self.get_meta().pk.name)
+ 
+-        if defer:
+-            # Remove any existing deferred names from the current set before
+-            # setting the new names.
+-            self.deferred_loading = field_names.difference(existing), False
+-        else:
+-            # Replace any existing "immediate load" field names.
+-            self.deferred_loading = frozenset(field_names), False
++        # Remove any existing deferred names from the current set before
++        # setting the new names.
++        self.deferred_loading = field_names.difference(existing), False
+ 
+     def get_loaded_field_names(self):
+         """

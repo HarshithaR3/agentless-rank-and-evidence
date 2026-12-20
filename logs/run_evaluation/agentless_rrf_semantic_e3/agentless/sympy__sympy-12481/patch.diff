@@ -1,0 +1,32 @@
+diff --git a/sympy/combinatorics/permutations.py b/sympy/combinatorics/permutations.py
+index 4042fdb..2b54897 100644
+--- a/sympy/combinatorics/permutations.py
++++ b/sympy/combinatorics/permutations.py
+@@ -895,13 +895,21 @@ class Permutation(Basic):
+         # counting starts from 1.
+ 
+         temp = flatten(args)
+-        if has_dups(temp):
+-            if is_cycle:
+-                raise ValueError('there were repeated elements; to resolve '
+-                'cycles use Cycle%s.' % ''.join([str(tuple(c)) for c in args]))
+-            else:
++        if is_cycle:
++            # Allow non-disjoint cycles and process them in left-to-right order.
++            # Remove duplicate elements but keep the order for cycles.
++            processed_elements = []
++            seen_elements = set()
++            for cycle in args:
++                for element in cycle:
++                    if element not in seen_elements:
++                        processed_elements.append(element)
++                        seen_elements.add(element)
++            temp = processed_elements
++        else:
++            if has_dups(temp):
+                 raise ValueError('there were repeated elements.')
+-        temp = set(temp)
++            temp = set(temp)
+ 
+         if not is_cycle and \
+                 any(i not in temp for i in range(len(temp))):

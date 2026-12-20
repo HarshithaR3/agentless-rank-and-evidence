@@ -1,0 +1,18 @@
+diff --git a/django/forms/utils.py b/django/forms/utils.py
+index 344d1c9..a707a01 100644
+--- a/django/forms/utils.py
++++ b/django/forms/utils.py
+@@ -65,9 +65,11 @@ class RenderableMixin:
+         renderer = renderer or self.renderer
+         template = template_name or self.template_name
+         context = context or self.get_context()
++        from django.forms.formsets import ManagementForm
+         if (
+-            template == "django/forms/default.html"
+-            or template == "django/forms/formsets/default.html"
++            (template == "django/forms/default.html"
++            or template == "django/forms/formsets/default.html")
++            and not isinstance(self, ManagementForm)
+         ):
+             warnings.warn(
+                 DEFAULT_TEMPLATE_DEPRECATION_MSG, RemovedInDjango50Warning, stacklevel=2

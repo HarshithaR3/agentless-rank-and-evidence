@@ -1,0 +1,16 @@
+diff --git a/sympy/functions/elementary/hyperbolic.py b/sympy/functions/elementary/hyperbolic.py
+index db125b2..9c4a35a 100644
+--- a/sympy/functions/elementary/hyperbolic.py
++++ b/sympy/functions/elementary/hyperbolic.py
+@@ -266,8 +266,9 @@ class sinh(HyperbolicFunction):
+ 
+     def _eval_is_zero(self):
+         arg = self.args[0]
+-        if arg.is_zero:
+-            return True
++        # Prevent infinite recursion for complex nested expressions
++        if arg.is_zero is not None:
++            return arg.is_zero
+ 
+ 
+ class cosh(HyperbolicFunction):

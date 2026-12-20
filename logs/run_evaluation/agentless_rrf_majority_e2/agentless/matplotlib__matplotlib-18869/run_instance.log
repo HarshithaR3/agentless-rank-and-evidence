@@ -1,0 +1,59 @@
+2026-12-15 20:27:40,953 - INFO - Environment image sweb.env.arm64.574160a64a279afa47450f:latest found for matplotlib__matplotlib-18869
+Building instance image sweb.eval.arm64.matplotlib__matplotlib-18869:latest for matplotlib__matplotlib-18869
+2026-12-15 20:34:25,874 - INFO - Creating container for matplotlib__matplotlib-18869...
+2026-12-15 20:34:26,108 - INFO - Container for matplotlib__matplotlib-18869 created: 33760c6fa8a8bb8c56aecc6045ff96d3e6ff9b146f14f6a7612137580cbefc07
+2026-12-15 20:34:26,252 - INFO - Container for matplotlib__matplotlib-18869 started: 33760c6fa8a8bb8c56aecc6045ff96d3e6ff9b146f14f6a7612137580cbefc07
+2026-12-15 20:34:26,254 - INFO - Intermediate patch for matplotlib__matplotlib-18869 written to logs/run_evaluation/rrf_majority_e2/agentless/matplotlib__matplotlib-18869/patch.diff, now applying to container...
+2026-12-15 20:34:26,412 - INFO - Failed to apply patch to container, trying again...
+2026-12-15 20:34:26,445 - INFO - >>>>> Applied Patch:
+patching file lib/matplotlib/__init__.py
+
+2026-12-15 20:34:27,947 - INFO - Git diff before:
+diff --git a/lib/matplotlib/__init__.py b/lib/matplotlib/__init__.py
+index b657a35cf7..d052dd5ed7 100644
+--- a/lib/matplotlib/__init__.py
++++ b/lib/matplotlib/__init__.py
+@@ -148,7 +148,12 @@ def __getattr__(name):
+         else:  # Get the version from the _version.py setuptools_scm file.
+             __version__ = _version.version
+         return __version__
+-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
++    elif name == "version_info":
++        version_parts = __version__.split('.')
++        version_info = tuple(int(part) for part in version_parts if part.isdigit())
++        return version_info
++    else:
++        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+ 
+ 
+ def _check_versions():
+2026-12-15 20:34:27,947 - INFO - Eval script for matplotlib__matplotlib-18869 written to logs/run_evaluation/rrf_majority_e2/agentless/matplotlib__matplotlib-18869/eval.sh; copying to container...
+2026-12-15 20:34:36,774 - INFO - Test runtime: 8.71 seconds
+2026-12-15 20:34:36,775 - INFO - Test output for matplotlib__matplotlib-18869 written to logs/run_evaluation/rrf_majority_e2/agentless/matplotlib__matplotlib-18869/test_output.txt
+2026-12-15 20:34:36,801 - INFO - Git diff after:
+diff --git a/lib/matplotlib/__init__.py b/lib/matplotlib/__init__.py
+index b657a35cf7..d052dd5ed7 100644
+--- a/lib/matplotlib/__init__.py
++++ b/lib/matplotlib/__init__.py
+@@ -148,7 +148,12 @@ def __getattr__(name):
+         else:  # Get the version from the _version.py setuptools_scm file.
+             __version__ = _version.version
+         return __version__
+-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
++    elif name == "version_info":
++        version_parts = __version__.split('.')
++        version_info = tuple(int(part) for part in version_parts if part.isdigit())
++        return version_info
++    else:
++        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+ 
+ 
+ def _check_versions():
+2026-12-15 20:34:36,801 - INFO - Grading answer for matplotlib__matplotlib-18869...
+2026-12-15 20:34:36,803 - INFO - report: {'matplotlib__matplotlib-18869': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['lib/matplotlib/tests/test_matplotlib.py::test_parse_to_version_info[3.5.0-version_tuple0]', 'lib/matplotlib/tests/test_matplotlib.py::test_parse_to_version_info[3.5.0rc2-version_tuple1]', 'lib/matplotlib/tests/test_matplotlib.py::test_parse_to_version_info[3.5.0.dev820+g6768ef8c4c-version_tuple2]', 'lib/matplotlib/tests/test_matplotlib.py::test_parse_to_version_info[3.5.0.post820+g6768ef8c4c-version_tuple3]']}, 'PASS_TO_PASS': {'success': ['lib/matplotlib/tests/test_matplotlib.py::test_importable_with_no_home', 'lib/matplotlib/tests/test_matplotlib.py::test_use_doc_standard_backends', 'lib/matplotlib/tests/test_matplotlib.py::test_importable_with__OO'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for matplotlib__matplotlib-18869: resolved: False
+2026-12-15 20:34:36,803 - INFO - Attempting to stop container sweb.eval.matplotlib__matplotlib-18869.rrf_majority_e2...
+2026-12-15 20:34:51,923 - INFO - Attempting to remove container sweb.eval.matplotlib__matplotlib-18869.rrf_majority_e2...
+2026-12-15 20:34:52,231 - INFO - Container sweb.eval.matplotlib__matplotlib-18869.rrf_majority_e2 removed.
+2026-12-15 20:34:52,231 - INFO - Attempting to remove image sweb.eval.arm64.matplotlib__matplotlib-18869:latest...
+2026-12-15 20:34:53,505 - INFO - Image sweb.eval.arm64.matplotlib__matplotlib-18869:latest removed.

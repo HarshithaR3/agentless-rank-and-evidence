@@ -1,0 +1,22 @@
+diff --git a/lib/matplotlib/legend.py b/lib/matplotlib/legend.py
+index a038473..c66098a 100644
+--- a/lib/matplotlib/legend.py
++++ b/lib/matplotlib/legend.py
+@@ -1170,6 +1170,17 @@ class Legend(Artist):
+             return inside, info
+         return self.legendPatch.contains(event)
+ 
++    def __getstate__(self):
++        state = self.__dict__.copy()
++        # Remove the _draggable attribute from the state to avoid pickling issues
++        state['_draggable'] = None
++        return state
++
++    def __setstate__(self, state):
++        self.__dict__.update(state)
++        # Reinitialize _draggable to None after unpickling
++        self._draggable = None
++
+     def set_draggable(self, state, use_blit=False, update='loc'):
+         """
+         Enable or disable mouse dragging support of the legend.

@@ -1,0 +1,49 @@
+2026-12-16 01:33:23,595 - INFO - Environment image sweb.env.arm64.c795f4b88616b8462021ed:latest found for sympy__sympy-23117
+Building instance image sweb.eval.arm64.sympy__sympy-23117:latest for sympy__sympy-23117
+2026-12-16 01:34:39,540 - INFO - Creating container for sympy__sympy-23117...
+2026-12-16 01:34:39,594 - INFO - Container for sympy__sympy-23117 created: 6597697bd90676fa8a2c7db111d30d30155a701857d540bae089d6a849318e33
+2026-12-16 01:34:39,678 - INFO - Container for sympy__sympy-23117 started: 6597697bd90676fa8a2c7db111d30d30155a701857d540bae089d6a849318e33
+2026-12-16 01:34:39,678 - INFO - Intermediate patch for sympy__sympy-23117 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-23117/patch.diff, now applying to container...
+2026-12-16 01:34:39,809 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 01:34:39,846 - INFO - >>>>> Applied Patch:
+patching file sympy/tensor/array/ndim_array.py
+
+2026-12-16 01:34:40,333 - INFO - Git diff before:
+diff --git a/sympy/tensor/array/ndim_array.py b/sympy/tensor/array/ndim_array.py
+index 6490a655a4..2c2cd91cce 100644
+--- a/sympy/tensor/array/ndim_array.py
++++ b/sympy/tensor/array/ndim_array.py
+@@ -191,7 +191,7 @@ def _setter_iterable_check(self, value):
+     @classmethod
+     def _scan_iterable_shape(cls, iterable):
+         def f(pointer):
+-            if not isinstance(pointer, Iterable):
++            if not isinstance(pointer, Iterable) or not pointer:
+                 return [pointer], ()
+ 
+             result = []
+2026-12-16 01:34:40,334 - INFO - Eval script for sympy__sympy-23117 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-23117/eval.sh; copying to container...
+2026-12-16 01:34:45,735 - INFO - Test runtime: 5.22 seconds
+2026-12-16 01:34:45,735 - INFO - Test output for sympy__sympy-23117 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-23117/test_output.txt
+2026-12-16 01:34:45,766 - INFO - Git diff after:
+diff --git a/sympy/tensor/array/ndim_array.py b/sympy/tensor/array/ndim_array.py
+index 6490a655a4..2c2cd91cce 100644
+--- a/sympy/tensor/array/ndim_array.py
++++ b/sympy/tensor/array/ndim_array.py
+@@ -191,7 +191,7 @@ def _setter_iterable_check(self, value):
+     @classmethod
+     def _scan_iterable_shape(cls, iterable):
+         def f(pointer):
+-            if not isinstance(pointer, Iterable):
++            if not isinstance(pointer, Iterable) or not pointer:
+                 return [pointer], ()
+ 
+             result = []
+2026-12-16 01:34:45,766 - INFO - Grading answer for sympy__sympy-23117...
+2026-12-16 01:34:45,767 - INFO - report: {'sympy__sympy-23117': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_issue_17851']}, 'PASS_TO_PASS': {'success': ['test_array_negative_indices', 'test_issue_18361', 'test_issue_20222'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-23117: resolved: False
+2026-12-16 01:34:45,767 - INFO - Attempting to stop container sweb.eval.sympy__sympy-23117.rrf_majority_e2...
+2026-12-16 01:35:00,885 - INFO - Attempting to remove container sweb.eval.sympy__sympy-23117.rrf_majority_e2...
+2026-12-16 01:35:00,924 - INFO - Container sweb.eval.sympy__sympy-23117.rrf_majority_e2 removed.
+2026-12-16 01:35:00,924 - INFO - Attempting to remove image sweb.eval.arm64.sympy__sympy-23117:latest...
+2026-12-16 01:35:01,168 - INFO - Image sweb.eval.arm64.sympy__sympy-23117:latest removed.

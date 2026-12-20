@@ -1,0 +1,16 @@
+diff --git a/sympy/geometry/point.py b/sympy/geometry/point.py
+index a708f18..92e3242 100644
+--- a/sympy/geometry/point.py
++++ b/sympy/geometry/point.py
+@@ -213,6 +213,11 @@ class Point(GeometryEntity):
+         sympy.geometry.point.Point.translate
+ 
+         """
++        from sympy.core.mul import Mul
++        if isinstance(other, Mul):
++            coeff, pt = other.as_coeff_Mul()
++            if isinstance(pt, Point):
++                other = Point([coeff * c for c in pt])
+         try:
+             s, o = Point._normalize_dimension(self, Point(other, evaluate=False))
+         except TypeError:

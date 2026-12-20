@@ -1,0 +1,14 @@
+diff --git a/src/_pytest/assertion/rewrite.py b/src/_pytest/assertion/rewrite.py
+index 9657da0..f915a23 100644
+--- a/src/_pytest/assertion/rewrite.py
++++ b/src/_pytest/assertion/rewrite.py
+@@ -603,7 +603,8 @@ def _get_assertion_exprs(src: bytes) -> Dict[int, str]:
+             elif tp in {tokenize.NEWLINE, tokenize.ENDMARKER}:
+                 _write_and_reset()
+             elif lines and lineno not in seen_lines:
+-                lines.append(line)
++                # Trim the line from 'offset' position to avoid including unintended code
++                lines.append(line[offset:])
+                 seen_lines.add(lineno)
+ 
+     return ret

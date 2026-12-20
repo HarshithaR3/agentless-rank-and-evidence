@@ -1,0 +1,53 @@
+2026-12-16 17:32:55,960 - INFO - Environment image sweb.env.arm64.c795f4b88616b8462021ed:latest found for sympy__sympy-17022
+Building instance image sweb.eval.arm64.sympy__sympy-17022:latest for sympy__sympy-17022
+2026-12-16 17:34:11,231 - INFO - Creating container for sympy__sympy-17022...
+2026-12-16 17:34:11,273 - INFO - Container for sympy__sympy-17022 created: 011cf97e7e7979729ad415486d2d1ccc2e98338df61de9b6f2241f8069422df2
+2026-12-16 17:34:11,338 - INFO - Container for sympy__sympy-17022 started: 011cf97e7e7979729ad415486d2d1ccc2e98338df61de9b6f2241f8069422df2
+2026-12-16 17:34:11,338 - INFO - Intermediate patch for sympy__sympy-17022 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-17022/patch.diff, now applying to container...
+2026-12-16 17:34:11,459 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 17:34:11,488 - INFO - >>>>> Applied Patch:
+patching file sympy/utilities/lambdify.py
+
+2026-12-16 17:34:11,765 - INFO - Git diff before:
+diff --git a/sympy/utilities/lambdify.py b/sympy/utilities/lambdify.py
+index a940509b47..e117457ea5 100644
+--- a/sympy/utilities/lambdify.py
++++ b/sympy/utilities/lambdify.py
+@@ -22,8 +22,8 @@
+ # by simple variable maps, like I => 1j
+ MATH_DEFAULT = {}
+ MPMATH_DEFAULT = {}
+-NUMPY_DEFAULT = {"I": 1j}
+-SCIPY_DEFAULT = {"I": 1j}
++NUMPY_DEFAULT = {}
++SCIPY_DEFAULT = {}
+ TENSORFLOW_DEFAULT = {}
+ SYMPY_DEFAULT = {}
+ NUMEXPR_DEFAULT = {}
+2026-12-16 17:34:11,766 - INFO - Eval script for sympy__sympy-17022 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-17022/eval.sh; copying to container...
+2026-12-16 17:34:15,130 - INFO - Test runtime: 3.26 seconds
+2026-12-16 17:34:15,130 - INFO - Test output for sympy__sympy-17022 written to logs/run_evaluation/agentless_rrf_semantic_e3/agentless/sympy__sympy-17022/test_output.txt
+2026-12-16 17:34:15,150 - INFO - Git diff after:
+diff --git a/sympy/utilities/lambdify.py b/sympy/utilities/lambdify.py
+index a940509b47..e117457ea5 100644
+--- a/sympy/utilities/lambdify.py
++++ b/sympy/utilities/lambdify.py
+@@ -22,8 +22,8 @@
+ # by simple variable maps, like I => 1j
+ MATH_DEFAULT = {}
+ MPMATH_DEFAULT = {}
+-NUMPY_DEFAULT = {"I": 1j}
+-SCIPY_DEFAULT = {"I": 1j}
++NUMPY_DEFAULT = {}
++SCIPY_DEFAULT = {}
+ TENSORFLOW_DEFAULT = {}
+ SYMPY_DEFAULT = {}
+ NUMEXPR_DEFAULT = {}
+2026-12-16 17:34:15,150 - INFO - Grading answer for sympy__sympy-17022...
+2026-12-16 17:34:15,150 - INFO - report: {'sympy__sympy-17022': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_NumPyPrinter']}, 'PASS_TO_PASS': {'success': ['test_numpy_piecewise_regression', 'test_PythonCodePrinter', 'test_MpmathPrinter', 'test_SciPyPrinter', 'test_pycode_reserved_words', 'test_printmethod', 'test_codegen_ast_nodes', 'test_issue_14283'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-17022: resolved: False
+2026-12-16 17:34:15,151 - INFO - Attempting to stop container sweb.eval.sympy__sympy-17022.agentless_rrf_semantic_e3...
+2026-12-16 17:34:30,270 - INFO - Attempting to remove container sweb.eval.sympy__sympy-17022.agentless_rrf_semantic_e3...
+2026-12-16 17:34:30,299 - INFO - Container sweb.eval.sympy__sympy-17022.agentless_rrf_semantic_e3 removed.
+2026-12-16 17:34:30,299 - INFO - Attempting to remove image sweb.eval.arm64.sympy__sympy-17022:latest...
+2026-12-16 17:34:30,477 - INFO - Image sweb.eval.arm64.sympy__sympy-17022:latest removed.

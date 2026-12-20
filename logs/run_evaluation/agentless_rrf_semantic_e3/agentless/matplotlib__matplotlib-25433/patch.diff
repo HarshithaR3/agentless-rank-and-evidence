@@ -1,0 +1,16 @@
+diff --git a/lib/matplotlib/widgets.py b/lib/matplotlib/widgets.py
+index f12a9a3..b3dc4e9 100644
+--- a/lib/matplotlib/widgets.py
++++ b/lib/matplotlib/widgets.py
+@@ -884,6 +884,11 @@ class RangeSlider(SliderBase):
+             self._active_handle = None
+             return
+ 
++        # Re-establish the event connections after a figure clear.
++        if event.name == "draw_event":
++            event.canvas.mpl_connect('button_press_event', self._update)
++            event.canvas.mpl_connect('button_release_event', self._update)
++
+         # determine which handle was grabbed
+         if self.orientation == "vertical":
+             handle_index = np.argmin(

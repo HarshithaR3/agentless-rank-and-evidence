@@ -1,0 +1,14 @@
+diff --git a/django/db/migrations/autodetector.py b/django/db/migrations/autodetector.py
+index 5a40118..2407aa8 100644
+--- a/django/db/migrations/autodetector.py
++++ b/django/db/migrations/autodetector.py
+@@ -73,6 +73,9 @@ class MigrationAutodetector:
+             # If this is a type that implements 'deconstruct' as an instance method,
+             # avoid treating this as being deconstructible itself - see #22951
+             return obj
++        elif callable(obj) and hasattr(obj, '__qualname__'):
++            # Correctly handle nested class methods with full qualified name
++            return f"{obj.__module__}.{obj.__qualname__}"
+         elif hasattr(obj, "deconstruct"):
+             deconstructed = obj.deconstruct()
+             if isinstance(obj, models.Field):

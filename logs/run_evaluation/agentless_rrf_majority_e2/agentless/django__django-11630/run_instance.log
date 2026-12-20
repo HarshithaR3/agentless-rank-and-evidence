@@ -1,0 +1,63 @@
+2026-12-15 18:23:07,556 - INFO - Environment image sweb.env.arm64.2baaea72acc974f6c02079:latest found for django__django-11630
+Building instance image sweb.eval.arm64.django__django-11630:latest for django__django-11630
+2026-12-15 18:25:09,424 - INFO - Creating container for django__django-11630...
+2026-12-15 18:25:09,465 - INFO - Container for django__django-11630 created: 9aeacc76bc4ccc8533a483a958bab897fea009f050c52aeec0b5e06b49730982
+2026-12-15 18:25:09,535 - INFO - Container for django__django-11630 started: 9aeacc76bc4ccc8533a483a958bab897fea009f050c52aeec0b5e06b49730982
+2026-12-15 18:25:09,536 - INFO - Intermediate patch for django__django-11630 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-11630/patch.diff, now applying to container...
+2026-12-15 18:25:09,643 - INFO - Failed to apply patch to container, trying again...
+2026-12-15 18:25:09,671 - INFO - >>>>> Applied Patch:
+patching file django/db/models/options.py
+
+2026-12-15 18:25:10,168 - INFO - Git diff before:
+diff --git a/django/db/models/options.py b/django/db/models/options.py
+index 1f11e26d87..d36b85cc09 100644
+--- a/django/db/models/options.py
++++ b/django/db/models/options.py
+@@ -204,8 +204,13 @@ class Options:
+ 
+         # If the db_table wasn't provided, use the app_label + model_name.
+         if not self.db_table:
+-            self.db_table = "%s_%s" % (self.app_label, self.model_name)
+-            self.db_table = truncate_name(self.db_table, connection.ops.max_name_length())
++            # Check if the app is supposed to be using a separate database
++            # If so, skip the unique table name enforcement
++            if getattr(self, 'uses_separate_db', False):
++                self.db_table = self.model_name
++            else:
++                self.db_table = "%s_%s" % (self.app_label, self.model_name)
++                self.db_table = truncate_name(self.db_table, connection.ops.max_name_length())
+ 
+     def _format_names_with_class(self, cls, objs):
+         """App label/class name interpolation for object names."""
+2026-12-15 18:25:10,169 - INFO - Eval script for django__django-11630 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-11630/eval.sh; copying to container...
+2026-12-15 18:25:14,312 - INFO - Test runtime: 4.03 seconds
+2026-12-15 18:25:14,312 - INFO - Test output for django__django-11630 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-11630/test_output.txt
+2026-12-15 18:25:14,333 - INFO - Git diff after:
+diff --git a/django/db/models/options.py b/django/db/models/options.py
+index 1f11e26d87..d36b85cc09 100644
+--- a/django/db/models/options.py
++++ b/django/db/models/options.py
+@@ -204,8 +204,13 @@ class Options:
+ 
+         # If the db_table wasn't provided, use the app_label + model_name.
+         if not self.db_table:
+-            self.db_table = "%s_%s" % (self.app_label, self.model_name)
+-            self.db_table = truncate_name(self.db_table, connection.ops.max_name_length())
++            # Check if the app is supposed to be using a separate database
++            # If so, skip the unique table name enforcement
++            if getattr(self, 'uses_separate_db', False):
++                self.db_table = self.model_name
++            else:
++                self.db_table = "%s_%s" % (self.app_label, self.model_name)
++                self.db_table = truncate_name(self.db_table, connection.ops.max_name_length())
+ 
+     def _format_names_with_class(self, cls, objs):
+         """App label/class name interpolation for object names."""
+2026-12-15 18:25:14,333 - INFO - Grading answer for django__django-11630...
+2026-12-15 18:25:14,334 - INFO - report: {'django__django-11630': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_collision_across_apps_database_routers_installed (check_framework.test_model_checks.DuplicateDBTableTests)', 'test_collision_in_same_app_database_routers_installed (check_framework.test_model_checks.DuplicateDBTableTests)']}, 'PASS_TO_PASS': {'success': ['test_collision_abstract_model (check_framework.test_model_checks.IndexNameTests)', 'test_collision_across_apps (check_framework.test_model_checks.IndexNameTests)', 'test_collision_in_different_models (check_framework.test_model_checks.IndexNameTests)', 'test_collision_in_same_model (check_framework.test_model_checks.IndexNameTests)', 'test_no_collision_abstract_model_interpolation (check_framework.test_model_checks.IndexNameTests)', 'test_no_collision_across_apps_interpolation (check_framework.test_model_checks.IndexNameTests)', 'test_collision_abstract_model (check_framework.test_model_checks.ConstraintNameTests)', 'test_collision_across_apps (check_framework.test_model_checks.ConstraintNameTests)', 'test_collision_in_different_models (check_framework.test_model_checks.ConstraintNameTests)', 'test_collision_in_same_model (check_framework.test_model_checks.ConstraintNameTests)', 'test_no_collision_abstract_model_interpolation (check_framework.test_model_checks.ConstraintNameTests)', 'test_no_collision_across_apps_interpolation (check_framework.test_model_checks.ConstraintNameTests)', 'test_collision_across_apps (check_framework.test_model_checks.DuplicateDBTableTests)', 'test_collision_in_same_app (check_framework.test_model_checks.DuplicateDBTableTests)', 'test_no_collision_for_proxy_models (check_framework.test_model_checks.DuplicateDBTableTests)', 'test_no_collision_for_unmanaged_models (check_framework.test_model_checks.DuplicateDBTableTests)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-11630: resolved: False
+2026-12-15 18:25:14,335 - INFO - Attempting to stop container sweb.eval.django__django-11630.rrf_majority_e2...
+2026-12-15 18:25:29,455 - INFO - Attempting to remove container sweb.eval.django__django-11630.rrf_majority_e2...
+2026-12-15 18:25:29,484 - INFO - Container sweb.eval.django__django-11630.rrf_majority_e2 removed.
+2026-12-15 18:25:29,484 - INFO - Attempting to remove image sweb.eval.arm64.django__django-11630:latest...
+2026-12-15 18:25:29,714 - INFO - Image sweb.eval.arm64.django__django-11630:latest removed.

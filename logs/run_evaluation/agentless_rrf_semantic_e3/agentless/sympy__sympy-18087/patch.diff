@@ -1,0 +1,14 @@
+diff --git a/sympy/simplify/trigsimp.py b/sympy/simplify/trigsimp.py
+index 73bbc98..54f54e3 100644
+--- a/sympy/simplify/trigsimp.py
++++ b/sympy/simplify/trigsimp.py
+@@ -336,6 +336,9 @@ def trigsimp_groebner(expr, hints=[], quick=False, order="grlex",
+             else:
+                 dummys = symbols('d:%i' % len(args), cls=Dummy)
+                 expr = fn( Add(*dummys)).expand(trig=True).subs(list(zip(dummys, args)))
++                # Ensure sqrt(sin(x)**2) is simplified to Abs(sin(x)) for complex x
++                expr = expr.replace(lambda expr: expr.is_Pow and expr.exp == S.Half and expr.base.is_Pow and expr.base.exp == 2,
++                                    lambda expr: Abs(expr.base.base))
+                 res.append(fn(Add(*args)) - expr)
+ 
+         if myI in gens:

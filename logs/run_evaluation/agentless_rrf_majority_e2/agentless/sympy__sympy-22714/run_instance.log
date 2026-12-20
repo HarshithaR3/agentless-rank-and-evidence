@@ -1,0 +1,49 @@
+2026-12-16 01:31:34,707 - INFO - Environment image sweb.env.arm64.c795f4b88616b8462021ed:latest found for sympy__sympy-22714
+Building instance image sweb.eval.arm64.sympy__sympy-22714:latest for sympy__sympy-22714
+2026-12-16 01:33:00,322 - INFO - Creating container for sympy__sympy-22714...
+2026-12-16 01:33:00,374 - INFO - Container for sympy__sympy-22714 created: 18aa889349103f4ec7db864a0489d6fdcb400152c9b7c20bb8850b7259a7c852
+2026-12-16 01:33:00,527 - INFO - Container for sympy__sympy-22714 started: 18aa889349103f4ec7db864a0489d6fdcb400152c9b7c20bb8850b7259a7c852
+2026-12-16 01:33:00,528 - INFO - Intermediate patch for sympy__sympy-22714 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-22714/patch.diff, now applying to container...
+2026-12-16 01:33:00,686 - INFO - Failed to apply patch to container, trying again...
+2026-12-16 01:33:00,726 - INFO - >>>>> Applied Patch:
+patching file sympy/geometry/point.py
+
+2026-12-16 01:33:01,172 - INFO - Git diff before:
+diff --git a/sympy/geometry/point.py b/sympy/geometry/point.py
+index 73c20334d0..ad06668efe 100644
+--- a/sympy/geometry/point.py
++++ b/sympy/geometry/point.py
+@@ -152,7 +152,7 @@ def __new__(cls, *args, **kwargs):
+                         'warn' or 'ignore'.'''))
+         if any(coords[dim:]):
+             raise ValueError('Nonzero coordinates cannot be removed.')
+-        if any(a.is_number and im(a) for a in coords):
++        if evaluate and any(a.is_number and im(a) for a in coords):
+             raise ValueError('Imaginary coordinates are not permitted.')
+         if not all(isinstance(a, Expr) for a in coords):
+             raise TypeError('Coordinates must be valid SymPy expressions.')
+2026-12-16 01:33:01,172 - INFO - Eval script for sympy__sympy-22714 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-22714/eval.sh; copying to container...
+2026-12-16 01:33:08,095 - INFO - Test runtime: 6.81 seconds
+2026-12-16 01:33:08,096 - INFO - Test output for sympy__sympy-22714 written to logs/run_evaluation/rrf_majority_e2/agentless/sympy__sympy-22714/test_output.txt
+2026-12-16 01:33:08,120 - INFO - Git diff after:
+diff --git a/sympy/geometry/point.py b/sympy/geometry/point.py
+index 73c20334d0..ad06668efe 100644
+--- a/sympy/geometry/point.py
++++ b/sympy/geometry/point.py
+@@ -152,7 +152,7 @@ def __new__(cls, *args, **kwargs):
+                         'warn' or 'ignore'.'''))
+         if any(coords[dim:]):
+             raise ValueError('Nonzero coordinates cannot be removed.')
+-        if any(a.is_number and im(a) for a in coords):
++        if evaluate and any(a.is_number and im(a) for a in coords):
+             raise ValueError('Imaginary coordinates are not permitted.')
+         if not all(isinstance(a, Expr) for a in coords):
+             raise TypeError('Coordinates must be valid SymPy expressions.')
+2026-12-16 01:33:08,120 - INFO - Grading answer for sympy__sympy-22714...
+2026-12-16 01:33:08,121 - INFO - report: {'sympy__sympy-22714': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['test_issue_22684'], 'failure': []}, 'PASS_TO_PASS': {'success': ['test_point', 'test_point3D', 'test_Point2D', 'test_issue_9214', 'test_issue_11617', 'test_transform', 'test_concyclic_doctest_bug', 'test_arguments', 'test_unit', 'test_dot', 'test__normalize_dimension'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sympy__sympy-22714: resolved: True
+2026-12-16 01:33:08,121 - INFO - Attempting to stop container sweb.eval.sympy__sympy-22714.rrf_majority_e2...
+2026-12-16 01:33:23,251 - INFO - Attempting to remove container sweb.eval.sympy__sympy-22714.rrf_majority_e2...
+2026-12-16 01:33:23,290 - INFO - Container sweb.eval.sympy__sympy-22714.rrf_majority_e2 removed.
+2026-12-16 01:33:23,290 - INFO - Attempting to remove image sweb.eval.arm64.sympy__sympy-22714:latest...
+2026-12-16 01:33:23,538 - INFO - Image sweb.eval.arm64.sympy__sympy-22714:latest removed.

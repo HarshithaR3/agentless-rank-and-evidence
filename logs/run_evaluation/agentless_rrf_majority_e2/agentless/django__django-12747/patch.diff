@@ -1,0 +1,13 @@
+diff --git a/django/db/models/deletion.py b/django/db/models/deletion.py
+index 5788d19..4bc0031 100644
+--- a/django/db/models/deletion.py
++++ b/django/db/models/deletion.py
+@@ -442,4 +442,7 @@ class Collector:
+         for model, instances in self.data.items():
+             for instance in instances:
+                 setattr(instance, model._meta.pk.attname, None)
+-        return sum(deleted_counter.values()), dict(deleted_counter)
++        # Ensure all models in self.data have an entry in the deleted_counter
++        for model in self.data.keys():
++            deleted_counter.setdefault(model._meta.label, 0)
++        return sum(deleted_counter.values()), dict(deleted_counter)

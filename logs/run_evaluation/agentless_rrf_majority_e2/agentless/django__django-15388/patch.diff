@@ -1,0 +1,15 @@
+diff --git a/django/utils/autoreload.py b/django/utils/autoreload.py
+index dcf3cdd..119758f 100644
+--- a/django/utils/autoreload.py
++++ b/django/utils/autoreload.py
+@@ -293,7 +293,9 @@ class BaseReloader:
+         files within globs.
+         """
+         yield from iter_all_python_module_files()
+-        yield from self.extra_files
++        for file in self.extra_files:
++            if file.is_file():
++                yield file
+         if include_globs:
+             for directory, patterns in self.directory_globs.items():
+                 for pattern in patterns:

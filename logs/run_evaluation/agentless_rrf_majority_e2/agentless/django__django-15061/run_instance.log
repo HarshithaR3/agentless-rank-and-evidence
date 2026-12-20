@@ -1,0 +1,55 @@
+2026-12-15 19:47:44,434 - INFO - Environment image sweb.env.arm64.934a137824256b612e9dc5:latest found for django__django-15061
+Building instance image sweb.eval.arm64.django__django-15061:latest for django__django-15061
+2026-12-15 19:49:42,385 - INFO - Creating container for django__django-15061...
+2026-12-15 19:49:42,433 - INFO - Container for django__django-15061 created: 8325ad81932431183eeed7a75d23d6bd4cf5aaccc40494eb7f261a69ebc2d7a6
+2026-12-15 19:49:42,507 - INFO - Container for django__django-15061 started: 8325ad81932431183eeed7a75d23d6bd4cf5aaccc40494eb7f261a69ebc2d7a6
+2026-12-15 19:49:42,508 - INFO - Intermediate patch for django__django-15061 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-15061/patch.diff, now applying to container...
+2026-12-15 19:49:42,639 - INFO - Failed to apply patch to container, trying again...
+2026-12-15 19:49:42,666 - INFO - >>>>> Applied Patch:
+patching file django/forms/widgets.py
+
+2026-12-15 19:49:43,208 - INFO - Git diff before:
+diff --git a/django/forms/widgets.py b/django/forms/widgets.py
+index 00c19e2c55..7307f3b15b 100644
+--- a/django/forms/widgets.py
++++ b/django/forms/widgets.py
+@@ -848,11 +848,6 @@ class MultiWidget(Widget):
+         context['widget']['subwidgets'] = subwidgets
+         return context
+ 
+-    def id_for_label(self, id_):
+-        if id_:
+-            id_ += '_0'
+-        return id_
+-
+     def value_from_datadict(self, data, files, name):
+         return [
+             widget.value_from_datadict(data, files, name + widget_name)
+2026-12-15 19:49:43,209 - INFO - Eval script for django__django-15061 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-15061/eval.sh; copying to container...
+2026-12-15 19:49:47,070 - INFO - Test runtime: 3.64 seconds
+2026-12-15 19:49:47,070 - INFO - Test output for django__django-15061 written to logs/run_evaluation/rrf_majority_e2/agentless/django__django-15061/test_output.txt
+2026-12-15 19:49:47,096 - INFO - Git diff after:
+diff --git a/django/forms/widgets.py b/django/forms/widgets.py
+index 00c19e2c55..7307f3b15b 100644
+--- a/django/forms/widgets.py
++++ b/django/forms/widgets.py
+@@ -848,11 +848,6 @@ class MultiWidget(Widget):
+         context['widget']['subwidgets'] = subwidgets
+         return context
+ 
+-    def id_for_label(self, id_):
+-        if id_:
+-            id_ += '_0'
+-        return id_
+-
+     def value_from_datadict(self, data, files, name):
+         return [
+             widget.value_from_datadict(data, files, name + widget_name)
+2026-12-15 19:49:47,096 - INFO - Grading answer for django__django-15061...
+2026-12-15 19:49:47,098 - INFO - report: {'django__django-15061': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_form_as_table (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)', 'test_form_as_table_data (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)', 'test_form_as_table (forms_tests.field_tests.test_splitdatetimefield.SplitDateTimeFieldTest)']}, 'PASS_TO_PASS': {'success': ['test_bad_choice (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)', 'test_clean (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)', 'test_clean_disabled_multivalue (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)', 'test_disabled_has_changed (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)', 'test_form_cleaned_data (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)', "Test when the first widget's data has changed.", "Test when the last widget's data has changed. This ensures that it is", 'test_has_changed_no_initial (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)', 'test_has_changed_same (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)', 'If insufficient data is provided, None is substituted.', 'test_render_required_attributes (forms_tests.field_tests.test_multivaluefield.MultiValueFieldTest)', 'test_splitdatetimefield_1 (forms_tests.field_tests.test_splitdatetimefield.SplitDateTimeFieldTest)', 'test_splitdatetimefield_2 (forms_tests.field_tests.test_splitdatetimefield.SplitDateTimeFieldTest)', 'test_splitdatetimefield_changed (forms_tests.field_tests.test_splitdatetimefield.SplitDateTimeFieldTest)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for django__django-15061: resolved: False
+2026-12-15 19:49:47,098 - INFO - Attempting to stop container sweb.eval.django__django-15061.rrf_majority_e2...
+2026-12-15 19:50:02,205 - INFO - Attempting to remove container sweb.eval.django__django-15061.rrf_majority_e2...
+2026-12-15 19:50:02,237 - INFO - Container sweb.eval.django__django-15061.rrf_majority_e2 removed.
+2026-12-15 19:50:02,237 - INFO - Attempting to remove image sweb.eval.arm64.django__django-15061:latest...
+2026-12-15 19:50:02,483 - INFO - Image sweb.eval.arm64.django__django-15061:latest removed.
