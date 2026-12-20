@@ -283,12 +283,9 @@ For each issue, the SWE-bench harness:
 
 A patch is considered resolved only when it satisfies the benchmark's evaluation criteria.
 
-The primary evaluation metric is the resolution rate:
+The primary evaluation metric is the **Resolution Rate**, calculated as:
 
-\[
-\text{Resolution Rate} =
-\frac{\text{Resolved Issues}}{\text{Total Issues}}\times100
-\]
+**Resolution Rate (%) = (Resolved Issues / Total Issues) × 100**
 
 The intended evaluation dataset contains 300 instances. The actual evaluated count and any infrastructure failures will be reported alongside the results.
 
@@ -315,7 +312,7 @@ PYTHONPATH=. ./.venv/bin/python -m swebench.harness.run_evaluation \
     --split test \
     --predictions_path experiments/selection/all_preds_majority.jsonl \
     --max_workers 2 \
-    --run_id rrf_majority
+    --run_id agentless_rrf_majority_e2
 ```
 
 **E3 – RRF + Semantic Selection**
@@ -326,34 +323,46 @@ PYTHONPATH=. ./.venv/bin/python -m swebench.harness.run_evaluation \
     --split test \
     --predictions_path experiments/selection/all_preds_semantic.jsonl \
     --max_workers 2 \
-    --run_id rrf_semantic
+    --run_id agentless_rrf_semantic_e3
 ```
 
-Evaluation artifacts are stored under `logs/evaluation/`, organized by run identifier.
-
-The per-instance `report.json` files contain the resolution status and other evaluation details.
+The evaluation results are stored in the corresponding directories under `logs/run_evaluation/`. Each instance has an individual `report.json` containing its resolution status and test execution details. Aggregate evaluation reports are generated after each run completes.
 
 ### Final Results
 
-*To be completed after all three evaluations finish.*
+All three configurations were evaluated on the 300-instance SWE-bench Lite test set.
 
-| Experiment | Resolved Issues | Resolution Rate |
-|---|---:|---:|
-| E1 – Original Agentless | — | — |
-| E2 – RRF + Majority Voting | — | — |
-| E3 – RRF + Semantic Selection | — | — |
+| Experiment | Resolved Issues | Unresolved Issues | Errors / Not Evaluated | Resolution Rate |
+|---|---:|---:|---:|---:|
+| E1 – Original Agentless | 96 | 193 | 11 | 32.00% |
+| E2 – RRF + Majority Voting | 104 | 187 | 9 | 34.67% |
+| E3 – RRF + Semantic Selection | 116 | 174 | 10 | 38.67% |
+
+Aggregate result files:
+
+- **E2 – RRF + Majority Voting:** `logs/run_evaluation/agentless_rrf_majority_e2/results.json`
+- **E3 – RRF + Semantic Selection:** `logs/run_evaluation/agentless_rrf_semantic_e3/results.json`
+
+Per-instance reports are in each run's `agentless/` subdirectory.
+
+The resolution rate is calculated as:
+
+```text
+Resolution Rate = (Resolved Issues / 300) × 100
+```
+
 
 ### Discussion
 
-The final comparison will investigate whether rank-aware localization and semantic patch selection improve the ability of Agentless to resolve real-world software engineering issues.
+The end-to-end evaluation shows improvements in issue resolution for both proposed configurations compared with the original Agentless baseline.
 
-In particular, the comparison will help determine:
+**E2 – RRF + Majority Voting:** Replacing occurrence-based localization voting with Reciprocal Rank Fusion increased the number of resolved issues from 96 to 104, corresponding to an improvement of 2.67 percentage points in resolution rate. This indicates that combining ranked localization results can help identify relevant files and improve downstream patch generation.
 
-- Whether improved file-level localization translates into better patch resolution.
-- Whether semantic evaluation provides an advantage over majority-vote selection.
-- Whether combining RRF localization with semantic patch selection improves overall repair performance.
+**E3 – RRF + Semantic Selection:** Incorporating semantic patch selection alongside RRF localization achieved the best result, resolving 116 issues with a resolution rate of 38.67%. This represents 12 additional resolved issues compared with E2 and 20 additional resolved issues compared with the original baseline.
 
-The results will provide an end-to-end assessment of the proposed modifications and highlight the limitations of the approach.
+Overall, the results suggest that rank-aware localization and semantic patch selection can complement each other in improving Agentless's end-to-end repair performance. The semantic selection strategy provides the largest improvement among the evaluated configurations.
+
+The remaining unresolved instances and evaluation errors also highlight that successful software repair depends on more than localization and patch selection, with patch quality and evaluation reliability continuing to influence the final outcome.
 
 ---
 
