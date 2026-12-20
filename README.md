@@ -259,17 +259,15 @@ Unlike Recall@3, which measures whether the correct source file appears among th
 
 ### Evaluation Configurations
 
-Three configurations are compared:
+Three configurations are considered in the end-to-end evaluation:
 
-| Experiment | Configuration | Prediction file |
+| Experiment | Configuration | Description |
 |---|---|---|
-| E1 | Original Agentless baseline | `experiments/selection/all_preds_baseline.jsonl` |
-| E2 | RRF localization + majority voting | `experiments/selection/all_preds_majority.jsonl` |
-| E3 | RRF localization + semantic selection | `experiments/selection/all_preds_semantic.jsonl` |
+| E1 | Original Agentless baseline | Reference results from the original Agentless repository, used as the baseline for comparison. |
+| E2 | RRF localization + majority voting | Our implementation using Reciprocal Rank Fusion for file localization while retaining the original majority-vote patch selection strategy. |
+| E3 | RRF localization + semantic selection | Our implementation combining RRF-based localization with evidence-guided semantic patch selection. |
 
-Each configuration is evaluated independently using the official SWE-bench Lite test split.
-
-Separate run identifiers are used to prevent previously cached evaluation results from being reused across experiments.
+**E1 is included as a reference baseline.** The experimental evaluation procedures described below focus on our two modified configurations, E2 and E3.
 
 ### Evaluation Procedure
 
@@ -293,16 +291,6 @@ The intended evaluation dataset contains 300 instances. The actual evaluated cou
 
 First, ensure that Docker Desktop is running and SWE-bench is installed in the active Python environment.
 
-**E1 – Original Agentless Baseline**
-
-```bash
-PYTHONPATH=. ./.venv/bin/python -m swebench.harness.run_evaluation \
-    --dataset_name princeton-nlp/SWE-bench_Lite \
-    --split test \
-    --predictions_path experiments/selection/all_preds_baseline.jsonl \
-    --max_workers 2 \
-    --run_id agentless_baseline
-```
 
 **E2 – RRF + Majority Voting**
 
@@ -326,7 +314,7 @@ PYTHONPATH=. ./.venv/bin/python -m swebench.harness.run_evaluation \
     --run_id agentless_rrf_semantic_e3
 ```
 
-The evaluation results are stored in the corresponding directories under `logs/run_evaluation/`. Each instance has an individual `report.json` containing its resolution status and test execution details. Aggregate evaluation reports are generated after each run completes.
+The evaluation results are stored in the corresponding directories under `logs/run_evaluation/`. Each instance has an individual `report.json` containing its resolution status and test execution details. The final aggregated results is generated for each evaluation.
 
 ### Final Results
 
@@ -338,19 +326,11 @@ All three configurations were evaluated on the 300-instance SWE-bench Lite test 
 | E2 – RRF + Majority Voting | 104 | 187 | 9 | 34.67% |
 | E3 – RRF + Semantic Selection | 116 | 174 | 10 | 38.67% |
 
-Aggregate result files:
-
-- **E2 – RRF + Majority Voting:** `logs/run_evaluation/agentless_rrf_majority_e2/results.json`
-- **E3 – RRF + Semantic Selection:** `logs/run_evaluation/agentless_rrf_semantic_e3/results.json`
-
-Per-instance reports are in each run's `agentless/` subdirectory.
-
 The resolution rate is calculated as:
 
 ```text
 Resolution Rate = (Resolved Issues / 300) × 100
 ```
-
 
 ### Discussion
 
