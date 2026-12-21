@@ -225,7 +225,7 @@ The semantic selector is executed after candidate patches have been generated, n
 
 ```bash
 python -m agentless.repair.rerank \
-    --patch_folder experiments/repair/rrf_repair_sample_1_test10,experiments/repair/rrf_repair_sample_2_test10,experiments/repair/rrf_repair_sample_3_test10,experiments/repair/rrf_repair_sample_4_test10 \
+    --patch_folder experiments/repair/rrf_repair_sample_1_300,experiments/repair/rrf_repair_sample_2_300,experiments/repair/rrf_repair_sample_3_300,experiments/repair/rrf_repair_sample_4_300 \
     --num_samples 40 \
     --deduplicate \
     --regression \
