@@ -231,7 +231,7 @@ python -m agentless.repair.rerank \
     --regression \
     --reproduction \
     --selection_strategy semantic \
-    --semantic_model gpt-4o-mini-2024-07-18 \
+    --semantic_model gpt-4o-mini \
     --output_file experiments/repair/all_preds_semantic.jsonl
 ```
 
